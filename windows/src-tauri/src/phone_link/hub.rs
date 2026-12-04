@@ -94,6 +94,9 @@ pub trait Host: Send + Sync {
 
     /// Vayli Drop protocol message from phone.
     fn handle_drop_message(&self, _msg: &serde_json::Value) {}
+
+    /// Phone updated Mochi's wardrobe choice (validated outfit or `skin:<id>`).
+    fn set_prefs(&self, _outfit: &str) {}
 }
 
 /// One file a session changed, as the island has it. Only its name (never a path) is kept.
@@ -179,6 +182,94 @@ pub const OUTFIT_CHOICES: [&str; 22] = [
     "bow", "scarf", "witchHat", "pumpkin", "santaHat", "bunnyEars",
     "headlamp", "hardHat", "monocle", "knightHelm", "deerstalker", "captainHat", "headset", "aviator", "gardenHat",
 ];
+
+/// Returns true for built-in wardrobe choices or bundled/user `skin:<id>` identifiers.
+pub fn valid_outfit(raw: &str) -> bool {
+    if OUTFIT_CHOICES.contains(&raw) {
+        return true;
+    }
+    let Some(id) = raw.strip_prefix("skin:") else {
+        return false;
+    };
+    !id.is_empty() && id.len() <= 40 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+/// One tool wall-frame summary for Mochi's room (cap `room`).
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct RoomFrameIn {
+    pub id: String,
+    pub value: String,
+    pub label: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dot: Option<String>,
+}
+
+/// Aggregate room telemetry sent to phones with `room` capability.
+#[derive(Debug, Clone, PartialEq, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct RoomSnapshotIn {
+    pub minutes: u32,
+    pub allowed: u32,
+    pub denied: u32,
+    pub streak: u32,
+    pub weather: String,
+    pub deploys_today: String,
+    pub connected_tools: Vec<String>,
+    pub frames: Vec<RoomFrameIn>,
+}
+
+const ROOM_TOOL_IDS: [&str; 5] = ["stripe", "github", "vercel", "n8n", "calcom"];
+const ROOM_WEATHERS: [&str; 5] = ["sun", "cloudy", "rain", "storm", "clear"];
+
+fn room_line(r: &RoomSnapshotIn) -> Arc<str> {
+    let one_line = |s: &str, max: usize| -> String {
+        clip(&s.chars().filter(|c| !c.is_control()).collect::<String>(), max).trim().to_string()
+    };
+    let weather = if ROOM_WEATHERS.contains(&r.weather.as_str()) { r.weather.as_str() } else { "clear" };
+    let deploys = {
+        let d = one_line(&r.deploys_today, 16);
+        if d.is_empty() { "–".to_string() } else { d }
+    };
+    let connected: Vec<&str> = ROOM_TOOL_IDS
+        .iter()
+        .copied()
+        .filter(|id| r.connected_tools.iter().any(|t| t == id))
+        .collect();
+    let frames: Vec<serde_json::Value> = r
+        .frames
+        .iter()
+        .filter(|f| ROOM_TOOL_IDS.contains(&f.id.as_str()))
+        .take(ROOM_TOOL_IDS.len())
+        .map(|f| {
+            let value = {
+                let v = one_line(&f.value, 24);
+                if v.is_empty() { "–".to_string() } else { v }
+            };
+            let label = one_line(&f.label, 24);
+            let mut obj = json!({ "id": f.id, "value": value, "label": label });
+            if let Some(d) = f.dot.as_deref() {
+                if d == "green" || d == "red" {
+                    obj["dot"] = json!(d);
+                }
+            }
+            obj
+        })
+        .collect();
+    json!({
+        "type": "room",
+        "minutes": r.minutes.min(1440),
+        "allowed": r.allowed.min(1_000_000),
+        "denied": r.denied.min(1_000_000),
+        "streak": r.streak.min(100_000),
+        "weather": weather,
+        "deploysToday": deploys,
+        "connectedTools": connected,
+        "frames": frames,
+    })
+    .to_string()
+    .into()
+}
 
 fn clean_services(cards: Vec<ServiceIn>) -> Vec<ServiceIn> {
     let mut out: Vec<ServiceIn> = Vec::new();
@@ -532,6 +623,8 @@ struct Sub {
     launch: bool,
     /// Vayli Drop file receive capability.
     drop: bool,
+    /// Mochi's room live telemetry capability.
+    room: bool,
     /// The phone's device name (e.g. "Pixel 8 Pro").
     device_name: String,
     connected_at: u64,
@@ -552,6 +645,7 @@ pub struct Caps {
     /// Starting a Claude Code session from the phone.
     pub launch: bool,
     pub drop: bool,
+    pub room: bool,
     pub device_name: String,
 }
 
@@ -560,8 +654,10 @@ struct Inner {
     sessions: Vec<Session>,
     approval: Option<Approval>,
     question: Option<Question>,
-    /// What Mochi wears on the computer: one of [`OUTFIT_CHOICES`]; None until the island has said.
-    outfit: Option<&'static str>,
+    /// What Mochi wears on the computer: one of [`OUTFIT_CHOICES`] or `skin:<id>`; None until the island has said.
+    outfit: Option<String>,
+    /// Last published Mochi's room telemetry line (None until first publish).
+    room: Option<Arc<str>>,
     /// The last `usage` line (None: the island has nothing to say).
     usage: Option<Arc<str>>,
     /// The last `recap` (None: the island has no week to show).
@@ -695,7 +791,7 @@ impl Hub {
 
     /// Like [`subscribe`], for a phone that may also have been offered `answers` and `prefs`.
     pub fn subscribe_with(&self, tx: mpsc::Sender<Out>, now: u64, caps: Caps) -> (u64, Arc<AtomicBool>) {
-        let Caps { details, answers, prefs, diffs, usage, recap, relay, services, launch, drop, device_name } = caps;
+        let Caps { details, answers, prefs, diffs, usage, recap, relay, services, launch, drop, room, device_name } = caps;
         let mut inner = self.inner.lock().unwrap();
         expire(&mut inner, now);
         let id = inner.next_sub;
@@ -711,8 +807,13 @@ impl Hub {
             }
         }
         if prefs {
-            if let Some(o) = inner.outfit {
+            if let Some(o) = &inner.outfit {
                 let _ = tx.try_send(Out::Line(prefs_line(o).into()));
+            }
+        }
+        if room {
+            if let Some(line) = &inner.room {
+                let _ = tx.try_send(Out::Line(line.clone()));
             }
         }
         if !services.is_empty() {
@@ -750,6 +851,7 @@ impl Hub {
             diff_asks: Vec::new(),
             launch,
             drop,
+            room,
             device_name,
             connected_at: now,
         });
@@ -1187,21 +1289,54 @@ impl Hub {
         }
     }
 
-    /// What Mochi wears on the computer ("auto" or an outfit, see [`OUTFIT_CHOICES`]); anything else is ignored.
+    /// What Mochi wears on the computer ("auto", a built-in outfit, or `skin:<id>`); anything else is ignored.
     /// Only phones that have `prefs` hear of it, and a new one at once.
     pub fn publish_outfit(&self, outfit: &str) {
-        let Some(choice) = OUTFIT_CHOICES.iter().find(|c| **c == outfit) else { return };
-        let mut inner = self.inner.lock().unwrap();
-        if inner.outfit == Some(*choice) {
+        if !valid_outfit(outfit) {
             return;
         }
-        inner.outfit = Some(*choice);
-        let shared: Arc<str> = prefs_line(choice).into();
+        let next = outfit.to_string();
+        let mut inner = self.inner.lock().unwrap();
+        if inner.outfit.as_deref() == Some(next.as_str()) {
+            return;
+        }
+        inner.outfit = Some(next.clone());
+        let shared: Arc<str> = prefs_line(&next).into();
         inner.subs.retain(|s| {
             if !s.prefs {
                 return true;
             }
             let kept = s.tx.try_send(Out::Line(shared.clone())).is_ok();
+            if !kept {
+                s.evicted.store(true, Ordering::SeqCst);
+            }
+            kept
+        });
+    }
+
+    /// Applies an outfit or skin change requested from a connected phone.
+    pub fn set_prefs(&self, outfit: &str) -> bool {
+        if !valid_outfit(outfit) {
+            return false;
+        }
+        self.host.set_prefs(outfit);
+        self.publish_outfit(outfit);
+        true
+    }
+
+    /// Publishes Mochi's room telemetry snapshot to phones that negotiated `room`.
+    pub fn publish_room(&self, room: RoomSnapshotIn) {
+        let line = room_line(&room);
+        let mut inner = self.inner.lock().unwrap();
+        if inner.room.as_ref() == Some(&line) {
+            return;
+        }
+        inner.room = Some(line.clone());
+        inner.subs.retain(|s| {
+            if !s.room {
+                return true;
+            }
+            let kept = s.tx.try_send(Out::Line(line.clone())).is_ok();
             if !kept {
                 s.evicted.store(true, Ordering::SeqCst);
             }

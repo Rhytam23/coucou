@@ -23,7 +23,8 @@ import {
 import { dropdownSelect } from "../views/dropdown";
 import { h, svg } from "../views/dom";
 import { t, tl } from "../i18n/i18n";
-import { drawWardrobeIcon } from "../mochi/outfits";
+import { drawWardrobeIcon } from "../mochi/skin-outfits";
+import { isSkinSelection, skinLabel, skinSelections } from "../mochi/skins";
 import {
   OUTFIT_KEYS,
   OUTFIT_SELECTIONS,
@@ -356,15 +357,17 @@ export function appearanceSection(
     }
   };
 
-  for (const sel of OUTFIT_SELECTIONS) {
+  const outfitNameOf = (sel: OutfitSelection) => (isSkinSelection(sel) ? skinLabel(sel) : tl(OUTFIT_KEYS[sel]));
+  const allOutfits = [...new Set<OutfitSelection>([...OUTFIT_SELECTIONS, ...(skinSelections() as OutfitSelection[])])];
+  for (const sel of allOutfits) {
     const canvas = h("canvas") as HTMLCanvasElement;
     const selected = sel === parseOutfit(settings.mochiOutfit);
     const btn = h(
       "button",
       {
         class: `wardrobe-item${selected ? " on" : ""}`,
-        title: tl(OUTFIT_KEYS[sel]),
-        "aria-label": tl(OUTFIT_KEYS[sel]),
+        title: outfitNameOf(sel),
+        "aria-label": outfitNameOf(sel),
         role: "radio",
         "aria-checked": String(selected),
         type: "button",

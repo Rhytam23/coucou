@@ -18,7 +18,7 @@ object Protocol {
     /** One message never exceeds this; a longer line is a protocol error. */
     const val MAX_LINE_BYTES = 64 * 1024
     /** Optional features this app understands; the desktop offers back the ones it has switched on. */
-    val CAPABILITIES = listOf("chat", "details", "answers", "prefs", "diffs", "usage", "recap", "services", "relay", "drop", "launch", "voice")
+    val CAPABILITIES = listOf("chat", "details", "answers", "prefs", "diffs", "usage", "recap", "services", "room", "relay", "drop", "launch", "voice")
     const val CAP_CHAT = "chat"
     const val CAP_VOICE = "voice"
     /** Steps, last line, project folder name and colour of each session. */
@@ -27,6 +27,8 @@ object Protocol {
     const val CAP_ANSWERS = "answers"
     /** What Mochi wears on the computer (no switch there: it is no secret). */
     const val CAP_PREFS = "prefs"
+    /** Mochi's room live telemetry (coded time today, streak, CI weather, tool frames). */
+    const val CAP_ROOM = "room"
     /** The files an agent changed (a list on each session) and, when asked for one, its lines. */
     const val CAP_DIFFS = "diffs"
     /** How much of the Claude and Codex plans is used, and when they reset. */
@@ -93,6 +95,21 @@ data class Recap(
     val commands: Int, val allowed: Int, val denied: Int, val topAgent: String? = null, val project: String? = null,
 )
 
+/** One tool frame in Mochi's room. */
+data class RoomFrameMsg(val id: String, val value: String, val label: String, val dot: String? = null)
+
+/** Aggregate desktop snapshot for Mochi's room (no paths, secrets, emails, or command text). */
+data class RoomSnapshotMsg(
+    val minutes: Int,
+    val allowed: Int,
+    val denied: Int,
+    val streak: Int,
+    val weather: String,
+    val deploysToday: String,
+    val connectedTools: Set<String>,
+    val frames: List<RoomFrameMsg>,
+)
+
 /** One line of a service card. */
 data class ServiceLine(val label: String, val detail: String)
 
@@ -155,8 +172,10 @@ sealed interface ServerMsg {
     data class Approval(val request: ApprovalRequest) : ServerMsg
     data class ApprovalResolved(val fingerprint: String) : ServerMsg
     data class Question(val request: QuestionRequest) : ServerMsg
-    /** What Mochi wears on the computer: "auto" or an outfit, exactly one of [com.coucou.android.mochi.outfit.Wardrobe.SELECTIONS]. */
+    /** What Mochi wears on the computer: "auto", a built-in outfit, or `skin:<id>`. */
     data class Prefs(val outfit: String) : ServerMsg
+    /** Aggregate Mochi's room telemetry pushed from desktop when `room` capability is active. */
+    data class Room(val snapshot: RoomSnapshotMsg) : ServerMsg
     /** The relay's access key was replaced on the computer (only with the `relay` capability). */
     data class RelayAccess(val access: String) : ServerMsg
     /** The service cards the user allowed; an empty list takes them away. */
@@ -282,6 +301,8 @@ sealed interface ClientMsg {
     data object ChatModels : ClientMsg
     data class ChatSend(val id: String, val model: String, val text: String) : ClientMsg
     data class ChatCancel(val id: String) : ClientMsg
+    /** Updates Mochi's wardrobe selection on the computer (cap `prefs`). */
+    data class SetPrefs(val outfit: String) : ClientMsg
     /** New chat: the computer forgets its side of the conversation and stops a running answer. */
     data object ChatReset : ClientMsg
     /** Start a Claude Code session in [project] (an id of the computer's list, never a path) with [prompt]. */
@@ -376,6 +397,7 @@ object Wire {
             is ClientMsg.Answer -> o.put("type", "answer").put("fingerprint", m.fingerprint)
                 .put("picks", JSONArray(m.picks.map { JSONArray(it) }))
             is ClientMsg.GetDiff -> o.put("type", "getDiff").put("pillId", m.pillId).put("fileId", m.fileId)
+            is ClientMsg.SetPrefs -> o.put("type", "setPrefs").put("outfit", m.outfit)
             ClientMsg.ChatModels -> o.put("type", "chatModels")
             is ClientMsg.ChatSend -> o.put("type", "chatSend").put("id", m.id).put("model", m.model).put("text", m.text)
             is ClientMsg.ChatCancel -> o.put("type", "chatCancel").put("id", m.id)
@@ -457,7 +479,8 @@ object Wire {
                 "services" -> ServerMsg.Services(services(o.getJSONArray("services")))
                 "recap" -> ServerMsg.RecapMsg(recap(o))
                 "usage" -> ServerMsg.Usage(UsageSnapshot(plan(o.optJSONObject("claude")), plan(o.optJSONObject("codex"))))
-                "prefs" -> o.optString("outfit", "").takeIf { it in Wardrobe.SELECTIONS }?.let { ServerMsg.Prefs(it) }
+                "prefs" -> o.optString("outfit", "").takeIf { Wardrobe.isProtocolValid(it) }?.let { ServerMsg.Prefs(it) }
+                "room" -> room(o)?.let { ServerMsg.Room(it) }
                 "relayAccess" -> o.optString("access", "").takeIf(RelayPairing::isSecret)?.let { ServerMsg.RelayAccess(it) }
                 "pong" -> ServerMsg.Pong
                 "projects" -> ServerMsg.Projects(projects(o.getJSONArray("projects")))
@@ -657,6 +680,30 @@ object Wire {
             if (id < 0) return@mapNotNull null
             FileChange(id, name, f.optInt("added", 0).coerceAtLeast(0), f.optInt("removed", 0).coerceAtLeast(0), f.optBoolean("tooLarge", false), f.optBoolean("isNew", false))
         }.takeLast(Protocol.MAX_FILES)
+    }
+
+    private val ROOM_TOOL_IDS = setOf("stripe", "github", "vercel", "n8n", "calcom")
+    private val ROOM_WEATHER_IDS = setOf("sun", "cloudy", "rain", "storm", "clear")
+
+    private fun room(o: JSONObject): RoomSnapshotMsg? {
+        val weather = o.optString("weather", "clear").takeIf { it in ROOM_WEATHER_IDS } ?: "clear"
+        val minutes = o.optInt("minutes", -1).takeIf { it in 0..1440 } ?: return null
+        val allowed = o.optInt("allowed", 0).coerceIn(0, 100_000)
+        val denied = o.optInt("denied", 0).coerceIn(0, 100_000)
+        val streak = o.optInt("streak", 0).coerceIn(0, 10_000)
+        val deploysToday = oneLine(o.optString("deploysToday", "–"), 24).ifBlank { "–" }
+        val connected = strings(o.optJSONArray("connectedTools")).filter { it in ROOM_TOOL_IDS }.toSet()
+        val frames = o.optJSONArray("frames")?.let { arr ->
+            (0 until arr.length()).mapNotNull { i ->
+                val f = arr.optJSONObject(i) ?: return@mapNotNull null
+                val id = f.optString("id", "").takeIf { it in ROOM_TOOL_IDS } ?: return@mapNotNull null
+                val value = oneLine(f.optString("value", "–"), 32).ifBlank { "–" }
+                val label = oneLine(f.optString("label", ""), 40)
+                val dot = f.optString("dot", "").takeIf { it == "green" || it == "red" }
+                RoomFrameMsg(id, value, label, dot)
+            }.distinctBy { it.id }
+        }.orEmpty()
+        return RoomSnapshotMsg(minutes, allowed, denied, streak, weather, deploysToday, connected, frames)
     }
 
     /** The last segment of a path, without control characters and cut; null if nothing is left. */

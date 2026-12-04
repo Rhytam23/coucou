@@ -131,6 +131,7 @@ import com.coucou.android.ui.VoiceSheet
 import com.coucou.android.ui.BarClearance
 import com.coucou.android.ui.BottomBar
 import com.coucou.android.ui.PairConfirm
+import com.coucou.android.ui.RoomScreen
 import com.coucou.android.ui.ScanScreen
 import com.coucou.android.ui.SessionScreen
 import com.coucou.android.ui.ChatScreen
@@ -184,6 +185,9 @@ class MainActivity : ComponentActivity() {
                 }
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val tabs = Nav.tabs()
+                    val settingsListState = rememberSaveable(saver = androidx.compose.foundation.lazy.LazyListState.Saver) {
+                        androidx.compose.foundation.lazy.LazyListState()
+                    }
                     val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
                     val barVisible = Nav.barVisible(screen, keyboardOpen)
                     BackHandler(enabled = Nav.back(screen) != null) { Nav.back(screen)?.let { screen = it } }
@@ -221,9 +225,18 @@ class MainActivity : ComponentActivity() {
                                         onGallery = { screen = Screen.GALLERY }, onWardrobe = { screen = Screen.WARDROBE }, onOverlay = ::setOverlay,
                                         onDiagnostics = { screen = Screen.DIAGNOSTICS }, onLicences = { screen = Screen.LICENCES },
                                         onCoudrop = { screen = Screen.COUDROP },
+                                        onRoom = { screen = Screen.ROOM },
+                                        listState = settingsListState,
                                     )
                                     Screen.LICENCES -> LicencesScreen(onBack = { screen = Screen.SETTINGS })
                                     Screen.WARDROBE -> WardrobeScreen(model, onBack = { screen = Screen.SETTINGS })
+                                    Screen.ROOM -> RoomScreen(
+                                        model,
+                                        onBack = { screen = Screen.SETTINGS },
+                                        onApprove = ::approve,
+                                        onDeny = { model.decide(it, allow = false) },
+                                        onAnswerQuestion = { questionPill = it },
+                                    )
                                     Screen.DIAGNOSTICS -> DiagnosticsScreen(model, onBack = { screen = Screen.SETTINGS })
                                     Screen.HISTORY -> HistoryScreen(model, onBack = { screen = Screen.ACTIVITY })
                                     Screen.COUDROP -> com.coucou.android.ui.coudrop.CoudropScreen(model, onBack = null)
@@ -439,7 +452,7 @@ internal fun Home(
 
     // The hero wears what the computer says, or what the user picked here (a new engine starts dressed, a change animates).
     val dressed = remember { HashSet<MochiEngine>() }
-    model.dress().let { outfit -> if (dressed.add(engine)) engine.setOutfit(outfit, animated = false) else engine.setOutfit(outfit) }
+    model.dressSelection().let { outfit -> if (dressed.add(engine)) engine.setOutfit(outfit, animated = false) else engine.setOutfit(outfit) }
 
     // The hero's Mochi wears its agent's colour, like the small ones (never white by default).
     engine.bodyColor = focus?.let { HomePanel.colorHex(it) }?.let { HomePanel.rgb(it) }

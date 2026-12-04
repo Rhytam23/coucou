@@ -22,7 +22,7 @@ import {
 } from "../core/closed";
 import {
   EXPANDED_CORNER, EXPANDED_W, NOTCH_H, NOTCH_W, PANEL_H, PANEL_W,
-  ROUNDED_CORNER, VIEW_LAYOUTS, botGlowColor, botGlowOpacity, botPosition, chatPromptHeight,
+  ROUNDED_CORNER, VIEW_LAYOUTS, botGlowOpacity, botPosition, chatPromptHeight,
   islandSize,
   QUESTION_PICKER_H,
   type BotEmoteName, type IslandMode, type IslandViewName,
@@ -38,6 +38,7 @@ import { Greeting } from "../mochi/greeting";
 import { GlobalWorkStreak } from "../mochi/work-streak";
 import { syncMiniBotStates, tickMiniBots } from "../mochi/minibots";
 import { SeasonCache, parseOutfit } from "../mochi/wardrobe";
+import { glowColor } from "../mochi/skin-outfits";
 import { UploadCanvas } from "../upload/canvas";
 import { USC, UploadSeq, uploadProgressCurve } from "../upload/sequence";
 import { language, t, tl } from "../i18n/i18n";
@@ -160,6 +161,8 @@ export class Island {
   private measureCtx: CanvasRenderingContext2D | null = null;
 
   private header!: ViewHost;
+  /** What the cards' buttons do, for answers given in Mochi's room. */
+  private cardActions!: ViewActions;
   private views!: Map<IslandViewName, ViewHost>;
   private uploadCanvas!: UploadCanvas;
   /** The sessions listed on the drop card while a file is over it. */
@@ -186,6 +189,7 @@ export class Island {
   private prevClosedIsland?: string;
   private prevShowBattery?: boolean;
   private prevShowBatteryPct?: boolean;
+  private prevOutfit?: string;
   private morphTimer: number | null = null;
   private botCx = new Spring(46);
   private botCy = new Spring(16);
@@ -382,6 +386,17 @@ export class Island {
     }
     this.fsm.pinned = false;
     this.setView(State.defaultView());
+  }
+
+  /**
+   * A click under Mochi's room (hub/pages/room.ts): the card's own Deny, Allow
+   * or Reply in terminal, for the request it was shown, and only while that
+   * request is still the one waiting.
+   */
+  answerFromRoom(requestId: string, decision: "allow" | "deny" | "terminal") {
+    if (State.pendingApproval?.requestId !== requestId || State.pendingApproval.questions) return;
+    if (decision === "terminal") this.cardActions.answerInTerminal();
+    else this.cardActions.decide(decision);
   }
 
   /**
@@ -600,6 +615,7 @@ export class Island {
       this.compactPlanLabel,
     );
 
+    this.cardActions = actions;
     this.header = buildHeader(actions);
     this.views = buildViews(actions, () => this.animateGeometry(false));
     this.viewsEl = h("div", { id: "views" });
@@ -3063,7 +3079,7 @@ export class Island {
 
     if (!this.visualTucked && State.mode === "expanded" && State.view !== "uploading" && !greetingActive && !this.uploadActive && !away) {
       const d = p.diameter;
-      const color = botGlowColor(State.effectiveState);
+      const color = glowColor(State.effectiveState, this.engine.outfit); // a skin gives its own
       this.botGlow.style.display = "block";
       this.botGlow.style.visibility = "visible";
       this.botGlow.style.width = `${d * 2.2}px`;
@@ -3422,6 +3438,11 @@ export class Island {
     }
 
     this.scheduleClosedLife();
+    const outfitChanged = this.prevOutfit !== undefined && this.prevOutfit !== State.settings.mochiOutfit;
+    this.prevOutfit = State.settings.mochiOutfit;
+    if (outfitChanged && State.mode === "hidden") {
+      this.closedAwakeUntil = Math.max(this.closedAwakeUntil, performance.now() + 800);
+    }
     Sound.setEnabled(State.settings.soundEnabled);
     Sound.setVolume(State.settings.soundVolume);
     this.fsm.homeToPetitDelay = State.settings.autoCloseInterval;

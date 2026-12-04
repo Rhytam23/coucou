@@ -258,8 +258,37 @@ class ScreenshotQaTest {
 
     @Test fun afterSettingsLight() = capture("after_settings_light", ThemeChoice.LIGHT) { m ->
         TabShell(Tab.SETTINGS) {
-            SettingsScreen(m, onHistory = {}, onGallery = {}, onWardrobe = {}, onOverlay = {}, onDiagnostics = {}, onLicences = {}, onCoudrop = {})
+            SettingsScreen(m, onHistory = {}, onGallery = {}, onWardrobe = {}, onOverlay = {}, onDiagnostics = {}, onLicences = {}, onCoudrop = {}, onRoom = {})
         }
+    }
+
+    @Test fun afterWardrobeDark() = capture("after_wardrobe_dark", ThemeChoice.DARK) { m ->
+        m.updateSettings(m.settings.copy(outfit = "skin:alien"))
+        WardrobeScreen(m, onBack = {})
+    }
+
+    @Test fun afterWardrobeNarrowLargeFont() = capture(
+        name = "after_wardrobe_360_largefont",
+        theme = ThemeChoice.LIGHT,
+        widthDp = 360,
+        fontScale = 1.3f,
+    ) { m ->
+        WardrobeScreen(m, onBack = {})
+    }
+
+    @Test fun afterRoomDark() = capture("after_room_dark", ThemeChoice.DARK) { m ->
+        m.updateSettings(m.settings.copy(roomEnabled = true))
+        RoomScreen(m, onBack = {}, onApprove = {}, onDeny = {}, onAnswerQuestion = {})
+    }
+
+    @Test fun afterRoomNarrowLargeFont() = capture(
+        name = "after_room_360_largefont",
+        theme = ThemeChoice.LIGHT,
+        widthDp = 360,
+        fontScale = 1.3f,
+    ) { m ->
+        m.updateSettings(m.settings.copy(roomEnabled = true))
+        RoomScreen(m, onBack = {}, onApprove = {}, onDeny = {}, onAnswerQuestion = {})
     }
 
     @Test fun afterChatDark() = capture("after_chat_dark", ThemeChoice.DARK) { m ->

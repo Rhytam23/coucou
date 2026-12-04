@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -220,6 +222,8 @@ fun SettingsScreen(
     onDiagnostics: () -> Unit,
     onLicences: () -> Unit,
     onCoudrop: () -> Unit = {},
+    onRoom: () -> Unit = {},
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val s = model.settings
     val uri = LocalUriHandler.current
@@ -228,10 +232,18 @@ fun SettingsScreen(
     var languageOpen by rememberSaveable { mutableStateOf(false) }
     val currentLang = AppLanguage.current(context)
     val langLabel = Languages.ALL.firstOrNull { it.tag == currentLang }?.name ?: stringResource(R.string.language_system)
+    val appVersion = remember(context) {
+        runCatching {
+            val pi = context.packageManager.getPackageInfo(context.packageName, 0)
+            val code = pi.longVersionCode
+            "${pi.versionName ?: "?"} ($code)"
+        }.getOrDefault("?")
+    }
 
     Box(Modifier.fillMaxSize().background(t.bg.c())) {
         LazyColumn(
             Modifier.fillMaxSize().padding(horizontal = Gutter),
+            state = listState,
             contentPadding = PaddingValues(top = 4.dp, bottom = BarClearance),
             verticalArrangement = Arrangement.spacedBy(Gap),
         ) {
@@ -475,6 +487,8 @@ fun SettingsScreen(
                     RowDivider(startIndent = 16.dp)
                     LinkRow(stringResource(R.string.history_title), onClick = onHistory)
                     RowDivider(startIndent = 16.dp)
+                    LinkRow(stringResource(R.string.room_title), onClick = onRoom)
+                    RowDivider(startIndent = 16.dp)
                     LinkRow(stringResource(R.string.wardrobe_title), onClick = onWardrobe)
                     RowDivider(startIndent = 16.dp)
                     LinkRow(stringResource(R.string.gallery), onClick = onGallery)
@@ -487,6 +501,10 @@ fun SettingsScreen(
                 Panel {
                     Column(Modifier.padding(Spacing.INSIDE.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.about_credit), style = TypeScale.BODY.style(t.text.c()))
+                        Text(
+                            stringResource(R.string.about_version, appVersion),
+                            style = TypeScale.SECONDARY.style(t.textDim.c()),
+                        )
                         Text(
                             stringResource(R.string.about_repo),
                             Modifier.heightIn(min = Spacing.MIN_TOUCH.dp).clickable(role = Role.Button) { runCatching { uri.openUri(Attribution.REPO_URL) } }.padding(vertical = 14.dp),

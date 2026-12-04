@@ -36,6 +36,8 @@ interface LinkListener {
     fun onQuestion(request: QuestionRequest) {}
     /** What Mochi wears on the computer: "auto" or an outfit (only with the `prefs` capability). */
     fun onPrefs(outfit: String) {}
+    /** Aggregate room snapshot pushed by computer (only with the `room` capability). */
+    fun onRoom(snapshot: RoomSnapshotMsg?) {}
     /** A part of a file's diff the phone asked for (only with the `diffs` capability). */
     fun onDiff(part: ServerMsg.Diff) {}
     /** The plan usage (only with the `usage` capability); both plans null: nothing to show any more. */
@@ -113,6 +115,9 @@ interface DesktopLink {
 
     /** Sends the picks for a question; false if the link is down or the computer did not offer `answers`. */
     fun answer(fingerprint: String, picks: List<List<String>>): Boolean = false
+
+    /** Sends a wardrobe outfit/skin choice to the computer (`prefs` cap); returns false if offline or unsupported. */
+    fun setOutfit(outfit: String): Boolean = false
 
     /** Asks for the lines of a file in a session's list; false if the link is down or the computer did not offer `diffs`. */
     fun getDiff(pillId: String, fileId: Long): Boolean = false
@@ -208,6 +213,8 @@ class LinkClient(
     @Volatile private var answersOffered = false
     /** The computer's welcome offered `prefs` on this connection. */
     @Volatile private var prefsOffered = false
+    /** The computer's welcome offered `room` on this connection. */
+    @Volatile private var roomOffered = false
     /** The computer's welcome offered `diffs` on this connection. */
     @Volatile private var diffsOffered = false
     /** The computer's welcome offered `usage` on this connection. */
@@ -316,6 +323,9 @@ class LinkClient(
         }
     }
 
+    override fun setOutfit(outfit: String): Boolean =
+        prefsOffered && Protocol.CAP_PREFS in caps && com.coucou.android.mochi.outfit.Wardrobe.isProtocolValid(outfit) && queue(ClientMsg.SetPrefs(outfit))
+
     /** Asks for the lines of a file of the session list. False if the computer did not offer `diffs` or the link is down. */
     override fun getDiff(pillId: String, fileId: Long): Boolean =
         diffsOffered && Protocol.CAP_DIFFS in caps && queue(ClientMsg.GetDiff(pillId, fileId))
@@ -422,6 +432,7 @@ class LinkClient(
                 answersOffered = false
                 prefsOffered = false
                 diffsOffered = false
+                roomOffered = false
                 usageOffered = false
                 recapOffered = false
                 servicesOffered = false
@@ -471,6 +482,7 @@ class LinkClient(
                     answersOffered = Protocol.CAP_ANSWERS in msg.caps
                     prefsOffered = Protocol.CAP_PREFS in msg.caps
                     diffsOffered = Protocol.CAP_DIFFS in msg.caps
+                    roomOffered = Protocol.CAP_ROOM in msg.caps
                     usageOffered = Protocol.CAP_USAGE in msg.caps
                     recapOffered = Protocol.CAP_RECAP in msg.caps
                     servicesOffered = Protocol.CAP_SERVICES in msg.caps
@@ -501,6 +513,7 @@ class LinkClient(
                 // Only on a connection that was offered `relay`, and only a well-formed key.
                 is ServerMsg.RelayAccess -> if (relayOffered && Protocol.CAP_RELAY in caps) listener.onRelayAccess(msg.access)
                 is ServerMsg.Prefs -> if (prefsOffered && Protocol.CAP_PREFS in caps) listener.onPrefs(msg.outfit)
+                is ServerMsg.Room -> if (roomOffered && Protocol.CAP_ROOM in caps) listener.onRoom(msg.snapshot)
                 ServerMsg.Pong -> {}
                 // Only on a connection that was offered `launch`: a computer that did not offer it cannot fill the list.
                 is ServerMsg.Projects -> if (launchOffered && Protocol.CAP_LAUNCH in caps) listener.onProjects(msg.projects)

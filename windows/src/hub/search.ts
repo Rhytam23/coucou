@@ -101,6 +101,13 @@ export const SETTINGS_ENTRIES: SettingsSearchEntry[] = [
   { id: "flow.app", page: "flowsettings", title: "hub.settings.app", terms: ["hub.settings.dock", "hub.settings.open-at-launch"] },
   { id: "flow.privacy", page: "flowsettings", title: "hub.settings.privacy", terms: ["hub.settings.keep"] },
 
+  // Notch → Mochi's room
+  {
+    id: "room.settings", page: "room", title: "In the room",
+    terms: ["Mochi's room", "Show the room", "Mochi goes to the door", "Weather at the window", "Day and night"],
+  },
+  { id: "room.tools", page: "room", title: "Tools on the walls", terms: ["Stripe", "GitHub", "Vercel", "n8n", "Cal.com"] },
+
   // Notch → General
   { id: "general.demo", page: "general", title: "demo.groupbox.title", terms: [] },
   { id: "general.sound", page: "general", title: "Sound", terms: ["Enable sounds", "Volume", "Open sounds folder", "Reload sounds"] },
@@ -113,7 +120,8 @@ export const SETTINGS_ENTRIES: SettingsSearchEntry[] = [
   { id: "general.recap", page: "general", title: "Weekly recap", terms: ["Keep a history of my coding sessions", "Hide project names in shared images", "Clear history"] },
   { id: "general.language", page: "general", title: "Language", terms: ["Restart Coucou"] },
 
-  // Notch → Appearance
+  // Notch → Wardrobe & Appearance
+  { id: "wardrobe.outfit", page: "wardrobe", title: "Wardrobe", terms: ["Auto (seasons)", "None", "Santa hat", "Your own skins", "Open skins folder"] },
   { id: "appearance.wardrobe", page: "appearance", title: "Wardrobe", terms: ["Mochi's outfit", "Outfits", "Party hat", "Santa hat", "Crown", "Follow the seasons"] },
   { id: "appearance.notch", page: "appearance", title: "Notch appearance", terms: ["Style", "Notch", "Island", "Dynamic Island", "Size", "Smart notch", "Closed island shows", "Show clock in the island", "Open on hover", "Theme", "Display"] },
 

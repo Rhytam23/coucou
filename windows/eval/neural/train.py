@@ -23,6 +23,14 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def free_disk_bytes(path):
+    """Return free bytes on the filesystem for `path`, walking up to the nearest existing parent."""
+    probe = Path(path).resolve()
+    while not probe.exists() and probe.parent != probe:
+        probe = probe.parent
+    return shutil.disk_usage(probe).free
+
+
 def unload_ollama_models():
     try:
         with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=3) as resp:
@@ -115,12 +123,15 @@ def main():
         p.error("training requires --base and a fresh --out")
     if a.out.exists():
         p.error("choose a fresh run directory")
-    if shutil.disk_usage(a.out.resolve().parent).free < 3 * 1024**3:
+    if free_disk_bytes(a.out) < 3 * 1024**3:
         p.error("insufficient checkpoint space (< 3 GiB free)")
 
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    if os.name == "nt":
+        os.environ.setdefault("PYTORCH_ALLOC_CONF", "max_split_size_mb:128")
+    else:
+        os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
 
     from dataset import BASE, REVISION, examples
     import torch
@@ -215,6 +226,9 @@ def main():
             )
             return (loss, hidden) if return_outputs else loss
 
+    if a.adapter and not a.adapter.exists():
+        p.error(f"adapter directory not found: {a.adapter}")
+
     if audit["trainingBase"] != BASE or audit["trainingRevision"] != REVISION:
         p.error("audit identifies a different base")
     for shard in audit["shards"]:
@@ -240,6 +254,18 @@ def main():
             if line.strip()
             for batch in examples(json.loads(line), tok, registry["prompt"], max_len)
         ]
+
+    if a.stage == "dpo":
+        pref_path = a.data / "preferences.jsonl"
+        pref_sha = (validation.get("dpoPreferences") or {}).get("sha256")
+        if pref_sha and sha(pref_path) != pref_sha:
+            p.error("preferences corpus changed since validation")
+        prefs = [json.loads(l) for l in pref_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    else:
+        train_data, dev = split_examples("train"), split_examples("validation")
+        if a.stage == "pilot":
+            train_data = train_data[:16]
+            dev = dev[:16]
 
     set_seed(a.seed)
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
@@ -303,7 +329,15 @@ def main():
     model.enable_input_require_grads()
 
     if a.adapter:
+        # Temporarily hide hf_device_map so PeftModel.from_pretrained does not trigger
+        # Accelerate's infer_auto_device_map/dispatch_model and move GPU layers back to CPU.
+        saved_dmap = getattr(model, "hf_device_map", None)
+        if saved_dmap is not None:
+            delattr(model, "hf_device_map")
         model = PeftModel.from_pretrained(model, a.adapter, is_trainable=True, local_files_only=True)
+        if saved_dmap is not None:
+            model.base_model.model.hf_device_map = saved_dmap
+            model.hf_device_map = saved_dmap
     else:
         model = get_peft_model(
             model,
@@ -321,8 +355,6 @@ def main():
 
     if a.stage == "dpo":
         # Lightweight reference-free ORPO/SimPO margin optimization over curated DPO pairs.
-        pref_path = a.data / "preferences.jsonl"
-        prefs = [json.loads(l) for l in pref_path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
         def encode_pair(row):
             opts = dict(tools=row["tools"] or None, tokenize=False, enable_thinking=False)
@@ -348,6 +380,7 @@ def main():
         model.train()
         steps = 0
         max_steps = a.max_steps if a.max_steps > 0 else len(encoded_pairs)
+        total_opt_steps = (max_steps + a.grad_accum - 1) // a.grad_accum
         optimizer.zero_grad()
 
         def mean_logp(input_ids, labels):
@@ -367,24 +400,32 @@ def main():
                 optimizer.step()
                 optimizer.zero_grad()
                 steps += 1
+                torch.cuda.empty_cache()
+                elapsed = round(time.monotonic() - start, 3)
+                loss_val = round(float(simpo_loss.item()), 4)
+                margin_val = round(float((lp_w - lp_l).item()), 4)
+                peak_bytes = torch.cuda.max_memory_allocated()
+                print(
+                    f"[dpo] step={steps}/{total_opt_steps} pair={idx + 1}/{max_steps} "
+                    f"loss={loss_val:.4f} margin={margin_val:.4f} "
+                    f"peakVramMiB={peak_bytes / (1024 * 1024):.1f} elapsed={elapsed:.1f}s",
+                    flush=True,
+                )
+                a.out.mkdir(parents=True, exist_ok=True)
                 with (a.out / "metrics.jsonl").open("a", encoding="utf-8") as log:
                     log.write(
                         json.dumps(
                             dict(
                                 step=steps,
-                                loss=round(float(simpo_loss.item()), 4),
-                                margin=round(float((lp_w - lp_l).item()), 4),
-                                elapsedSeconds=round(time.monotonic() - start, 3),
-                                peakVramBytes=torch.cuda.max_memory_allocated(),
+                                loss=loss_val,
+                                margin=margin_val,
+                                elapsedSeconds=elapsed,
+                                peakVramBytes=peak_bytes,
                             )
                         )
                         + "\n"
                     )
     else:
-        train_data, dev = split_examples("train"), split_examples("validation")
-        if a.stage == "pilot":
-            train_data = train_data[:16]
-            dev = dev[:16]
 
         class Metrics(TrainerCallback):
             def on_log(self, args, state, control, logs=None, **kwargs):

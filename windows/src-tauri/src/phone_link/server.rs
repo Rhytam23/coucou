@@ -312,6 +312,7 @@ where
     let recap = asked("recap") && shared.features.recap();
     let relay = asked("relay") && shared.features.relay();
     let drop = asked("drop");
+    let room = asked("room");
     let services: Vec<String> = if asked("services") { shared.features.services() } else { Vec::new() };
     let launch = asked("launch") && shared.features.launch();
     let mut offered: Vec<&str> = Vec::new();
@@ -345,6 +346,9 @@ where
     if drop {
         offered.push("drop");
     }
+    if room {
+        offered.push("room");
+    }
     if !services.is_empty() {
         offered.push("services");
     }
@@ -370,6 +374,7 @@ where
             services,
             launch,
             drop,
+            room,
             device_name: device_name.clone(),
         },
     );
@@ -425,6 +430,11 @@ where
             }
             Some(t) if t.starts_with("drop") => {
                 shared.hub.handle_drop_message(&msg);
+            }
+            Some("setPrefs") if prefs => {
+                if let Some(outfit) = msg["outfit"].as_str() {
+                    shared.hub.set_prefs(outfit);
+                }
             }
             Some("bye") => break,
             Some(t) if t.starts_with("chat") => {

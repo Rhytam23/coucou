@@ -88,6 +88,10 @@ def query_gpu_stats():
         return None
 
 
+class BridgeClosedError(RuntimeError):
+    """Raised when the serve_fixtures subprocess closes unexpectedly."""
+
+
 @contextmanager
 def fixture(exe, model, ctx=8192):
     with tempfile.TemporaryDirectory(prefix="coucou-neural-", dir=WINDOWS / "target") as temp:
@@ -95,6 +99,7 @@ def fixture(exe, model, ctx=8192):
         (base / ".neural-fixture").touch()
         root = base / "workspace"
         root.mkdir()
+        stderr_path = base / "fixture.stderr.log"
         env = dict(
             os.environ,
             COUCOU_NEURAL_FIXTURE=str(root),
@@ -103,41 +108,56 @@ def fixture(exe, model, ctx=8192):
             APPDATA=str(base / "roaming"),
             LOCALAPPDATA=str(base / "local"),
         )
-        with subprocess.Popen(
-            [
-                exe,
-                "voice::executor::neural_fixture::serve_fixtures",
-                "--exact",
-                "--ignored",
-                "--nocapture",
-                "--test-threads=1",
-            ],
-            cwd=WINDOWS,
-            env=env,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-        ) as proc:
-            try:
-                for line in proc.stdout:
-                    if "NEURAL_READY" in line:
-                        break
-                else:
-                    raise RuntimeError("Fixture bridge failed to initialize")
+        with stderr_path.open("w+", encoding="utf-8", errors="replace") as stderr_file:
+            with subprocess.Popen(
+                [
+                    exe,
+                    "voice::executor::neural_fixture::serve_fixtures",
+                    "--exact",
+                    "--ignored",
+                    "--nocapture",
+                    "--test-threads=1",
+                ],
+                cwd=WINDOWS,
+                env=env,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=stderr_file,
+                text=True,
+                encoding="utf-8",
+            ) as proc:
+                def bridge_detail():
+                    rc = proc.poll()
+                    stderr_file.flush()
+                    tail = ""
+                    try:
+                        tail = " | ".join(stderr_path.read_text(encoding="utf-8", errors="replace").splitlines()[-5:])
+                    except Exception:
+                        pass
+                    return f"rc={rc}" + (f" stderr={tail!r}" if tail else "")
 
-                def request(op, **fields):
-                    proc.stdin.write(dump(dict(op=op, **fields)) + "\n")
-                    proc.stdin.flush()
+                try:
                     for line in proc.stdout:
-                        if line.startswith("NEURAL "):
-                            return json.loads(line[7:])
-                    raise RuntimeError("Fixture bridge closed")
+                        if "NEURAL_READY" in line:
+                            break
+                    else:
+                        raise BridgeClosedError(f"Fixture bridge failed to initialize ({bridge_detail()})")
 
-                yield root, request
-            finally:
-                if proc.stdin:
-                    proc.stdin.close()
+                    def request(op, **fields):
+                        try:
+                            proc.stdin.write(dump(dict(op=op, **fields)) + "\n")
+                            proc.stdin.flush()
+                        except OSError as exc:
+                            raise BridgeClosedError(f"Fixture bridge write failed ({bridge_detail()}): {exc}") from exc
+                        for line in proc.stdout:
+                            if line.startswith("NEURAL "):
+                                return json.loads(line[7:])
+                        raise BridgeClosedError(f"Fixture bridge closed ({bridge_detail()})")
+
+                    yield root, request
+                finally:
+                    if proc.stdin:
+                        proc.stdin.close()
 
 
 def scrub(text, root):
@@ -558,23 +578,39 @@ def main():
             print(c["id"], score["passed"], score["checks"], flush=True)
             scores.append(score)
     else:
-        with fixture(exe, args.model, ctx=args.ctx) as (root, rpc):
-            registry = rpc("registry")
-            write(args.out / "registry.json", json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
-            for idx, c in enumerate(suite, 1):
-                record, score = run(c, root, rpc, registry, reference)
-                if reference:
-                    if not score["passed"]:
-                        raise ValueError(f"Reference failed {c['id']}: {score}")
-                    records.append(record)
-                    if idx % 100 == 0 or idx == len(suite):
-                        print(f"[capture] {idx}/{len(suite)} validated", flush=True)
-                else:
-                    gpu = query_gpu_stats()
-                    if gpu:
-                        vram_samples.append(gpu["vramUsedMiB"])
-                    print(c["id"], score["passed"], score["checks"], flush=True)
-                scores.append(score)
+        batch_size = 10
+        retries = Counter()
+        for start_idx in range(0, len(suite), batch_size):
+            pending_batch = list(suite[start_idx : start_idx + batch_size])
+            while pending_batch:
+                try:
+                    with fixture(exe, args.model, ctx=args.ctx) as (root, rpc):
+                        if registry is None:
+                            registry = rpc("registry")
+                            write(args.out / "registry.json", json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
+                        while pending_batch:
+                            c = pending_batch[0]
+                            record, score = run(c, root, rpc, registry, reference)
+                            if reference:
+                                if not score["passed"]:
+                                    raise ValueError(f"Reference failed {c['id']}: {score}")
+                                records.append(record)
+                                done_count = len(records)
+                                if done_count % 100 == 0 or done_count == len(suite):
+                                    print(f"[capture] {done_count}/{len(suite)} validated", flush=True)
+                            else:
+                                gpu = query_gpu_stats()
+                                if gpu:
+                                    vram_samples.append(gpu["vramUsedMiB"])
+                                print(c["id"], score["passed"], score["checks"], flush=True)
+                            scores.append(score)
+                            pending_batch.pop(0)
+                except BridgeClosedError as exc:
+                    cid = pending_batch[0]["id"]
+                    retries[cid] += 1
+                    if retries[cid] > 1:
+                        raise
+                    print(f"[warn] {exc}; restarting fixture bridge and retrying {cid}", flush=True)
 
     if reference:
         for split in ("train", "validation", "test"):

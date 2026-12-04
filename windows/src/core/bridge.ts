@@ -291,6 +291,24 @@ export interface PhoneLinkService {
   items: { label: string; detail: string }[];
 }
 
+export interface PhoneLinkRoomFrame {
+  id: string;
+  value: string;
+  label: string;
+  dot?: "green" | "red";
+}
+
+export interface PhoneLinkRoomSnapshot {
+  minutes: number;
+  allowed: number;
+  denied: number;
+  streak: number;
+  weather: string;
+  deploysToday: string;
+  connectedTools: string[];
+  frames: PhoneLinkRoomFrame[];
+}
+
 export interface PhoneServicesStatus {
   /** The services allowed for the phone. */
   services: string[];
@@ -339,7 +357,7 @@ export const Bridge = {
       return {
         settings: storedSettings,
         screen: { x: 0, y: 0, width: window.innerWidth || 1920, height: window.innerHeight || 1080, scale: window.devicePixelRatio || 1 },
-        version: "0.6.2",
+        version: "0.7.0",
         hookPath: "",
         cursorPoll: false,
         battery: {
@@ -564,8 +582,9 @@ export const Bridge = {
   phoneLinkPublish: (sessions: PhoneLinkSession[], approval: PhoneLinkApproval | null) =>
     call<void>("phone_link_publish", { sessions, approval }),
   phoneLinkPublishQuestion: (question: PhoneLinkQuestion | null) => call<void>("phone_link_publish_question", { question }),
-  /** What Mochi wears ("auto" or an outfit), for phones that asked for it. */
+  /** What Mochi wears ("auto", an outfit, or "skin:<id>"), for phones that asked for it. */
   phoneLinkPublishPrefs: (outfit: string) => call<void>("phone_link_publish_prefs", { outfit }),
+  phoneLinkPublishRoom: (room: PhoneLinkRoomSnapshot) => call<void>("phone_link_publish_room", { room }),
 
   // ── Coudrop / Vayli Drop (Zero-QR Local File Transfer) ────────────────────
   coudropGetDevice: () => call<VayliDropDevice>("coudrop_get_device"),
@@ -626,6 +645,10 @@ export const Bridge = {
   ingestFile: (path: string) => callOrThrow<DroppedFile>("ingest_file", { path }),
   /** Only ever tells you whether a key exists — never its value. */
   secretPresent: (key: string) => call<boolean>("secret_present", { key }),
+  /** The user's own skin files (<config>/skins/*.json), as text. */
+  userSkins: () => call<string[]>("user_skins"),
+  /** Opens the user's skins folder in the file manager. */
+  openSkinsFolder: () => call<void>("open_skins_folder"),
   /** Whether Claude can answer: the API key, or else the user's own Claude Code. */
   claudeReady: () => call<boolean>("claude_ready"),
   /** Settings → Chat → Your AI subscriptions: each switch and whether its tool is installed. */

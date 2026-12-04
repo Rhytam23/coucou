@@ -16,7 +16,7 @@ class NavigationTest {
 
     @Test fun theBarShowsOnTheFourRootsOnly() {
         for (s in listOf(Screen.HOME, Screen.ACTIVITY, Screen.COUDROP, Screen.SETTINGS)) assertTrue("$s", Nav.barVisible(s, keyboardOpen = false))
-        for (s in listOf(Screen.CHAT, Screen.HISTORY, Screen.GALLERY, Screen.DIAGNOSTICS, Screen.LICENCES, Screen.SESSION, Screen.SCAN)) assertFalse("$s", Nav.barVisible(s, false))
+        for (s in listOf(Screen.CHAT, Screen.HISTORY, Screen.GALLERY, Screen.WARDROBE, Screen.ROOM, Screen.DIAGNOSTICS, Screen.LICENCES, Screen.SESSION, Screen.SCAN)) assertFalse("$s", Nav.barVisible(s, false))
     }
 
     @Test fun theBarHidesWhileTheKeyboardIsOpen() {
@@ -33,6 +33,8 @@ class NavigationTest {
         assertEquals(Screen.HOME, Nav.back(Screen.SCAN))
         assertEquals(Screen.ACTIVITY, Nav.back(Screen.HISTORY))
         assertEquals(Screen.SETTINGS, Nav.back(Screen.GALLERY))
+        assertEquals(Screen.SETTINGS, Nav.back(Screen.WARDROBE))
+        assertEquals(Screen.SETTINGS, Nav.back(Screen.ROOM))
         assertEquals(Screen.SETTINGS, Nav.back(Screen.DIAGNOSTICS))
     }
 
@@ -49,7 +51,7 @@ class NavigationTest {
     }
 
     @Test fun pagesBelowSettingsKeepSettingsHighlighted() {
-        for (s in listOf(Screen.SETTINGS, Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES)) assertEquals(Tab.SETTINGS, Nav.tabOf(s))
+        for (s in listOf(Screen.SETTINGS, Screen.ROOM, Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES)) assertEquals(Tab.SETTINGS, Nav.tabOf(s))
         assertEquals(Tab.ACTIVITY, Nav.tabOf(Screen.HISTORY))
         assertEquals(Tab.COUDROP, Nav.tabOf(Screen.COUDROP))
         assertNull(Nav.tabOf(Screen.CHAT))

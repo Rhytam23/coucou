@@ -7,12 +7,15 @@ import { State, type Settings } from "./core/state";
 import { needsCompanionOnboarding } from "./core/companion-identity";
 import { Island } from "./island/island";
 import { registerHookHandlers } from "./island/hooks";
+import { loadUserSkins } from "./mochi/skin-loader";
+import { isSkinSelection } from "./mochi/skins";
 import { registerPhoneLink } from "./island/phone-link";
 import { registerIntegrationHandlers, refreshConfigured } from "./island/integrations";
 import { registerShortcutHandlers } from "./island/shortcuts";
 import { registerVoiceHandlers } from "./island/voice";
 import { applySpotify, registerSpotifyHandlers } from "./island/spotify";
 import { registerWhatsAppHandlers } from "./island/whatsapp";
+import { registerRoomLink } from "./island/room";
 import { SPOTIFY_ID } from "./core/spotify";
 import { Recap } from "./recap/recap";
 import { Updates } from "./island/update";
@@ -62,6 +65,7 @@ async function main() {
       BatteryMonitor.initialize(boot.battery);
     }
   }
+  void loadUserSkins(); // the user's own skins (<config>/skins), for a chosen skin
 
   // A language change redraws the island in place: the texts given as tl(…)
   // relabel themselves (views/dom.ts) and the views redraw the rest on this
@@ -191,6 +195,12 @@ async function main() {
     }
     applyLanguage();
     island.applySettings();
+    if (s.mochiOutfit?.startsWith("skin:") && !isSkinSelection(s.mochiOutfit)) {
+      void loadUserSkins().then(() => {
+        island.applySettings();
+        State.notify();
+      });
+    }
     State.loadIntegrationTasks();
     // A new main tool comes to the front, as on macOS.
     if (State.mainPillId !== previousMain) State.setFocus(State.mainPillId);
@@ -204,6 +214,8 @@ async function main() {
   registerVoiceHandlers();
   registerSpotifyHandlers(island);
   registerWhatsAppHandlers(island);
+  // Mochi's room, in the Coucou window: fed only while it is on screen.
+  registerRoomLink(island);
   // New versions: Rust offers the card, the island opens it when nothing else waits.
   await Updates.register(island);
   // Rust may have read Spotify before this page listened: ask once.

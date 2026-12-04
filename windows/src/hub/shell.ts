@@ -16,7 +16,7 @@ import { searchSettings, type SettingsSearchHit } from "./search";
 
 export type PageId =
   | "dictation" | "notes" | "insights" | "dictionary" | "snippets" | "styles" | "flowsettings"
-  | "general" | "appearance" | "pills" | "agents" | "chat" | "voice" | "integrations" | "phone" | "coudrop" | "shortcuts"
+  | "room" | "general" | "wardrobe" | "appearance" | "pills" | "agents" | "chat" | "voice" | "integrations" | "phone" | "coudrop" | "shortcuts"
   | "mailOverview" | "mailRules" | "mailBanned" | "mailVIP";
 
 interface PageDef {
@@ -38,7 +38,9 @@ export const FLOW_PAGES: PageDef[] = [
 ];
 
 export const NOTCH_PAGES: PageDef[] = [
+  { id: "room", icon: "door", title: () => t("Mochi's room") },
   { id: "general", icon: "gear", title: () => t("General"), subtitle: () => t("{name}, sounds, and how the island behaves.", { name: State.companionName }) },
+  { id: "wardrobe", icon: "shirt", title: () => t("Wardrobe"), subtitle: () => t("What Mochi wears: outfits and skins.") },
   { id: "appearance", icon: "palette", title: () => t("Appearance"), subtitle: () => t("{name}'s wardrobe, resting notch mode, and visual styling.", { name: State.companionName }) },
   { id: "pills", icon: "grid", title: () => t("Active pills"), subtitle: () => t("The pills shown in the island, their order and their colours.") },
   { id: "agents", icon: "terminal", title: () => t("Agents"), subtitle: () => t("Claude Code, Codex and the other agents {name} follows.", { name: State.companionName }) },

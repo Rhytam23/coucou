@@ -98,6 +98,22 @@ impl Host for TauriHost {
     fn handle_drop_message(&self, msg: &serde_json::Value) {
         let _ = self.drop_tx.send(msg.clone());
     }
+
+    fn set_prefs(&self, outfit: &str) {
+        let updated = {
+            let state = self.app.state::<Shared>();
+            let mut current = state.settings.lock().unwrap();
+            if current.mochi_outfit == outfit {
+                return;
+            }
+            current.mochi_outfit = outfit.to_string();
+            if let Err(err) = settings::save(&current) {
+                log::line(format!("could not save settings: {err}"));
+            }
+            current.clone()
+        };
+        let _ = self.app.emit("settings-changed", updated);
+    }
 }
 
 struct Running {
@@ -1010,6 +1026,17 @@ pub fn phone_link_publish_prefs(window: WebviewWindow, link: State<PhoneLink>, o
         return Ok(());
     }
     link.hub.publish_outfit(&outfit);
+    Ok(())
+}
+
+/// Aggregate room stats, weather, and wall frame summaries, for phones with `room` capability.
+#[tauri::command]
+pub fn phone_link_publish_room(window: WebviewWindow, link: State<PhoneLink>, room: hub::RoomSnapshotIn) -> Result<(), String> {
+    only_island(&window)?;
+    if link.running.lock().unwrap().is_none() {
+        return Ok(());
+    }
+    link.hub.publish_room(room);
     Ok(())
 }
 

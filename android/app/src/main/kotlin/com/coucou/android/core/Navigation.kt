@@ -4,7 +4,7 @@ package com.coucou.android.core
 enum class Tab { HOME, ACTIVITY, COUDROP, SETTINGS }
 
 /** Every screen of the app. Tabs are roots; sub-pages push above them with Back chevron. */
-enum class Screen { HOME, ACTIVITY, COUDROP, SETTINGS, CHAT, HISTORY, SESSION, GALLERY, WARDROBE, DIAGNOSTICS, LICENCES, SCAN }
+enum class Screen { HOME, ACTIVITY, COUDROP, SETTINGS, CHAT, HISTORY, SESSION, GALLERY, WARDROBE, ROOM, DIAGNOSTICS, LICENCES, SCAN }
 
 /**
  * Navigation state machine. Pure, deterministic, and unit-tested:
@@ -26,7 +26,7 @@ object Nav {
         Screen.HOME -> Tab.HOME
         Screen.ACTIVITY, Screen.HISTORY -> Tab.ACTIVITY
         Screen.COUDROP -> Tab.COUDROP
-        Screen.SETTINGS, Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES -> Tab.SETTINGS
+        Screen.SETTINGS, Screen.ROOM, Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES -> Tab.SETTINGS
         Screen.CHAT, Screen.SESSION, Screen.SCAN -> null
     }
 
@@ -38,6 +38,6 @@ object Nav {
         Screen.HOME -> null
         Screen.ACTIVITY, Screen.COUDROP, Screen.SETTINGS, Screen.CHAT, Screen.SESSION, Screen.SCAN -> Screen.HOME
         Screen.HISTORY -> Screen.ACTIVITY
-        Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES -> Screen.SETTINGS
+        Screen.ROOM, Screen.GALLERY, Screen.WARDROBE, Screen.DIAGNOSTICS, Screen.LICENCES -> Screen.SETTINGS
     }
 }
