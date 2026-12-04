@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
 import { existsSync, mkdirSync, readdirSync, copyFileSync, createReadStream } from "node:fs";
 import { resolve, join, extname } from "node:path";
 
@@ -43,7 +44,12 @@ function sharedSounds(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [sharedSounds()],
+  plugins: [react(), sharedSounds()],
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "src"),
+    },
+  },
   clearScreen: false,
   server: {
     port: 1420,
@@ -52,6 +58,9 @@ export default defineConfig({
     // Cargo writes and locks files under target/ while Vite starts; watching them
     // crashes Vite on Windows with EBUSY. Tauri watches src-tauri/ itself.
     watch: { ignored: ["**/target/**", "**/src-tauri/**"] },
+    // Mochi's room uses the Mac's pictures and logos where they are, as the
+    // sounds above: the dev server may read them; the build copies them.
+    fs: { allow: [".", resolve(__dirname, "../NotchBuddy/Assets.xcassets/Room")] },
   },
   envPrefix: ["VITE_", "TAURI_ENV_"],
   build: {
@@ -72,8 +81,8 @@ export default defineConfig({
         manualChunks: (id) => (/[\\/]src[\\/]i18n[\\/][^\\/]+\.json$/.test(id) ? "i18n" : undefined),
       },
     },
-    // That chunk is about 0.8 MB and loaded from disk, never downloaded: the
-    // default 500 kB warning is meant for web pages.
-    chunkSizeWarningLimit: 1200,
+    // That chunk (14 locales + extended voice strings) is loaded from disk, never downloaded:
+    // the default 500 kB warning is meant for web pages.
+    chunkSizeWarningLimit: 2048,
   },
 });

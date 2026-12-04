@@ -88,28 +88,36 @@ interface Gfx {
     fun clip(path: Path2D, evenOdd: Boolean)
     fun fill(path: Path2D, style: Style)
     fun stroke(path: Path2D, style: Style, width: Double, cap: Cap, join: Join)
+    /** A dashed stroke ([dash] alternates on and off lengths, like the browser's setLineDash); a plain one where dashes are not drawn. */
+    fun strokeDashed(path: Path2D, style: Style, width: Double, cap: Cap, join: Join, dash: DoubleArray) = stroke(path, style, width, cap, join)
+    /** A fill added to what is under it (the browser's "lighter"); a plain fill where that is not drawn. */
+    fun fillAdditive(path: Path2D, style: Style) = fill(path, style)
     /** Draws what [block] draws as one picture at [alpha], so overlapping parts do not show through each other. */
     fun layer(alpha: Double, block: () -> Unit)
 }
 
 class Ctx2D(private val gfx: Gfx) {
-    private class State(val fill: Style, val stroke: Style, val width: Double, val cap: Cap, val join: Join)
+    private class State(val fill: Style, val stroke: Style, val width: Double, val cap: Cap, val join: Join, val dash: DoubleArray?, val additive: Boolean)
 
     var fillStyle: Style = Solid(Rgba(0.0, 0.0, 0.0, 1.0))
     var strokeStyle: Style = Solid(Rgba(0.0, 0.0, 0.0, 1.0))
     var lineWidth = 1.0
     var lineCap = Cap.BUTT
     var lineJoin = Join.MITER
+    /** The browser's setLineDash(); null is a solid line. */
+    var lineDash: DoubleArray? = null
+    /** The browser's globalCompositeOperation = "lighter" for fills. */
+    var additive = false
     private var current = Path2D()
     private val stack = ArrayList<State>()
 
     fun fillStyle(css: String) { fillStyle = Solid(Css.parse(css)) }
     fun strokeStyle(css: String) { strokeStyle = Solid(Css.parse(css)) }
 
-    fun save() { stack.add(State(fillStyle, strokeStyle, lineWidth, lineCap, lineJoin)); gfx.save() }
+    fun save() { stack.add(State(fillStyle, strokeStyle, lineWidth, lineCap, lineJoin, lineDash, additive)); gfx.save() }
     fun restore() {
         val s = stack.removeLastOrNull() ?: return
-        fillStyle = s.fill; strokeStyle = s.stroke; lineWidth = s.width; lineCap = s.cap; lineJoin = s.join
+        fillStyle = s.fill; strokeStyle = s.stroke; lineWidth = s.width; lineCap = s.cap; lineJoin = s.join; lineDash = s.dash; additive = s.additive
         gfx.restore()
     }
     fun translate(x: Double, y: Double) = gfx.translate(x, y)
@@ -123,12 +131,27 @@ class Ctx2D(private val gfx: Gfx) {
     fun quadraticCurveTo(cx: Double, cy: Double, x: Double, y: Double) = current.quadraticCurveTo(cx, cy, x, y)
     fun bezierCurveTo(c1x: Double, c1y: Double, c2x: Double, c2y: Double, x: Double, y: Double) = current.bezierCurveTo(c1x, c1y, c2x, c2y, x, y)
     fun arcTo(x1: Double, y1: Double, x2: Double, y2: Double, r: Double) = current.arcTo(x1, y1, x2, y2, r)
-    fun arc(x: Double, y: Double, r: Double, a0: Double, a1: Double) = current.arc(x, y, r, a0, a1)
+    fun arc(x: Double, y: Double, r: Double, a0: Double, a1: Double, anticlockwise: Boolean = false) {
+        if (!anticlockwise) {
+            current.arc(x, y, r, a0, a1)
+            return
+        }
+        // Reverse sweep from a0 down to a1 (used by skin dome shapes).
+        var span = a1 - a0
+        while (span > 0) span -= 2 * PI
+        current.arc(x, y, r, a0, a0 + span)
+    }
+    fun rect(x: Double, y: Double, w: Double, h: Double) = current.rect(x, y, w, h)
     fun ellipse(x: Double, y: Double, rx: Double, ry: Double, rot: Double, a0: Double, a1: Double) = current.ellipse(x, y, rx, ry, rot, a0, a1)
     fun closePath() = current.closePath()
 
-    fun fill(path: Path2D = current) = gfx.fill(path, fillStyle)
-    fun stroke(path: Path2D = current) = gfx.stroke(path, strokeStyle, lineWidth, lineCap, lineJoin)
+    fun fill(path: Path2D = current) = if (additive) gfx.fillAdditive(path, fillStyle) else gfx.fill(path, fillStyle)
+    fun stroke(path: Path2D = current) {
+        val dash = lineDash
+        if (dash != null && dash.isNotEmpty()) gfx.strokeDashed(path, strokeStyle, lineWidth, lineCap, lineJoin, dash)
+        else gfx.stroke(path, strokeStyle, lineWidth, lineCap, lineJoin)
+    }
+    fun clip(evenOdd: Boolean = false) = gfx.clip(current, evenOdd)
     fun clip(path: Path2D, evenOdd: Boolean = false) = gfx.clip(path, evenOdd)
     fun fillRect(x: Double, y: Double, w: Double, h: Double) = gfx.fill(Path2D().also { it.rect(x, y, w, h) }, fillStyle)
 

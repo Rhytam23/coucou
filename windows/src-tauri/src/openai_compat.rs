@@ -262,7 +262,7 @@ enum FilePart {
 
 /// Extracts all text from a PDF file using lopdf, bounded by MAX_INLINE_TEXT.
 /// Returns None if the document cannot be loaded or contains no extractable text.
-fn extract_pdf_text(path: &str) -> Option<String> {
+pub(crate) fn extract_pdf_text(path: &str) -> Option<String> {
     let doc = lopdf::Document::load(path).ok()?;
     let mut numbers: Vec<u32> = doc.get_pages().keys().copied().collect();
     numbers.sort_unstable();
@@ -462,7 +462,7 @@ mod tests {
         use lopdf::content::{Content, Operation};
         use lopdf::{dictionary, Document, Object, Stream};
 
-        let dir = std::env::temp_dir().join(format!("coucou-pdf-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("coucou-chat-pdf-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let pdf_path = dir.join("exercises.pdf");
 
