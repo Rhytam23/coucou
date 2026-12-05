@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **"Away from home Wi-Fi" is always shown in Settings → Android phone** *(Windows and Linux)* — the block that points the phone link at your own relay no longer waits for `COUCOU_RELAY_SETTINGS=1`. The relay itself is unchanged: it is still yours (a free Cloudflare account), still end-to-end encrypted, and the block is off by default. `android/relay` now deploys with one click from the README, which asks for the access key as a secret (by @Rhytam23)
 - **Yandex Music pill** *(macOS, GitHub build)* — title and artist, a progress bar you drag to seek, play/pause and previous/next, read from the system's Now Playing (no permission, no account; no cover or volume), and Mochi dances while it plays
 - **Yandex Music pill** *(Windows)* — the same pill and card, cover included, read from the system media controls; the volume comes from the Windows mixer; **Open Yandex Music** goes through its `yandexmusic:` link, else **Get Yandex Music** opens its download page
 
@@ -18,6 +19,16 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
 - **The relay** forwards a Live Activity to the app its token belongs to (Coucou or Botan), from an allowlist
 - **Talk to your Mochis from Botan** — in Botan's chat, pills above the field pick Botan, a team (its lead) or a Mochi; **Conversations** lists them like a messaging app, with a badge for what waits for a tap. A Mochi's thread shows its runs, folded, and its proposals as cards (Open the PR, Post the review, Drop: only on a tap). `@` picks a Mochi, `/` its commands (/run, /last, /waiting, /pause, /wake, /team), and a sentence such as "every day at 7:30" or "pause until monday" changes it. Run, pause and wake go to the Mac only when iPhone instructions are on
 -->
+
+## Android 0.7.0 — December 5, 2026
+
+- **Coucou for Android 0.7.0**, by @Rhytam23 (versionCode 7)
+  - **Allow it to run in the background, in one tap** — Android pauses apps on a locked phone, and a permission request cannot reach a paused app, with nothing to say it was missed. Settings now offers, to every paired phone Android still restricts, a card whose button shows Android's own *"Allow Coucou to run in the background?"* dialog; Home still shows it after a connection that dropped with the screen off. The app only asks: you answer, and you can undo it in Android's settings. Samsung keeps its two-step route (Sleeping apps is a second place the dialog does not touch). This adds the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` permission, which Google's store restricts: this build is installed from the release page, and a store build would drop that line and keep the settings route
+  - **26 skins in Mochi's wardrobe** — the PC's skins (alien, apple, bear, cape, cat, ghost, robot, strawberry, top hat…) come to the phone: Settings → Mochi's wardrobe, after the outfits. Mochi wears one in Home's hero and in the wardrobe's preview like any outfit (the island and the small Mochis are never dressed): hats drop on, faces fade in, fruits and the robot recolour his body, and a nose or a screen follows his eyes. A skin is a small data file the phone reads with the PC's own rules (formulas parsed, never run; every number and colour checked), and every drawing call was compared with the PC's, number by number, on every skin in five head poses and the fade states. The phone also understands a `skin:` choice sent by the computer; the computer's phone link does not send one yet, so pick a skin on the phone
+  - **Nine more outfits** — headlamp, hard hat, monocle, knight helm, deerstalker, captain hat, headset, aviator cap and straw hat, the outfits of Mac 0.8.0's ready-made Mochis, drawn like on the PC. They were added to the phone's source after 0.6.0 and ship now
+  - **Mochi no longer weighs down 120 Hz phones** — every Mochi on screen (the hero, the small ones in the agent list) was redrawn on every frame, 120 times a second on a 120 Hz screen. Frames that come too soon are now skipped, so a 120 Hz screen draws him 60 times a second and a 60 or 90 Hz screen is left as it was; his motion runs at the same speed. The same fix as Mac 0.6.1
+  - **Away from home Wi-Fi gets easier to set up** — with Coucou for Windows or Linux after 0.7.0 the block is always shown, and `android/relay` deploys from a *Deploy to Cloudflare* button on your own account (docs/RELAY_DEPLOY.md)
+  - No text of the app changed, so no translation is waiting to be checked
 
 ## 0.10.0 — December 4, 2026
 

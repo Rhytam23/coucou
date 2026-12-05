@@ -64,6 +64,9 @@ enum class Mode { NONE, DEMO, PAIRED }
 
 /** The one place the UI, the service and the notification actions share. Created by [CoucouApp]. */
 class AppModel(private val context: Context) : LinkListener {
+    // The wardrobe's skins first: a stored or received `skin:<id>` is read below, and reads as "auto" if its skin is not known yet.
+    init { com.coucou.android.mochi.skin.SkinCatalog.ensureLoaded(context) }
+
     private val main = Handler(Looper.getMainLooper())
     private val store = SecureStore(context)
     val sounds = SoundPlayer(context)
@@ -263,6 +266,10 @@ class AppModel(private val context: Context) : LinkListener {
     /** What Mochi wears today ("auto" resolved with the phone's calendar). */
     fun dress(today: java.time.LocalDate = java.time.LocalDate.now()): com.coucou.android.mochi.outfit.Outfit =
         com.coucou.android.mochi.outfit.Wardrobe.resolve(outfitSelection, today)
+
+    /** What Mochi wears today, skins included (the engine takes it with `setWorn`). */
+    internal fun wear(today: java.time.LocalDate = java.time.LocalDate.now()): com.coucou.android.mochi.outfit.Wardrobe.Worn =
+        com.coucou.android.mochi.outfit.Wardrobe.wear(outfitSelection, today)
 
     /** The phone's own list of decisions. Never sent anywhere. */
     private val decisionLog = DecisionLog(kv)

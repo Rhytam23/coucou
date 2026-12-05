@@ -479,9 +479,12 @@ What actually happens when the screen is off, as found and fixed (Galaxy A12s, A
 - **What is not possible**: while Doze restricts the network of an app that is *not* exempt, nothing can reach or leave the app until the
   next maintenance window, whatever the app does. The only reliable fix is the user's: set the app's battery usage to **Unrestricted** (on
   Samsung also: not in Sleeping apps or Deep sleeping apps). The app suggests it, calmly, only after a connection that ended on its own after
-  the screen had been off, and only opens Android's screen: it cannot change the setting itself and does not ask for the permission that
-  would allow a one-tap request (Google restricts it on its store). Push notifications (FCM) would work without this setting, but need Google's
-  servers and a Google account of the app; they are not used (decision D6 of the relay plan).
+  the screen had been off, and from 0.7.0 Settings offers it to every paired phone Android still restricts. Its button shows Android's own
+  "Allow ... to run in the background?" dialog (`ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, permission `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`;
+  Samsung keeps its two-step route). The app only asks: it cannot change the setting itself. Google restricts that permission on its store, so
+  a store build would drop it and keep the settings route. Push notifications (FCM) would work without this setting, but need Google's servers,
+  a Firebase project of the app's publisher, a gateway that holds its signing key and a change on every computer app; they are not used
+  (decision D6 of the relay plan, still open: see docs/ANDROID_PORTS.md).
 - Home says what happened ("Connection lost 2 min ago, reconnecting", and why: the computer stopped answering / closed the connection /
   the network dropped). **Settings > Computer > "Can't connect?"** checks, in order, the phone's network, the saved address, whether the
   computer announces itself, the pinned certificate, the pairing code and version, and the relay if the pairing has one. Its copyable

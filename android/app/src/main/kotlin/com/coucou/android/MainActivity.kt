@@ -381,7 +381,7 @@ private fun Home(
 
     // The hero wears what the computer says, or what the user picked here (a new engine starts dressed, a change animates).
     val dressed = remember { HashSet<MochiEngine>() }
-    model.dress().let { outfit -> if (dressed.add(engine)) engine.setOutfit(outfit, animated = false) else engine.setOutfit(outfit) }
+    model.wear().let { w -> engine.setWorn(w.outfit, w.skin, animated = !dressed.add(engine)) }
 
     // The hero's Mochi wears its agent's colour, like the small ones (never white by default).
     engine.bodyColor = focus?.let { HomePanel.colorHex(it) }?.let { HomePanel.rgb(it) }

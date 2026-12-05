@@ -251,7 +251,7 @@ object Wire {
                 "services" -> ServerMsg.Services(services(o.getJSONArray("services")))
                 "recap" -> ServerMsg.RecapMsg(recap(o))
                 "usage" -> ServerMsg.Usage(UsageSnapshot(plan(o.optJSONObject("claude")), plan(o.optJSONObject("codex"))))
-                "prefs" -> o.optString("outfit", "").takeIf { it in Wardrobe.SELECTIONS }?.let { ServerMsg.Prefs(it) }
+                "prefs" -> o.optString("outfit", "").takeIf { Wardrobe.isSelection(it) }?.let { ServerMsg.Prefs(it) }
                 "relayAccess" -> o.optString("access", "").takeIf(RelayPairing::isSecret)?.let { ServerMsg.RelayAccess(it) }
                 "pong" -> ServerMsg.Pong
                 "projects" -> ServerMsg.Projects(projects(o.getJSONArray("projects")))
