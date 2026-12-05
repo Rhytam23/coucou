@@ -252,7 +252,7 @@ fun SettingsScreen(model: AppModel, onHistory: () -> Unit, onGallery: () -> Unit
             item { RelayCard(model) }
         }
 
-        if (model.batteryHintVisible) item { BatteryCard(model) }
+        if (model.batteryOfferVisible) item { BatteryCard(model) }
 
         item { SectionHeading(stringResource(R.string.settings_section_display)) }
         item {
