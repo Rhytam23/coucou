@@ -690,6 +690,11 @@ class AppModel(private val context: Context) : LinkListener {
         batteryTick // read so a change of the setting redraws Home
         return BatteryHint.shouldShow(mode == Mode.PAIRED, health, power?.isIgnoringBatteryOptimizations(context.packageName) == true, batterySnoozedAt, System.currentTimeMillis())
     }
+    /** Settings: offered to every paired phone Android still restricts (see [BatteryHint.shouldOffer]). */
+    val batteryOfferVisible: Boolean get() {
+        batteryTick
+        return BatteryHint.shouldOffer(mode == Mode.PAIRED, power?.isIgnoringBatteryOptimizations(context.packageName) == true, batterySnoozedAt, System.currentTimeMillis())
+    }
     val batterySteps: List<String> get() = BatteryHint.steps(BatteryHint.isSamsung(Build.MANUFACTURER))
     /** The user may have changed the setting in Android's screen: look again when the app comes back. */
     fun refreshBattery() { batteryTick++ }
