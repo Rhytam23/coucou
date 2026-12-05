@@ -58,7 +58,7 @@ export interface PhoneRelayStatus {
   url: string;
   hasAccess: boolean;
   state: PhoneRelayState;
-  /** The relay settings are shown: for testers (COUCOU_RELAY_SETTINGS=1), or when a relay is already on. */
+  /** The relay settings are shown (the computer decides; since Android 0.7.0 it always does). */
   shown: boolean;
 }
 

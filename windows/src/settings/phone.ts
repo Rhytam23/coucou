@@ -11,9 +11,8 @@ import { t } from "../i18n/i18n";
 type Toggle = (on: boolean, onChange: (v: boolean) => void) => HTMLElement;
 
 /**
- * The relay block ("Away from home Wi-Fi") is hidden until a relay is ready to use: the code and its tests stay.
- * Testers who start Coucou with COUCOU_RELAY_SETTINGS=1 see it (docs/RELAY_DEPLOY.md), and so does anyone whose relay
- * is already on. Nothing else changes.
+ * The relay block ("Away from home Wi-Fi") is asked for from the computer, which says whether to show it (it does, since
+ * Coucou for Android 0.7.0: the relay deploys in one click, docs/RELAY_DEPLOY.md). Off by default, like the rest.
  */
 function relaySlot(makeToggle: Toggle, refreshPairing: () => void): HTMLElement {
   const slot = h("div", {});
