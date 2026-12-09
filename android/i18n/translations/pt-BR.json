@@ -495,7 +495,11 @@
     "mute_agents": "Silenciar avisos de um agente",
     "mute_agents_hint": "Os avisos de término, falha e limite dos agentes escolhidos ficam quietos. Pedidos e perguntas sempre chegam.",
     "winter_title": "Tema de inverno",
-    "winter_hint": "Um pouco de neve e um tom gelado no Início, de 23 de dezembro a 5 de janeiro. O Mochi só ganha um cachecol se estiver em Auto: uma roupa que você escolheu continua."
+    "winter_hint": "Um pouco de neve e um tom gelado no Início, de 23 de dezembro a 5 de janeiro. O Mochi só ganha um cachecol se estiver em Auto: uma roupa que você escolheu continua.",
+    "ny_happy": "Feliz Ano Novo",
+    "ny_title": "Seu %1$d com o Coucou",
+    "ny_since": "Desde %1$s, contado somente neste telefone",
+    "ny_finished": "Tarefas concluídas"
   },
   "plurals": {
     "widget_n_waiting": {

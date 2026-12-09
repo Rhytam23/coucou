@@ -90,6 +90,34 @@ class AppModel(private val context: Context) : LinkListener {
     /** Agent tasks finished today, for the Today widget. Kept on this phone only (see [TodayStore]). */
     private val todayCounter = com.coucou.android.core.TodayCounter(TodayStore(context))
 
+    /** The year's running totals (counts only, on this phone only; see [com.coucou.android.core.YearRecapLedger]). Starting it fixes the day counting began. */
+    private val yearLedger = com.coucou.android.core.YearRecapLedger(YearRecapStore(context)).also { it.start() }
+
+    /** The year's recap to show now (January only, once, if anything was counted), or null. */
+    var yearRecap by mutableStateOf(yearLedger.due()); private set
+
+    /** The recap goes on the island (the user has it on); otherwise Home shows it. */
+    val recapOnIsland: Boolean
+        get() = com.coucou.android.core.YearRecapPlan.where(yearRecap != null, overlayOn && !(settings.hideIslandInDnd && dndOn())) ==
+            com.coucou.android.core.YearRecapPlan.Where.ISLAND
+
+    /** Closed, in the app or on the island: it never comes back for that year. */
+    fun dismissYearRecap() {
+        yearRecap?.let { yearLedger.dismiss(it.year) }
+        yearRecap = null
+        refreshIsland()
+    }
+
+    /** The recap as the island shows it, when the island may show now (it is on, allowed, and Coucou is not on screen). */
+    private fun recapSpec(): com.coucou.android.core.IslandSpec? {
+        val t = yearRecap ?: return null
+        if (!recapOnIsland) return null
+        val silenced = OverlayPolicy.silenced(settings.hideIslandInDnd, settings.hideIslandInDnd && dndOn())
+        if (OverlayPolicy.blocker(choice.wished, overlay.permitted(), inForeground, silenced) != null) return null
+        val w = com.coucou.android.ui.yearRecapWords(context, t, this::agentName)
+        return com.coucou.android.core.IslandSpec(com.coucou.android.core.IslandSpec.Kind.RECAP, "recap", w.title, BotState.FINISHED, w.lines().joinToString("\n"))
+    }
+
     var mode by mutableStateOf(Mode.NONE); private set
     var linkState by mutableStateOf(LinkState.DISCONNECTED); private set
     var desktopName by mutableStateOf<String?>(null); private set
@@ -286,6 +314,8 @@ class AppModel(private val context: Context) : LinkListener {
 
     fun recordDecision(d: Decision) {
         decisionLog.add(d)
+        // The year's totals count a real computer's requests only (the demo loops), and only allowed or denied, never what it was.
+        if (mode == Mode.PAIRED) yearLedger.decision(d.allowed)
         decisions = decisionLog.all()
     }
 
@@ -457,6 +487,7 @@ class AppModel(private val context: Context) : LinkListener {
     var inForeground = false
         set(value) {
             field = value
+            yearRecap = yearLedger.due() // a new day may have begun while the process lived
             if (value) {
                 overlay.hide()
                 notifier.cancelAllStatus()
@@ -475,12 +506,14 @@ class AppModel(private val context: Context) : LinkListener {
 
     /** The island went up: leave what it showed in the notification shade (quietly), so nothing is lost with the swipe. */
     private fun shadeAfterSwipe(spec: com.coucou.android.core.IslandSpec) {
+        if (spec.kind == com.coucou.android.core.IslandSpec.Kind.RECAP) dismissYearRecap()
         when (IslandPlan.shadeFor(spec.kind)) {
             IslandPlan.Shade.STATUS_NOTE -> notifier.showStatus(spec.pillId, spec.agent, spec.state, spec.text)
             IslandPlan.Shade.REQUEST_NOTE ->
                 approvals.firstOrNull { it.fingerprint == spec.fingerprint }
                     ?.let { notifier.showApproval(it, agentName(it.pillId), OverlayPolicy.ApprovalAlert.QUIET) }
             IslandPlan.Shade.ONGOING -> Unit // the ongoing notification already says who is working
+            IslandPlan.Shade.NONE -> Unit
         }
     }
 
@@ -532,11 +565,13 @@ class AppModel(private val context: Context) : LinkListener {
 
     private fun refreshIsland() {
         pushGlance()
+        val recap = recapSpec()
         if (!islandAllowed()) {
-            overlay.hide()
+            // Not connected (or the like): the year's recap needs no computer, so it may still show.
+            if (recap != null) overlay.setActive(recap) else overlay.hide()
             return
         }
-        overlay.setActive(IslandPlan.active(sessions, approvals, allowed = true, this::agentName))
+        overlay.setActive(IslandPlan.active(sessions, approvals, allowed = true, this::agentName, recap))
     }
 
     /**
@@ -557,6 +592,8 @@ class AppModel(private val context: Context) : LinkListener {
 
     /** Called at launch and by the service: reconnects to the stored desktop, if any. */
     fun resume() {
+        yearRecap = yearLedger.due()
+        refreshIsland()
         if (mode == Mode.DEMO || link != null) return
         val p = store.loadPairing() ?: return
         connect(p)
@@ -946,7 +983,10 @@ class AppModel(private val context: Context) : LinkListener {
             for (s in sessions) {
                 val prev = lastState.put(s.pillId, s.state)
                 // A task just finished (not one already finished when the link came back), on a real computer: the demo loops and never counts.
-                if (mode == Mode.PAIRED && prev != null && prev != BotState.FINISHED && s.state == BotState.FINISHED) todayCounter.increment()
+                if (mode == Mode.PAIRED && prev != null && prev != BotState.FINISHED && s.state == BotState.FINISHED) {
+                    todayCounter.increment()
+                    yearLedger.taskFinished(s.pillId)
+                }
                 val name = agentName(s.pillId)
                 val sound = com.coucou.android.mochi.MochiConst.STATE_SOUND[s.state]
                 if (sound != null && StatusPolicy.stateSoundWanted(prev, s.state, settings)) sounds.play(sound)

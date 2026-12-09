@@ -497,6 +497,10 @@
     <string name="mute_agents_hint">تبقى إشعارات الانتهاء والفشل وبلوغ الحد للوكلاء الذين تختارهم صامتة. الطلبات والأسئلة تصلك دائمًا.</string>
     <string name="winter_title">سمة الشتاء</string>
     <string name="winter_hint">ثلج خفيف ولمسة جليدية على الشاشة الرئيسية، من 23 ديسمبر إلى 5 يناير. يرتدي Mochi وشاحًا فقط إذا كان على «تلقائي»: الزي الذي اخترته يبقى.</string>
+    <string name="ny_happy">سنة جديدة سعيدة</string>
+    <string name="ny_title">عامك %1$d مع Coucou</string>
+    <string name="ny_since">منذ %1$s، محسوبة على هذا الهاتف فقط</string>
+    <string name="ny_finished">المهام المنجزة</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

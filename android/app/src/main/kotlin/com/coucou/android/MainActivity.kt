@@ -416,6 +416,10 @@ private fun Home(
         if (model.mode == Mode.PAIRED && model.linkState != LinkState.CONNECTED) {
             item { Box(Modifier.padding(horizontal = Gutter)) { LinkHealthPanel(model, onDiagnostics) } }
         }
+        // The year's recap, in January, when the island is not on (otherwise the island shows it). Closed once, never again for that year.
+        model.yearRecap?.takeIf { !model.recapOnIsland }?.let { recap ->
+            item { Box(Modifier.padding(horizontal = Gutter)) { com.coucou.android.ui.YearRecapCard(recap, model::agentName, onClose = { model.dismissYearRecap() }) } }
+        }
         if (model.batteryHintVisible) item { Box(Modifier.padding(horizontal = Gutter)) { BatteryCard(model) } }
         // The saved address failed and a search found nothing: a calm hint with two ways out.
         if (model.mode == Mode.PAIRED && model.linkState != LinkState.CONNECTED && model.discovery == DiscoveryState.NOT_FOUND) {

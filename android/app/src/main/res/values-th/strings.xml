@@ -497,6 +497,10 @@
     <string name="mute_agents_hint">ปิดเสียงแจ้งเตือนเมื่องานเสร็จ ล้มเหลว หรือถึงขีดจำกัดสำหรับเอเจนต์ที่คุณเลือก คำขอและคำถามยังคงส่งถึงคุณเสมอ</string>
     <string name="winter_title">ธีมฤดูหนาว</string>
     <string name="winter_hint">หิมะบางๆ และโทนเย็นบนหน้าหลัก ตั้งแต่ 23 ธันวาคมถึง 5 มกราคม Mochi จะพันผ้าพันคอเฉพาะเมื่ออยู่ที่ \"อัตโนมัติ\" ส่วนชุดที่คุณเลือกจะคงเดิม</string>
+    <string name="ny_happy">สวัสดีปีใหม่</string>
+    <string name="ny_title">ปี %1$d ของคุณกับ Coucou</string>
+    <string name="ny_since">ตั้งแต่ %1$s นับบนโทรศัพท์เครื่องนี้เท่านั้น</string>
+    <string name="ny_finished">งานที่เสร็จ</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">รออยู่ %1$d รายการ</item>
     </plurals>

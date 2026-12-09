@@ -497,6 +497,10 @@
     <string name="mute_agents_hint">Fertig-, Fehler- und Limitmeldungen der ausgewählten Agenten bleiben stumm. Anfragen und Fragen kommen immer an.</string>
     <string name="winter_title">Winterthema</string>
     <string name="winter_hint">Leichter Schnee und ein frostiger Schimmer auf der Startseite, vom 23. Dezember bis 5. Januar. Mochi bekommt nur dann einen Schal, wenn er auf Auto steht: ein von dir gewähltes Outfit bleibt.</string>
+    <string name="ny_happy">Frohes neues Jahr</string>
+    <string name="ny_title">Dein %1$d mit Coucou</string>
+    <string name="ny_since">Seit %1$s, nur auf diesem Telefon gezählt</string>
+    <string name="ny_finished">Erledigte Aufgaben</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d wartet</item>
         <item quantity="other">%1$d warten</item>

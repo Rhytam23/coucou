@@ -495,7 +495,11 @@
     "mute_agents": "Benachrichtigungen eines Agenten stummschalten",
     "mute_agents_hint": "Fertig-, Fehler- und Limitmeldungen der ausgewählten Agenten bleiben stumm. Anfragen und Fragen kommen immer an.",
     "winter_title": "Winterthema",
-    "winter_hint": "Leichter Schnee und ein frostiger Schimmer auf der Startseite, vom 23. Dezember bis 5. Januar. Mochi bekommt nur dann einen Schal, wenn er auf Auto steht: ein von dir gewähltes Outfit bleibt."
+    "winter_hint": "Leichter Schnee und ein frostiger Schimmer auf der Startseite, vom 23. Dezember bis 5. Januar. Mochi bekommt nur dann einen Schal, wenn er auf Auto steht: ein von dir gewähltes Outfit bleibt.",
+    "ny_happy": "Frohes neues Jahr",
+    "ny_title": "Dein %1$d mit Coucou",
+    "ny_since": "Seit %1$s, nur auf diesem Telefon gezählt",
+    "ny_finished": "Erledigte Aufgaben"
   },
   "plurals": {
     "widget_n_waiting": {

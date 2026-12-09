@@ -497,6 +497,10 @@
     <string name="mute_agents_hint">Los avisos de fin, error y límite de los agentes que elijas no suenan. Las solicitudes y las preguntas siempre llegan.</string>
     <string name="winter_title">Tema de invierno</string>
     <string name="winter_hint">Algo de nieve y un tono helado en Inicio, del 23 de diciembre al 5 de enero. Mochi se pone una bufanda solo si está en Auto: un atuendo que elegiste se queda.</string>
+    <string name="ny_happy">Feliz Año Nuevo</string>
+    <string name="ny_title">Tu %1$d con Coucou</string>
+    <string name="ny_since">Desde el %1$s, contado solo en este teléfono</string>
+    <string name="ny_finished">Tareas terminadas</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en espera</item>
         <item quantity="many">%1$d en espera</item>

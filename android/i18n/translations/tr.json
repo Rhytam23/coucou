@@ -495,7 +495,11 @@
     "mute_agents": "Bir ajanın bildirimlerini sessize al",
     "mute_agents_hint": "Seçtiğin ajanların tamamlanma, başarısızlık ve sınır bildirimleri sessiz kalır. İstekler ve sorular her zaman iletilir.",
     "winter_title": "Kış teması",
-    "winter_hint": "23 Aralık'tan 5 Ocak'a kadar Ana sayfada hafif kar ve buzlu bir ton. Mochi'ye atkı yalnızca Otomatik'teyse takılır: seçtiğiniz kıyafet kalır."
+    "winter_hint": "23 Aralık'tan 5 Ocak'a kadar Ana sayfada hafif kar ve buzlu bir ton. Mochi'ye atkı yalnızca Otomatik'teyse takılır: seçtiğiniz kıyafet kalır.",
+    "ny_happy": "Mutlu yıllar",
+    "ny_title": "Coucou ile %1$d yılın",
+    "ny_since": "%1$s tarihinden beri, yalnızca bu telefonda sayıldı",
+    "ny_finished": "Biten görevler"
   },
   "plurals": {
     "widget_n_waiting": {

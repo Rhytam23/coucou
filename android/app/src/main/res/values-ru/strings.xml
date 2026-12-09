@@ -497,6 +497,10 @@
     <string name="mute_agents_hint">Уведомления о завершении, ошибке и лимите выбранных агентов не беспокоят. Запросы и вопросы приходят всегда.</string>
     <string name="winter_title">Зимняя тема</string>
     <string name="winter_hint">Лёгкий снег и морозный оттенок на главном экране с 23 декабря по 5 января. Mochi получает шарф, только если выбрано «Авто»: выбранный вами наряд остаётся.</string>
+    <string name="ny_happy">С Новым годом</string>
+    <string name="ny_title">Ваш %1$d год с Coucou</string>
+    <string name="ny_since">С %1$s, считается только на этом телефоне</string>
+    <string name="ny_finished">Завершённых задач</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

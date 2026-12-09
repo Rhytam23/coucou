@@ -495,7 +495,11 @@
     "mute_agents": "Silenzia le notifiche di un agente",
     "mute_agents_hint": "Le notifiche di completamento, errore e limite degli agenti scelti restano silenziose. Le richieste e le domande continuano sempre ad arrivare.",
     "winter_title": "Tema invernale",
-    "winter_hint": "Un po' di neve e una tinta gelata nella Home, dal 23 dicembre al 5 gennaio. Mochi indossa una sciarpa solo se è su Auto: un abito scelto da te resta."
+    "winter_hint": "Un po' di neve e una tinta gelata nella Home, dal 23 dicembre al 5 gennaio. Mochi indossa una sciarpa solo se è su Auto: un abito scelto da te resta.",
+    "ny_happy": "Buon anno",
+    "ny_title": "Il tuo %1$d con Coucou",
+    "ny_since": "Dal %1$s, contato solo su questo telefono",
+    "ny_finished": "Attività completate"
   },
   "plurals": {
     "widget_n_waiting": {
