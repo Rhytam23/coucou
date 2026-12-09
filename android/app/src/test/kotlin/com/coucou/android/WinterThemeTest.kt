@@ -77,9 +77,13 @@ class WinterThemeTest {
     }
 
     @Test fun aChosenSkinIsNeverReplaced() {
+        com.coucou.android.mochi.skin.SkinCatalog.install(listOf(
+            """{ "id": "cat", "name": "Skin cat", "shapes": [ { "type": "ellipse", "x": 0, "y": 0, "w": "R", "h": 4, "fill": "#ff0000" } ] }""",
+        ))
         val w = Wardrobe.wear("skin:cat", d(2026, 12, 28), true)
         assertEquals(Outfit.NONE, w.outfit)
         assertTrue(w.skin != null)
+        com.coucou.android.mochi.skin.SkinCatalog.install(emptyList())
     }
 
     @Test fun withTheThemeOffOrOutsideTheWindowAutoIsAsItWas() {

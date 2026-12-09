@@ -983,10 +983,8 @@ class AppModel(private val context: Context) : LinkListener {
             for (s in sessions) {
                 val prev = lastState.put(s.pillId, s.state)
                 // A task just finished (not one already finished when the link came back), on a real computer: the demo loops and never counts.
-                if (mode == Mode.PAIRED && prev != null && prev != BotState.FINISHED && s.state == BotState.FINISHED) {
-                    todayCounter.increment()
-                    yearLedger.taskFinished(s.pillId)
-                }
+                if (mode == Mode.PAIRED && prev != null && prev != BotState.FINISHED && s.state == BotState.FINISHED) todayCounter.increment()
+                if (mode == Mode.PAIRED && prev != null && prev != BotState.FINISHED && s.state == BotState.FINISHED) yearLedger.taskFinished(s.pillId)
                 val name = agentName(s.pillId)
                 val sound = com.coucou.android.mochi.MochiConst.STATE_SOUND[s.state]
                 if (sound != null && StatusPolicy.stateSoundWanted(prev, s.state, settings)) sounds.play(sound)
