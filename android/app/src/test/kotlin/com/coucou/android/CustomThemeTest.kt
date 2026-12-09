@@ -236,6 +236,23 @@ class CustomThemeTest {
         assertFalse(ThemePolicy.dark(ThemeChoice.CUSTOM, systemDark = false))
     }
 
+    @Test fun nothingChangesUnlessTheCustomThemeIsChosen() {
+        // Even with a theme file stored, System, Light and Dark give exactly the sets that shipped, and the phone's colours still apply to them.
+        for (choice in listOf(ThemeChoice.SYSTEM, ThemeChoice.LIGHT, ThemeChoice.DARK)) {
+            assertNull(ThemePolicy.custom(choice, midnight))
+            for (systemDark in listOf(true, false)) {
+                val expectDark = when (choice) { ThemeChoice.LIGHT -> false; ThemeChoice.DARK -> true; else -> systemDark }
+                assertEquals(if (expectDark) Tokens.DARK else Tokens.LIGHT, ThemePolicy.tokens(choice, systemDark))
+            }
+        }
+        assertEquals("", UserSettings().customTheme)
+        assertEquals(ThemeChoice.SYSTEM, UserSettings().theme)
+        // The three built-in choices are still the three rows of the theme picker, in the same order.
+        val s = src("ui/SettingsScreens.kt")
+        assertTrue(s.indexOf("R.string.theme_system") in 0 until s.indexOf("R.string.theme_light"))
+        assertTrue(s.indexOf("R.string.theme_light") in 0 until s.indexOf("R.string.theme_dark"))
+    }
+
     @Test fun theFileIsKeptInTheSettingsAndABrokenOneIsDropped() {
         val m = mutableMapOf<String, Any>()
         val store = object : KeyValueStore {
@@ -253,6 +270,9 @@ class CustomThemeTest {
         // Garbage in the store (an older or damaged file) is not kept.
         m["custom_theme"] = "{broken"
         assertEquals("", UserSettings.load(store).customTheme)
+        assertEquals("custom with no usable file is the system theme", ThemeChoice.SYSTEM, UserSettings.load(store).theme)
+        m["theme_choice"] = "light"
+        assertEquals("another choice is left alone", ThemeChoice.LIGHT, UserSettings.load(store).theme)
         UserSettings.save(store, UserSettings(customTheme = "{broken"))
         assertEquals("", m["custom_theme"])
     }
