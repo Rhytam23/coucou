@@ -247,6 +247,11 @@
     <string name="theme_dark">Тёмная</string>
     <string name="settings_dynamic">Использовать цвета телефона</string>
     <string name="settings_dynamic_hint">Берёт цвета поверхностей и текста из Android (Material You). Mochi и цвета состояний не меняются.</string>
+    <string name="settings_custom_theme">Импортировать файл темы</string>
+    <string name="settings_custom_theme_hint">Файл .json с цветами фона, текста и акцента.</string>
+    <string name="theme_custom_use">Использовать свою тему</string>
+    <string name="theme_custom_remove">Удалить свою тему</string>
+    <string name="theme_import_failed">Этот файл не подходит как тема. Нужны цвета фона, текста и акцента, например #1A2B3C, а текст должен хорошо читаться на фоне.</string>
     <string name="settings_motion">Меньше движения</string>
     <string name="motion_system">Системный</string>
     <string name="motion_on">Вкл.</string>

@@ -247,6 +247,11 @@
     <string name="theme_dark">어둡게</string>
     <string name="settings_dynamic">휴대폰 색상 사용</string>
     <string name="settings_dynamic_hint">Android(Material You)의 배경과 텍스트 색상을 사용해요. Mochi와 상태 색상은 그대로 유지돼요.</string>
+    <string name="settings_custom_theme">테마 파일 가져오기</string>
+    <string name="settings_custom_theme_hint">배경, 텍스트, 강조 색상이 들어 있는 .json 파일입니다.</string>
+    <string name="theme_custom_use">사용자 지정 테마 사용</string>
+    <string name="theme_custom_remove">사용자 지정 테마 삭제</string>
+    <string name="theme_import_failed">사용할 수 없는 테마 파일입니다. #1A2B3C 같은 배경, 텍스트, 강조 색상이 필요하며 배경 위에서 텍스트가 읽기 쉬워야 합니다.</string>
     <string name="settings_motion">움직임 줄이기</string>
     <string name="motion_system">시스템</string>
     <string name="motion_on">켜기</string>

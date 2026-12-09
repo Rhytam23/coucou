@@ -247,6 +247,11 @@
     <string name="theme_dark">Scuro</string>
     <string name="settings_dynamic">Usa i colori del telefono</string>
     <string name="settings_dynamic_hint">Usa i colori di sfondo e testo di Android (Material You). Mochi e i colori degli stati restano invariati.</string>
+    <string name="settings_custom_theme">Importa un file di tema</string>
+    <string name="settings_custom_theme_hint">Un file .json con i colori di sfondo, testo e accento.</string>
+    <string name="theme_custom_use">Usa il tema personalizzato</string>
+    <string name="theme_custom_remove">Rimuovi il tema personalizzato</string>
+    <string name="theme_import_failed">Quel file non è un tema utilizzabile. Servono i colori di sfondo, testo e accento come #1A2B3C, e il testo deve essere ben leggibile sullo sfondo.</string>
     <string name="settings_motion">Riduci movimento</string>
     <string name="motion_system">Sistema</string>
     <string name="motion_on">Attivato</string>

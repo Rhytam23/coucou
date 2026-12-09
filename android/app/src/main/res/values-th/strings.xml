@@ -247,6 +247,11 @@
     <string name="theme_dark">มืด</string>
     <string name="settings_dynamic">ใช้สีของโทรศัพท์</string>
     <string name="settings_dynamic_hint">ใช้สีพื้นผิวและข้อความจาก Android (Material You) ส่วน Mochi และสีแสดงสถานะยังคงเดิม</string>
+    <string name="settings_custom_theme">นำเข้าไฟล์ธีม</string>
+    <string name="settings_custom_theme_hint">ไฟล์ .json ที่มีสีพื้นหลัง สีข้อความ และสีเน้น</string>
+    <string name="theme_custom_use">ใช้ธีมที่กำหนดเอง</string>
+    <string name="theme_custom_remove">ลบธีมที่กำหนดเอง</string>
+    <string name="theme_import_failed">ไฟล์นี้ใช้เป็นธีมไม่ได้ ต้องมีสีพื้นหลัง สีข้อความ และสีเน้น เช่น #1A2B3C และข้อความต้องอ่านง่ายบนพื้นหลัง</string>
     <string name="settings_motion">ลดการเคลื่อนไหว</string>
     <string name="motion_system">ระบบ</string>
     <string name="motion_on">เปิด</string>
