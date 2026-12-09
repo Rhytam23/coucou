@@ -262,7 +262,7 @@ sent nothing about it, and its `launch` messages are an unknown type: ignored an
 
 | Direction | `type` | fields |
 |---|---|---|
-| computer to phone | `projects` | `projects[]`: `{id, name}`, at most 10, most recent first |
+| computer to phone | `projects` | `projects[]`: `{id, name}`, at most 10, most recent first; `agents[]`: the agents this computer can start, ids among `claude`, `codex`, `cursor`, `antigravity` (the phone's order, each once, `claude` always first; the others only if their program is found on the PATH). An older phone ignores the field, an older computer omits it: then the phone offers no choice |
 | phone to computer | `launch` | `id` (1 to 64 chars of `[A-Za-z0-9_-]`, made by the phone), `project` (an `id` of the list), `prompt` (at most 4000 characters), optional `agent` |
 | computer to phone | `launchResult` | `id`, `ok`; when `ok` is false, `reason` |
 
