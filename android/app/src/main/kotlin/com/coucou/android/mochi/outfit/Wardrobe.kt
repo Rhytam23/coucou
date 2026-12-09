@@ -83,7 +83,17 @@ object Wardrobe {
     internal class Worn(val outfit: Outfit, val skin: Skin?)
 
     /** [resolve], with skins: a `skin:<id>` selection is worn as that skin. */
-    internal fun wear(selection: String, date: LocalDate): Worn = SkinCatalog.skinFor(selection)?.let { Worn(Outfit.NONE, it) } ?: Worn(resolve(selection, date), null)
+    internal fun wear(selection: String, date: LocalDate, winter: Boolean = false): Worn =
+        SkinCatalog.skinFor(selection)?.let { Worn(Outfit.NONE, it) } ?: Worn(winterOutfit(selection, date, winter), null)
+
+    /**
+     * [resolve], plus the winter theme's scarf: only for "auto" on a day the season gives nothing to wear (27 to 30 December, 3 to 5
+     * January). A chosen outfit or skin is never replaced, and Santa hat and party hat keep their days.
+     */
+    fun winterOutfit(selection: String, date: LocalDate, winter: Boolean): Outfit {
+        val o = resolve(selection, date)
+        return if (winter && selection == AUTO && o == Outfit.NONE) Outfit.SCARF else o
+    }
 
     /** The wardrobe's choices: "auto", "none", the outfits, then the skins by name. */
     fun allSelections(): List<String> = SELECTIONS + SkinCatalog.selections()

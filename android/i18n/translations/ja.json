@@ -493,7 +493,9 @@
     "history_export": "テキストとして書き出す",
     "history_export_header": "Coucou · 最近の判断",
     "mute_agents": "エージェントの通知をミュート",
-    "mute_agents_hint": "選択したエージェントの完了、失敗、上限到達の通知をミュートします。リクエストと質問は常に届きます。"
+    "mute_agents_hint": "選択したエージェントの完了、失敗、上限到達の通知をミュートします。リクエストと質問は常に届きます。",
+    "winter_title": "冬のテーマ",
+    "winter_hint": "12月23日から1月5日まで、ホームにうっすら雪と霜の色合いが付きます。Mochi が「自動」のときだけマフラーを巻きます。選んだ衣装はそのままです。"
   },
   "plurals": {
     "widget_n_waiting": {

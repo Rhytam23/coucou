@@ -493,7 +493,9 @@
     "history_export": "Exporter en texte",
     "history_export_header": "Coucou · décisions récentes",
     "mute_agents": "Rendre muet un agent",
-    "mute_agents_hint": "Les notices de fin, d'échec et de limite des agents choisis restent silencieuses. Les demandes et les questions arrivent toujours."
+    "mute_agents_hint": "Les notices de fin, d'échec et de limite des agents choisis restent silencieuses. Les demandes et les questions arrivent toujours.",
+    "winter_title": "Thème d'hiver",
+    "winter_hint": "Un peu de neige et une teinte givrée sur l'accueil, du 23 décembre au 5 janvier. Mochi met une écharpe seulement s'il est en Auto : une tenue que tu as choisie reste."
   },
   "plurals": {
     "widget_n_waiting": {

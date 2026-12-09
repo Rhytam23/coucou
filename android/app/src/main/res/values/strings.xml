@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · recent decisions</string>
     <string name="mute_agents">Mute an agent\'s notices</string>
     <string name="mute_agents_hint">Finished, failed and limit notices of the agents you pick stay quiet. Requests and questions always come through.</string>
+    <string name="winter_title">Winter theme</string>
+    <string name="winter_hint">Light snow and a frosty tint on Home, from 23 December to 5 January. Mochi gets a scarf only if he is on Auto: an outfit you chose stays.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>

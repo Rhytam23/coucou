@@ -54,6 +54,8 @@ data class UserSettings(
     val hideIslandInDnd: Boolean = false,
     /** Say one short line when an agent needs the user or finishes (see [SpokenAlertPolicy]). Off by default. */
     val spokenAlerts: Boolean = false,
+    /** The winter theme (snow, frost, a scarf on an "auto" Mochi) from 23 December to 5 January. On by default; it never shows outside that window. */
+    val winterTheme: Boolean = true,
 ) {
     companion object {
         private const val SOUND = "sound_on"
@@ -72,6 +74,7 @@ data class UserSettings(
         private const val MUTED = "muted_agents"
         private const val HIDE_IN_DND = "island_hide_in_dnd"
         private const val SPOKEN = "spoken_alerts"
+        private const val WINTER = "winter_theme"
 
         fun load(store: KeyValueStore): UserSettings {
             val d = UserSettings()
@@ -94,6 +97,7 @@ data class UserSettings(
                 mutedAgents = AgentMute.decode(store.getString(MUTED, "")),
                 hideIslandInDnd = store.getBoolean(HIDE_IN_DND, d.hideIslandInDnd),
                 spokenAlerts = store.getBoolean(SPOKEN, d.spokenAlerts),
+                winterTheme = store.getBoolean(WINTER, d.winterTheme),
             )
         }
 
@@ -114,6 +118,7 @@ data class UserSettings(
             store.put(MUTED, AgentMute.encode(s.mutedAgents))
             store.put(HIDE_IN_DND, s.hideIslandInDnd)
             store.put(SPOKEN, s.spokenAlerts)
+            store.put(WINTER, s.winterTheme)
         }
     }
 }

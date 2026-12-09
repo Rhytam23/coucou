@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · décisions récentes</string>
     <string name="mute_agents">Rendre muet un agent</string>
     <string name="mute_agents_hint">Les notices de fin, d\'échec et de limite des agents choisis restent silencieuses. Les demandes et les questions arrivent toujours.</string>
+    <string name="winter_title">Thème d\'hiver</string>
+    <string name="winter_hint">Un peu de neige et une teinte givrée sur l\'accueil, du 23 décembre au 5 janvier. Mochi met une écharpe seulement s\'il est en Auto : une tenue que tu as choisie reste.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en attente</item>
         <item quantity="many">%1$d en attente</item>

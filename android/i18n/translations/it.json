@@ -493,7 +493,9 @@
     "history_export": "Esporta come testo",
     "history_export_header": "Coucou · decisioni recenti",
     "mute_agents": "Silenzia le notifiche di un agente",
-    "mute_agents_hint": "Le notifiche di completamento, errore e limite degli agenti scelti restano silenziose. Le richieste e le domande continuano sempre ad arrivare."
+    "mute_agents_hint": "Le notifiche di completamento, errore e limite degli agenti scelti restano silenziose. Le richieste e le domande continuano sempre ad arrivare.",
+    "winter_title": "Tema invernale",
+    "winter_hint": "Un po' di neve e una tinta gelata nella Home, dal 23 dicembre al 5 gennaio. Mochi indossa una sciarpa solo se è su Auto: un abito scelto da te resta."
   },
   "plurals": {
     "widget_n_waiting": {

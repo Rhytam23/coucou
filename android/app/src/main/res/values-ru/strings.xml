@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · недавние решения</string>
     <string name="mute_agents">Отключить уведомления агента</string>
     <string name="mute_agents_hint">Уведомления о завершении, ошибке и лимите выбранных агентов не беспокоят. Запросы и вопросы приходят всегда.</string>
+    <string name="winter_title">Зимняя тема</string>
+    <string name="winter_hint">Лёгкий снег и морозный оттенок на главном экране с 23 декабря по 5 января. Mochi получает шарф, только если выбрано «Авто»: выбранный вами наряд остаётся.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

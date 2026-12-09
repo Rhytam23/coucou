@@ -500,6 +500,8 @@ internal object TextIds {
         "history_export_header" to R.string.history_export_header,
         "mute_agents" to R.string.mute_agents,
         "mute_agents_hint" to R.string.mute_agents_hint,
+        "winter_title" to R.string.winter_title,
+        "winter_hint" to R.string.winter_hint,
     )
 
     val plurals: Map<String, Int> = mapOf(

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Winter theme** *(Android)* — from 23 December to 5 January (the phone's calendar), Home gets light snow and a faint frosty tint, and a Mochi on *Auto* wears a scarf on the days the season has nothing for him. On by default inside those dates, off everywhere else, with a switch in Settings → Display. An outfit or a skin you chose is never replaced. The snow stops with the screen off, in the background or with animations reduced (then it is a still picture), so it costs nothing when you do not see it. The two new lines of Settings are translated in the 16 languages (in the list for a native speaker to check)
+
 - **"Away from home Wi-Fi" is always shown in Settings → Android phone** *(Windows and Linux)* — the block that points the phone link at your own relay no longer waits for `COUCOU_RELAY_SETTINGS=1`. The relay itself is unchanged: it is still yours (a free Cloudflare account), still end-to-end encrypted, and the block is off by default. `android/relay` now deploys with one click from the README, which asks for the access key as a secret (by @Rhytam23)
 - **Yandex Music pill** *(macOS, GitHub build)* — title and artist, a progress bar you drag to seek, play/pause and previous/next, read from the system's Now Playing (no permission, no account; no cover or volume), and Mochi dances while it plays
 - **Yandex Music pill** *(Windows)* — the same pill and card, cover included, read from the system media controls; the volume comes from the Windows mixer; **Open Yandex Music** goes through its `yandexmusic:` link, else **Get Yandex Music** opens its download page

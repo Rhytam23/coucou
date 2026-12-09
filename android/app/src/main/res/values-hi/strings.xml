@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · हाल के निर्णय</string>
     <string name="mute_agents">किसी एजेंट की सूचनाएँ म्यूट करें</string>
     <string name="mute_agents_hint">आपके चुने एजेंटों की पूरा होने, विफल होने और सीमा की सूचनाएँ शांत रहती हैं। अनुरोध और प्रश्न हमेशा पहुँचते हैं।</string>
+    <string name="winter_title">शीतकालीन थीम</string>
+    <string name="winter_hint">23 दिसंबर से 5 जनवरी तक होम पर हल्की बर्फ़ और ठंडी रंगत। Mochi को स्कार्फ़ तभी मिलता है जब वह ऑटो पर हो: आपकी चुनी हुई पोशाक वैसी ही रहती है।</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d प्रतीक्षा में</item>
         <item quantity="other">%1$d प्रतीक्षा में</item>

@@ -493,7 +493,9 @@
     "history_export": "匯出為文字",
     "history_export_header": "Coucou · 最近的決定",
     "mute_agents": "將代理程式的通知靜音",
-    "mute_agents_hint": "將所選代理程式的完成、失敗及上限通知靜音。請求和問題一律會傳達。"
+    "mute_agents_hint": "將所選代理程式的完成、失敗及上限通知靜音。請求和問題一律會傳達。",
+    "winter_title": "冬季主題",
+    "winter_hint": "12 月 23 日至 1 月 5 日，主畫面會有淡淡的雪和霜色。僅當 Mochi 處於「自動」時才會圍上圍巾，你選的裝扮維持不變。"
   },
   "plurals": {
     "widget_n_waiting": {

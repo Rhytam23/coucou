@@ -493,7 +493,9 @@
     "history_export": "Metin olarak dışa aktar",
     "history_export_header": "Coucou · son kararlar",
     "mute_agents": "Bir ajanın bildirimlerini sessize al",
-    "mute_agents_hint": "Seçtiğin ajanların tamamlanma, başarısızlık ve sınır bildirimleri sessiz kalır. İstekler ve sorular her zaman iletilir."
+    "mute_agents_hint": "Seçtiğin ajanların tamamlanma, başarısızlık ve sınır bildirimleri sessiz kalır. İstekler ve sorular her zaman iletilir.",
+    "winter_title": "Kış teması",
+    "winter_hint": "23 Aralık'tan 5 Ocak'a kadar Ana sayfada hafif kar ve buzlu bir ton. Mochi'ye atkı yalnızca Otomatik'teyse takılır: seçtiğiniz kıyafet kalır."
   },
   "plurals": {
     "widget_n_waiting": {

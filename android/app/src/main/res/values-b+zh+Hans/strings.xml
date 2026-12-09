@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · 最近的决定</string>
     <string name="mute_agents">静音某个代理的通知</string>
     <string name="mute_agents_hint">所选代理的完成、失败和达到上限通知将保持安静。请求和问题始终会送达。</string>
+    <string name="winter_title">冬季主题</string>
+    <string name="winter_hint">12 月 23 日至 1 月 5 日，主页会有淡淡的雪和霜色。仅当 Mochi 处于“自动”时才会围上围巾，你选的装扮保持不变。</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 个等待中</item>
     </plurals>

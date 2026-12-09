@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · 최근 결정</string>
     <string name="mute_agents">에이전트 알림 음소거</string>
     <string name="mute_agents_hint">선택한 에이전트의 완료, 실패, 한도 알림을 음소거해요. 요청과 질문은 항상 전달돼요.</string>
+    <string name="winter_title">겨울 테마</string>
+    <string name="winter_hint">12월 23일부터 1월 5일까지 홈에 가벼운 눈과 서리 빛이 입혀집니다. Mochi는 \'자동\'일 때만 목도리를 두르며, 직접 고른 옷은 그대로입니다.</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d개 대기 중</item>
     </plurals>

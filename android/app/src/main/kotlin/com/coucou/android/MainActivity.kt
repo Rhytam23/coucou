@@ -389,6 +389,7 @@ private fun Home(
     val pair = HomePanel.link(model.isPaired, model.mode == Mode.DEMO, hasApproval = model.approvals.isNotEmpty())
     // Items, in order: the hero, [message], then the other agents, ask, recent.
     val others = HomePanel.others(model.sessions, focus)
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
@@ -458,6 +459,9 @@ private fun Home(
         // Only when the switch is on but Android still refuses: the one thing Home must say about it.
         if (model.overlayWished && !model.overlayPermission) item { Box(Modifier.padding(horizontal = Gutter)) { OverlayHint(onOverlay) } }
         item { Spacer(Modifier.height(Gutter)) }
+    }
+    // Winter theme (23 Dec to 5 Jan, unless turned off): light snow and a frost tint over the list, never over the sheets.
+    if (model.winterShows()) com.coucou.android.ui.WinterSnow(Modifier.fillMaxSize())
     }
     // After the list, so it draws over it.
     if (addressOpen) AddressSheet(model) { addressOpen = false }

@@ -495,6 +495,8 @@
     <string name="history_export_header">Coucou · القرارات الأخيرة</string>
     <string name="mute_agents">كتم إشعارات وكيل</string>
     <string name="mute_agents_hint">تبقى إشعارات الانتهاء والفشل وبلوغ الحد للوكلاء الذين تختارهم صامتة. الطلبات والأسئلة تصلك دائمًا.</string>
+    <string name="winter_title">سمة الشتاء</string>
+    <string name="winter_hint">ثلج خفيف ولمسة جليدية على الشاشة الرئيسية، من 23 ديسمبر إلى 5 يناير. يرتدي Mochi وشاحًا فقط إذا كان على «تلقائي»: الزي الذي اخترته يبقى.</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

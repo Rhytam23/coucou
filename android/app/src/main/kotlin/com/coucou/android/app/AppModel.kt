@@ -265,11 +265,15 @@ class AppModel(private val context: Context) : LinkListener {
 
     /** What Mochi wears today ("auto" resolved with the phone's calendar). */
     fun dress(today: java.time.LocalDate = java.time.LocalDate.now()): com.coucou.android.mochi.outfit.Outfit =
-        com.coucou.android.mochi.outfit.Wardrobe.resolve(outfitSelection, today)
+        com.coucou.android.mochi.outfit.Wardrobe.winterOutfit(outfitSelection, today, winterShows(today))
+
+    /** The winter theme shows today (inside 23 December to 5 January and not turned off in Settings). */
+    fun winterShows(today: java.time.LocalDate = java.time.LocalDate.now()): Boolean =
+        com.coucou.android.core.WinterSeason.shows(settings.winterTheme, today)
 
     /** What Mochi wears today, skins included (the engine takes it with `setWorn`). */
     internal fun wear(today: java.time.LocalDate = java.time.LocalDate.now()): com.coucou.android.mochi.outfit.Wardrobe.Worn =
-        com.coucou.android.mochi.outfit.Wardrobe.wear(outfitSelection, today)
+        com.coucou.android.mochi.outfit.Wardrobe.wear(outfitSelection, today, winterShows(today))
 
     /** The phone's own list of decisions. Never sent anywhere. */
     private val decisionLog = DecisionLog(kv)

@@ -493,7 +493,9 @@
     "history_export": "Ekspor sebagai teks",
     "history_export_header": "Coucou · keputusan terbaru",
     "mute_agents": "Bisukan pemberitahuan agen",
-    "mute_agents_hint": "Pemberitahuan selesai, gagal, dan batas dari agen yang kamu pilih tetap senyap. Permintaan dan pertanyaan selalu masuk."
+    "mute_agents_hint": "Pemberitahuan selesai, gagal, dan batas dari agen yang kamu pilih tetap senyap. Permintaan dan pertanyaan selalu masuk.",
+    "winter_title": "Tema musim dingin",
+    "winter_hint": "Salju tipis dan nuansa beku di Beranda, dari 23 Desember sampai 5 Januari. Mochi hanya memakai syal jika ia di Otomatis: pakaian yang Anda pilih tetap dipakai."
   },
   "plurals": {
     "widget_n_waiting": {
