@@ -2,13 +2,15 @@ package com.coucou.android.core
 
 import java.io.InputStream
 import org.json.JSONObject
+import org.json.JSONTokener
 
 /**
  * A theme the user brings as a small JSON file (Settings > Display > Import a theme file):
  *
  *     {"name": "Midnight", "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}
  *
- * Required: `background`, `text`, `accent` (#RRGGBB or #RGB). Optional: `name`, `surface` (cards), `line` (borders), `textDim`,
+ * Required: `background`, `text`, `accent`, each `#RRGGBB` or `#AARRGGBB` (nothing else: no names, no `#RGB`, no `rgb()`; an alpha other than FF is
+ * refused because a see-through colour has no contrast to check). Optional: `name`, `surface` (cards), `line` (borders), `textDim`,
  * `onAccent` (the label on an accent button), `danger`, and `dark` (true/false; by default it follows the background's lightness).
  * Everything else is derived from those, so a three-colour file is a full theme. A file whose text is hard to read on its
  * background (WCAG contrast under 4.5) is refused: the app must stay usable. Mochi and the state colours are not themed.
@@ -25,8 +27,17 @@ object CustomTheme {
 
     /** The theme in [json], or null if it is not JSON, lacks a required colour, has a bad colour, or is unreadable. Never throws. */
     fun parse(json: String?): Parsed? {
-        if (json.isNullOrBlank() || json.length > MAX_BYTES) return null
-        val o = try { JSONObject(json) } catch (e: Exception) { return null }
+        if (json.isNullOrBlank() || json.toByteArray(Charsets.UTF_8).size > MAX_BYTES) return null
+        // Android's own org.json is far more lenient than the one the unit tests run on (JSONObject(String) ignores whatever follows the
+        // closing brace, for one), so the shape is checked here: one object, nothing after it. A file then means the same on a phone and on the JVM.
+        val trimmed = json.trim()
+        if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) return null
+        val o = try {
+            val tokener = JSONTokener(trimmed)
+            val first = tokener.nextValue() as? JSONObject ?: return null
+            if (tokener.nextClean() != '\u0000') return null
+            first
+        } catch (e: Exception) { return null } catch (e: StackOverflowError) { return null }
         // A key that is present but wrong refuses the whole file; an absent optional key is derived.
         val bg = hex(o.opt("background")) ?: return null
         val text = hex(o.opt("text")) ?: return null
@@ -43,7 +54,10 @@ object CustomTheme {
         }
         if (Palette.contrast(text, bg) < MIN_TEXT_CONTRAST) return null
 
-        val name = (o.opt("name") as? String)?.trim()?.take(MAX_NAME)?.filter { !it.isISOControl() }.orEmpty().ifBlank { "Custom" }
+        // Control and invisible formatting characters (a right-to-left override, say) are dropped: the name is shown in Settings.
+        val name = (o.opt("name") as? String).orEmpty()
+            .filter { !it.isISOControl() && Character.getType(it) != Character.FORMAT.toInt() }
+            .trim().take(MAX_NAME).trimEnd { it.isHighSurrogate() }.ifBlank { "Custom" }
         val panel = surface ?: mix(bg, text, 0.06)
         val panel2 = mix(panel, text, 0.06)
         val border = line ?: mix(bg, text, 0.15)
@@ -100,12 +114,15 @@ object CustomTheme {
     private const val WHITE = 0xFFFFFFFF
     private const val BLACK_INK = 0xFF0B0C0E
 
-    /** "#RRGGBB" or "#RGB" (the # is required) as opaque 0xFFRRGGBB; anything else is null. */
+    private val HEX = Regex("#(?:[0-9a-fA-F]{2})?[0-9a-fA-F]{6}")
+
+    /** "#RRGGBB" or "#AARRGGBB" (the # is required, no spaces) as 0xFFRRGGBB; anything else, or an alpha other than FF, is null. */
     internal fun hex(v: Any?): Long? {
-        val s = (v as? String)?.trim() ?: return null
-        if (!Regex("#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})").matches(s)) return null
-        val d = s.substring(1).let { if (it.length == 3) it.map { c -> "$c$c" }.joinToString("") else it }
-        return 0xFF000000 or d.toLong(16)
+        val s = v as? String ?: return null
+        if (!HEX.matches(s)) return null
+        val d = s.substring(1).toLong(16)
+        val argb = if (s.length == 9) d else 0xFF000000 or d
+        return if ((argb ushr 24) == 0xFFL) argb else null
     }
 
     /** [a] moved [t] (0..1) of the way to [b], channel by channel, opaque. */

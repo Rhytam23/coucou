@@ -46,9 +46,9 @@ class CustomThemeTest {
         assertTrue(forced.tokens.isDark)
     }
 
-    @Test fun shortColoursAndOptionalOnesWork() {
+    @Test fun optionalColoursAreTaken() {
         val t = CustomTheme.parse(
-            """{"background": "#000", "text": "#fff", "accent": "#0f0", "surface": "#111111", "line": "#222", "textDim": "#bbb", "onAccent": "#000", "danger": "#f66"}""",
+            """{"background": "#000000", "text": "#FFFFFF", "accent": "#00FF00", "surface": "#111111", "line": "#222222", "textDim": "#BBBBBB", "onAccent": "#000000", "danger": "#FF6666"}""",
         )!!
         assertEquals(0xFF000000L, t.tokens.bg)
         assertEquals(0xFFFFFFFFL, t.tokens.text)
@@ -58,6 +58,51 @@ class CustomThemeTest {
         assertEquals(0xFFBBBBBBL, t.tokens.textDim)
         assertEquals(0xFF000000L, t.tokens.onPrimaryButton)
         assertEquals(0xFFFF6666L, t.tokens.danger)
+    }
+
+    @Test fun colourFormatsAreRrggbbAndAarrggbbOnly() {
+        fun bg(v: String) = CustomTheme.parse("""{"background": "$v", "text": "#FFFFFF", "accent": "#7AA2FF"}""")
+        assertEquals(0xFF0B0F1AL, bg("#0B0F1A")!!.tokens.bg)
+        assertEquals(0xFF0B0F1AL, bg("#0b0f1a")!!.tokens.bg)
+        assertEquals("opaque #AARRGGBB", 0xFF0B0F1AL, bg("#FF0B0F1A")!!.tokens.bg)
+        for (v in listOf("#000", "#0008", "0B0F1A", "#0B0F1", "#0B0F1A0", "#GG0F1A", " #0B0F1A", "#0B0F1A ", "rgb(11,15,26)", "black", "#-B0F1A", "0x0B0F1A", "#٠٠٠٠٠٠"))
+            assertNull("accepted background $v", bg(v))
+        // A see-through colour has no contrast to check, so any alpha but FF is refused.
+        assertNull(bg("#800B0F1A"))
+        assertNull(bg("#000B0F1A"))
+    }
+
+    @Test fun aFileIsOneObjectAndNothingElse() {
+        val ok = """{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}"""
+        assertNotNull(CustomTheme.parse("\n  $ok \n"))
+        for (bad in listOf("$ok garbage", "$ok $ok", "$ok;", "[$ok]", "\"$ok\"", "// x\n$ok x"))
+            assertNull("accepted: $bad", CustomTheme.parse(bad))
+    }
+
+    @Test fun unknownFieldsAreIgnoredAndNothingIsFollowed() {
+        val t = CustomTheme.parse(
+            """{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF", "icon": "https://example.com/x.png", "script": "alert(1)",
+               "extends": {"url": "file:///etc/passwd"}, "fonts": ["a", "b"], "n": 12, "x": null}""",
+        )!!
+        assertEquals(0xFF0B0F1AL, t.tokens.bg)
+        // Nothing in the parser can reach the network or the disk: no URL or file API at all.
+        val src = src("core/CustomTheme.kt")
+        for (w in listOf("java.net", "URL(", "Uri", "HttpURLConnection", "File(", "Runtime", "eval", "Class.forName", "ClassLoader"))
+            assertFalse("CustomTheme.kt mentions $w", src.lines().filter { !it.trimStart().startsWith("*") && !it.trimStart().startsWith("//") }.any { it.contains(w) })
+    }
+
+    @Test fun deepNestingInAnUnknownFieldNeverThrows() {
+        val deep = "[".repeat(3000) + "]".repeat(3000)
+        CustomTheme.parse("""{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF", "x": $deep}""") // null or a theme, but no exception
+        CustomTheme.parse("{".repeat(3000))
+        CustomTheme.parse("[".repeat(4000))
+    }
+
+    @Test fun theSizeLimitIsInBytesNotCharacters() {
+        val pad = "é".repeat(2100) // 2100 characters, 4200 bytes
+        val json = """{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF", "note": "$pad"}"""
+        assertTrue(json.length < CustomTheme.MAX_BYTES && json.toByteArray().size > CustomTheme.MAX_BYTES)
+        assertNull(CustomTheme.parse(json))
     }
 
     @Test fun theLabelOnTheAccentButtonStaysReadable() {
@@ -95,6 +140,10 @@ class CustomThemeTest {
         assertEquals("Ocean", t.name)
         assertEquals(40, CustomTheme.parse("""{"name": "$long", "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}""")!!.name.length)
         assertEquals("Custom", CustomTheme.parse("""{"name": 5, "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}""")!!.name)
+        // A right-to-left override and zero-width characters are dropped; a cut never leaves half of an emoji.
+        assertEquals("Evil", CustomTheme.parse("""{"name": "\u202EEv\u200Bil\u2066", "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}""")!!.name)
+        val emoji = "N".repeat(39) + "\uD83D\uDE00"
+        assertEquals("N".repeat(39), CustomTheme.parse("""{"name": "$emoji", "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}""")!!.name)
         assertEquals("Midnight", CustomTheme.nameOf(midnight))
         assertNull(CustomTheme.nameOf("nope"))
     }
