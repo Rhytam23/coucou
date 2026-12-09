@@ -87,7 +87,7 @@ data class UserSettings(
 
         fun load(store: KeyValueStore): UserSettings {
             val d = UserSettings()
-            return UserSettings(
+            val loaded = UserSettings(
                 soundOn = store.getBoolean(SOUND, d.soundOn),
                 volume = com.coucou.android.sound.SoundVolume.clamp(store.getFloat(VOLUME, d.volume)),
                 notifyDone = store.getBoolean(DONE, d.notifyDone),
@@ -111,6 +111,8 @@ data class UserSettings(
                 room = store.getBoolean(ROOM, d.room),
                 party = store.getBoolean(PARTY, d.party),
             )
+            // "Custom" with no usable file behind it (damaged or removed) is the system theme, so Settings shows a choice that is in force.
+            return if (loaded.theme == ThemeChoice.CUSTOM && loaded.customTheme.isEmpty()) loaded.copy(theme = ThemeChoice.SYSTEM) else loaded
         }
 
         fun save(store: KeyValueStore, s: UserSettings) {
