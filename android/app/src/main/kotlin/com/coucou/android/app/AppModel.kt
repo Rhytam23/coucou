@@ -408,6 +408,12 @@ class AppModel(private val context: Context) : LinkListener {
 
     /** The computer lets this phone start sessions right now (its switch is on and we are connected). */
     var launchOffered by mutableStateOf(false); private set
+    /** The computer also offers to start other agents (`launchAgents`): the sheet then shows the picker. */
+    var launchAgentsOffered by mutableStateOf(false); private set
+    /** The agents the picker lists: what the computer said, in the app's order; all four when it did not say. In memory only. */
+    var launchAgents by mutableStateOf(com.coucou.android.core.PhoneAgent.entries.toList()); private set
+    /** The agent picked in the sheet; Claude Code until the user picks another. Not stored. */
+    var launchAgent by mutableStateOf(com.coucou.android.core.PhoneAgent.CLAUDE)
     /** The projects the computer offers: folder names and its own ids, never a path. Held in memory only. */
     var launchProjects by mutableStateOf<List<com.coucou.android.link.LaunchProject>>(emptyList()); private set
     /** What became of the request that was sent. Nothing about it is stored or logged. */
@@ -427,9 +433,14 @@ class AppModel(private val context: Context) : LinkListener {
         if (launchOutcome is com.coucou.android.core.LaunchOutcome.Sending) return
         val (project, text) = com.coucou.android.core.LaunchFlow.request(launchProjects, projectId, prompt) ?: return
         val id = com.coucou.android.core.LaunchFlow.newId(launchRandom)
+        // The agent field: omitted for Claude Code; another agent only if the computer listed it (else nothing is sent).
+        val agent = when (val c = com.coucou.android.core.PhoneAgent.wire(launchAgentsOffered, launchAgents, launchAgent)) {
+            is com.coucou.android.core.PhoneAgent.Choice.Send -> c.agent
+            com.coucou.android.core.PhoneAgent.Choice.Refused -> { launchOutcome = com.coucou.android.core.LaunchOutcome.NotSent; return }
+        }
         main.removeCallbacks(launchTimeout)
-        if (link?.launch(id, project.id, text) == true) {
-            launchOutcome = com.coucou.android.core.LaunchOutcome.Sending(id, project.name)
+        if (link?.launch(id, project.id, text, agent) == true) {
+            launchOutcome = com.coucou.android.core.LaunchOutcome.Sending(id, project.name, launchAgent)
             main.postDelayed(launchTimeout, com.coucou.android.core.LaunchFlow.ANSWER_WAIT_MS)
         } else {
             launchOutcome = com.coucou.android.core.LaunchOutcome.NotSent
@@ -445,6 +456,13 @@ class AppModel(private val context: Context) : LinkListener {
         main.post { launchProjects = projects }
     }
 
+    override fun onLaunchAgents(agents: List<String>?) {
+        main.post {
+            launchAgents = agents?.let { com.coucou.android.core.PhoneAgent.known(it) } ?: com.coucou.android.core.PhoneAgent.entries.toList()
+            if (launchAgent !in launchAgents) launchAgent = com.coucou.android.core.PhoneAgent.CLAUDE
+        }
+    }
+
     override fun onLaunchResult(id: String, ok: Boolean, reason: String) {
         main.post {
             val next = com.coucou.android.core.LaunchFlow.onResult(launchOutcome, id, ok, reason)
@@ -455,6 +473,7 @@ class AppModel(private val context: Context) : LinkListener {
 
     private fun launchLinkLost() {
         launchOffered = false
+        launchAgentsOffered = false
         launchProjects = emptyList()
         main.removeCallbacks(launchTimeout)
         launchOutcome = com.coucou.android.core.LaunchFlow.onSilence(launchOutcome)
@@ -924,6 +943,8 @@ class AppModel(private val context: Context) : LinkListener {
             detailsOffered = Protocol.CAP_DETAILS in caps
             diffsOffered = Protocol.CAP_DIFFS in caps
             launchOffered = Protocol.CAP_LAUNCH in caps
+            launchAgentsOffered = launchOffered && Protocol.CAP_LAUNCH_AGENTS in caps
+            if (!launchAgentsOffered) launchAgent = com.coucou.android.core.PhoneAgent.CLAUDE
             if (!launchOffered) launchProjects = emptyList()
             if (Protocol.CAP_USAGE !in caps) usage = null
             if (Protocol.CAP_RECAP !in caps) recap = null

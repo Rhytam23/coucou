@@ -505,7 +505,12 @@
     "room_bed": "Mochi sedang tidur siang di kasur. Tidak ada yang berjalan.",
     "room_desk": "Mochi ada di meja. Seorang agen sedang bekerja.",
     "room_door": "Mochi ada di pintu. Seorang agen menunggu Anda.",
-    "room_open_request": "Buka yang menunggu"
+    "room_open_request": "Buka yang menunggu",
+    "launch_title_any": "Sesi agen baru",
+    "launch_agent_choose": "Pilih agen",
+    "launch_prompt_hint_any": "Apa yang harus dilakukan agen?",
+    "launch_confirm_title_any": "Mulai sesi agen",
+    "launch_sent_agent": "Terkirim. Terminal Anda terbuka di %1$s dengan %2$s."
   },
   "plurals": {
     "widget_n_waiting": {

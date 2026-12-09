@@ -290,6 +290,21 @@ sent nothing about it, and its `launch` messages are an unknown type: ignored an
   computer doesn't offer this yet"; an older phone never asks, so a newer computer sends it nothing new.
 - Windows and Linux only for now. The Mac does not offer `launch`.
 
+### Starting the task with another agent (optional capability `launchAgents`, with `launch`)
+
+The iPhone starts a task with Claude Code, Codex, Cursor Agent or Antigravity (`PhoneAgents.swift`); the phone can too. A phone that sends
+`"launchAgents"` in its `hello.caps`, to a computer that offers it in `welcome.caps` (it must also offer `launch`), shows an agent picker.
+Nothing else changes for the phones that do not ask.
+
+| message | change |
+|---|---|
+| phone to computer `launch` | optional `agent`: `"codex"`, `"cursor"` or `"antigravity"`. **Omitted for Claude Code** (an `agent` of `"claude"` is never sent). |
+| computer to phone `projects` | optional `agents`: the ids it can start, from `claude`, `codex`, `cursor`, `antigravity`. Absent means all four; unknown ids are ignored. |
+
+- The phone never sends an `agent` the computer did not list or when `launchAgents` was not offered (it does not fall back to Claude Code
+  silently: it sends nothing and says so). A computer that receives an unknown `agent` answers `launchResult` with `ok: false` and `reason: "failed"`.
+- Everything else (the project id from its list, the 4000-character prompt, the screen lock, the answer) is as for `launch`.
+
 ## Admission (what a flood cannot do)
 
 The server answers the local network before it knows who is calling, so it bounds what a caller who has not yet sent

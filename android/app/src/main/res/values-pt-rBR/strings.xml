@@ -507,6 +507,11 @@
     <string name="room_desk">O Mochi está na mesa. Um agente está trabalhando.</string>
     <string name="room_door">O Mochi está na porta. Um agente está esperando você.</string>
     <string name="room_open_request">Abrir o que está esperando</string>
+    <string name="launch_title_any">Nova sessão de agente</string>
+    <string name="launch_agent_choose">Escolha um agente</string>
+    <string name="launch_prompt_hint_any">O que o agente deve fazer?</string>
+    <string name="launch_confirm_title_any">Iniciar uma sessão de agente</string>
+    <string name="launch_sent_agent">Enviado. Seu terminal está abrindo em %1$s com %2$s.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d esperando</item>
         <item quantity="many">%1$d esperando</item>

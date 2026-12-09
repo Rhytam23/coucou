@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi masada. Bir ajan çalışıyor.</string>
     <string name="room_door">Mochi kapıda. Bir ajan seni bekliyor.</string>
     <string name="room_open_request">Bekleyeni aç</string>
+    <string name="launch_title_any">Yeni ajan oturumu</string>
+    <string name="launch_agent_choose">Bir ajan seç</string>
+    <string name="launch_prompt_hint_any">Ajan ne yapsın?</string>
+    <string name="launch_confirm_title_any">Bir ajan oturumu başlat</string>
+    <string name="launch_sent_agent">Gönderildi. Terminalin %1$s içinde %2$s ile açılıyor.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d öğe bekliyor</item>
         <item quantity="other">%1$d öğe bekliyor</item>

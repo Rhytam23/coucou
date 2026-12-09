@@ -505,7 +505,12 @@
     "room_bed": "Mochi はベッドでお昼寝中です。何も動いていません。",
     "room_desk": "Mochi は机に向かっています。エージェントが作業中です。",
     "room_door": "Mochi はドアのところにいます。エージェントがあなたを待っています。",
-    "room_open_request": "待っているものを開く"
+    "room_open_request": "待っているものを開く",
+    "launch_title_any": "新しいエージェントセッション",
+    "launch_agent_choose": "エージェントを選ぶ",
+    "launch_prompt_hint_any": "エージェントに何をさせますか？",
+    "launch_confirm_title_any": "エージェントセッションを開始",
+    "launch_sent_agent": "送信しました。ターミナルが %1$s で %2$s とともに開きます。"
   },
   "plurals": {
     "widget_n_waiting": {

@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi 在書桌前，有代理程式正在工作。</string>
     <string name="room_door">Mochi 在門口，有代理程式在等你。</string>
     <string name="room_open_request">開啟等待處理的內容</string>
+    <string name="launch_title_any">新的代理程式工作階段</string>
+    <string name="launch_agent_choose">選擇代理程式</string>
+    <string name="launch_prompt_hint_any">代理程式該做什麼？</string>
+    <string name="launch_confirm_title_any">啟動代理程式工作階段</string>
+    <string name="launch_sent_agent">已傳送。終端機正在 %1$s 中以 %2$s 開啟。</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 項等待中</item>
     </plurals>

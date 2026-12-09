@@ -505,7 +505,12 @@
     "room_bed": "Mochi 正在床上小睡，没有任务在运行。",
     "room_desk": "Mochi 在书桌前，有代理正在工作。",
     "room_door": "Mochi 在门口，有代理在等你。",
-    "room_open_request": "打开等待处理的内容"
+    "room_open_request": "打开等待处理的内容",
+    "launch_title_any": "新的代理会话",
+    "launch_agent_choose": "选择代理",
+    "launch_prompt_hint_any": "代理该做什么？",
+    "launch_confirm_title_any": "启动代理会话",
+    "launch_sent_agent": "已发送。终端正在 %1$s 中用 %2$s 打开。"
   },
   "plurals": {
     "widget_n_waiting": {

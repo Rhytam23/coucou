@@ -505,7 +505,12 @@
     "room_bed": "Mochi дремлет на кровати. Ничего не запущено.",
     "room_desk": "Mochi сидит за столом. Агент работает.",
     "room_door": "Mochi у двери. Агент ждёт вас.",
-    "room_open_request": "Открыть то, что ждёт"
+    "room_open_request": "Открыть то, что ждёт",
+    "launch_title_any": "Новый сеанс агента",
+    "launch_agent_choose": "Выберите агента",
+    "launch_prompt_hint_any": "Что должен сделать агент?",
+    "launch_confirm_title_any": "Начать сеанс агента",
+    "launch_sent_agent": "Отправлено. Терминал открывается в %1$s с %2$s."
   },
   "plurals": {
     "widget_n_waiting": {

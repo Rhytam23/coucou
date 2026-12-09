@@ -505,7 +505,12 @@
     "room_bed": "Mochi ينام على السرير. لا شيء يعمل.",
     "room_desk": "Mochi عند المكتب. وكيل يعمل.",
     "room_door": "Mochi عند الباب. وكيل ينتظرك.",
-    "room_open_request": "افتح ما ينتظر"
+    "room_open_request": "افتح ما ينتظر",
+    "launch_title_any": "جلسة وكيل جديدة",
+    "launch_agent_choose": "اختر وكيلًا",
+    "launch_prompt_hint_any": "ماذا يجب أن يفعل الوكيل؟",
+    "launch_confirm_title_any": "بدء جلسة وكيل",
+    "launch_sent_agent": "تم الإرسال. يُفتح الطرفية في %1$s مع %2$s."
   },
   "plurals": {
     "widget_n_waiting": {

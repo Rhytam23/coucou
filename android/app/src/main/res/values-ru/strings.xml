@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi сидит за столом. Агент работает.</string>
     <string name="room_door">Mochi у двери. Агент ждёт вас.</string>
     <string name="room_open_request">Открыть то, что ждёт</string>
+    <string name="launch_title_any">Новый сеанс агента</string>
+    <string name="launch_agent_choose">Выберите агента</string>
+    <string name="launch_prompt_hint_any">Что должен сделать агент?</string>
+    <string name="launch_confirm_title_any">Начать сеанс агента</string>
+    <string name="launch_sent_agent">Отправлено. Терминал открывается в %1$s с %2$s.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

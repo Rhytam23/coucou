@@ -506,7 +506,12 @@
     "room_bed": "Mochi is napping on the bed. Nothing is running.",
     "room_desk": "Mochi is at the desk. An agent is working.",
     "room_door": "Mochi is at the door. An agent needs you.",
-    "room_open_request": "Open what is waiting"
+    "room_open_request": "Open what is waiting",
+    "launch_title_any": "New agent session",
+    "launch_agent_choose": "Choose an agent",
+    "launch_prompt_hint_any": "What should the agent do?",
+    "launch_confirm_title_any": "Start an agent session",
+    "launch_sent_agent": "Sent. Your terminal is opening in %1$s with %2$s."
   },
   "plurals": {
     "widget_n_waiting": {"one": "%1$d waiting", "other": "%1$d waiting"},

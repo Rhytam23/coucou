@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi は机に向かっています。エージェントが作業中です。</string>
     <string name="room_door">Mochi はドアのところにいます。エージェントがあなたを待っています。</string>
     <string name="room_open_request">待っているものを開く</string>
+    <string name="launch_title_any">新しいエージェントセッション</string>
+    <string name="launch_agent_choose">エージェントを選ぶ</string>
+    <string name="launch_prompt_hint_any">エージェントに何をさせますか？</string>
+    <string name="launch_confirm_title_any">エージェントセッションを開始</string>
+    <string name="launch_sent_agent">送信しました。ターミナルが %1$s で %2$s とともに開きます。</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 件が待機中</item>
     </plurals>

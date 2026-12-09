@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi ada di meja. Seorang agen sedang bekerja.</string>
     <string name="room_door">Mochi ada di pintu. Seorang agen menunggu Anda.</string>
     <string name="room_open_request">Buka yang menunggu</string>
+    <string name="launch_title_any">Sesi agen baru</string>
+    <string name="launch_agent_choose">Pilih agen</string>
+    <string name="launch_prompt_hint_any">Apa yang harus dilakukan agen?</string>
+    <string name="launch_confirm_title_any">Mulai sesi agen</string>
+    <string name="launch_sent_agent">Terkirim. Terminal Anda terbuka di %1$s dengan %2$s.</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d menunggu</item>
     </plurals>

@@ -66,6 +66,7 @@ The desktop side is in `windows/src-tauri/src/phone_link`; the protocol is `docs
   a path), write what Claude should do, and Send, which asks for the fingerprint or screen lock like Allow. The sheet says what became of
   it (sent, refused and why, no answer) or what is missing (the computer does not offer it yet, no project yet, not connected). The words
   are not stored or logged. Rules in `core/LaunchFlow.kt` (pure, tested), `ui/LaunchSheet.kt`; protocol in `docs/ANDROID_LINK.md`.
+- **Another agent for a new session** (the computer must offer `launchAgents` too): the same sheet gets a picker (Claude Code, Codex, Cursor Agent, Antigravity, the iPhone's four, narrowed to what the computer lists). The `launch` message carries an optional `agent`, omitted for Claude Code, and never sent to a computer that did not offer the picker (`core/PhoneAgent.kt`, `docs/ANDROID_LINK.md`).
 - **Chat** (a tab, when the computer offers it), **session details**, **file changes** and **plan usage** are opt-in switches on the
   computer (Settings > Android phone), all off by default; the phone is told only what it asks for and the computer allows.
 - **Pairing**: scan the QR code with the in-app camera (CameraX + zxing, offline) or paste the link; a scan or a `coucou://pair`

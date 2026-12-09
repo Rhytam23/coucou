@@ -505,7 +505,12 @@
     "room_bed": "Mochi yatakta uyukluyor. Hiçbir şey çalışmıyor.",
     "room_desk": "Mochi masada. Bir ajan çalışıyor.",
     "room_door": "Mochi kapıda. Bir ajan seni bekliyor.",
-    "room_open_request": "Bekleyeni aç"
+    "room_open_request": "Bekleyeni aç",
+    "launch_title_any": "Yeni ajan oturumu",
+    "launch_agent_choose": "Bir ajan seç",
+    "launch_prompt_hint_any": "Ajan ne yapsın?",
+    "launch_confirm_title_any": "Bir ajan oturumu başlat",
+    "launch_sent_agent": "Gönderildi. Terminalin %1$s içinde %2$s ile açılıyor."
   },
   "plurals": {
     "widget_n_waiting": {

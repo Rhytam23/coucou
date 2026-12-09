@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi อยู่ที่โต๊ะ เอเจนต์กำลังทำงานอยู่</string>
     <string name="room_door">Mochi อยู่ที่ประตู เอเจนต์กำลังรอคุณอยู่</string>
     <string name="room_open_request">เปิดสิ่งที่รออยู่</string>
+    <string name="launch_title_any">เซสชันเอเจนต์ใหม่</string>
+    <string name="launch_agent_choose">เลือกเอเจนต์</string>
+    <string name="launch_prompt_hint_any">เอเจนต์ควรทำอะไร</string>
+    <string name="launch_confirm_title_any">เริ่มเซสชันเอเจนต์</string>
+    <string name="launch_sent_agent">ส่งแล้ว เทอร์มินัลกำลังเปิดใน %1$s พร้อม %2$s</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">รออยู่ %1$d รายการ</item>
     </plurals>

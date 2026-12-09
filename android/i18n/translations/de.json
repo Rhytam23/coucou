@@ -505,7 +505,12 @@
     "room_bed": "Mochi macht ein Nickerchen im Bett. Es läuft nichts.",
     "room_desk": "Mochi sitzt am Schreibtisch. Ein Agent arbeitet.",
     "room_door": "Mochi steht an der Tür. Ein Agent wartet auf dich.",
-    "room_open_request": "Öffnen, was wartet"
+    "room_open_request": "Öffnen, was wartet",
+    "launch_title_any": "Neue Agent-Sitzung",
+    "launch_agent_choose": "Agent wählen",
+    "launch_prompt_hint_any": "Was soll der Agent tun?",
+    "launch_confirm_title_any": "Agent-Sitzung starten",
+    "launch_sent_agent": "Gesendet. Dein Terminal öffnet sich in %1$s mit %2$s."
   },
   "plurals": {
     "widget_n_waiting": {

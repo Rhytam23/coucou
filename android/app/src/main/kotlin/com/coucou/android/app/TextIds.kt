@@ -512,6 +512,11 @@ internal object TextIds {
         "room_desk" to R.string.room_desk,
         "room_door" to R.string.room_door,
         "room_open_request" to R.string.room_open_request,
+        "launch_title_any" to R.string.launch_title_any,
+        "launch_agent_choose" to R.string.launch_agent_choose,
+        "launch_prompt_hint_any" to R.string.launch_prompt_hint_any,
+        "launch_confirm_title_any" to R.string.launch_confirm_title_any,
+        "launch_sent_agent" to R.string.launch_sent_agent,
     )
 
     val plurals: Map<String, Int> = mapOf(

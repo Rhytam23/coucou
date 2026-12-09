@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi عند المكتب. وكيل يعمل.</string>
     <string name="room_door">Mochi عند الباب. وكيل ينتظرك.</string>
     <string name="room_open_request">افتح ما ينتظر</string>
+    <string name="launch_title_any">جلسة وكيل جديدة</string>
+    <string name="launch_agent_choose">اختر وكيلًا</string>
+    <string name="launch_prompt_hint_any">ماذا يجب أن يفعل الوكيل؟</string>
+    <string name="launch_confirm_title_any">بدء جلسة وكيل</string>
+    <string name="launch_sent_agent">تم الإرسال. يُفتح الطرفية في %1$s مع %2$s.</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

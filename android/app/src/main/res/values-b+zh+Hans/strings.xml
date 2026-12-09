@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi 在书桌前，有代理正在工作。</string>
     <string name="room_door">Mochi 在门口，有代理在等你。</string>
     <string name="room_open_request">打开等待处理的内容</string>
+    <string name="launch_title_any">新的代理会话</string>
+    <string name="launch_agent_choose">选择代理</string>
+    <string name="launch_prompt_hint_any">代理该做什么？</string>
+    <string name="launch_confirm_title_any">启动代理会话</string>
+    <string name="launch_sent_agent">已发送。终端正在 %1$s 中用 %2$s 打开。</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 个等待中</item>
     </plurals>

@@ -329,7 +329,8 @@ class MainActivity : ComponentActivity() {
         if (confirming) return
         confirming = true
         BiometricGate.confirm(
-            this, getString(R.string.launch_confirm_title), com.coucou.android.core.LaunchFlow.summary(project, prompt), getString(R.string.msg_need_lock),
+            this, getString(if (model.launchAgentsOffered) R.string.launch_confirm_title_any else R.string.launch_confirm_title),
+            com.coucou.android.core.LaunchFlow.summary(project, prompt, model.launchAgent), getString(R.string.msg_need_lock),
             onSuccess = { confirming = false; model.launchSend(project.id, prompt) },
             onFail = { confirming = false; if (it.isNotBlank()) model.message = it },
         )
@@ -461,7 +462,7 @@ private fun Home(
         }
 
         // A paired computer: start a Claude Code session there. The sheet says what is missing when the computer does not offer it.
-        if (model.mode == Mode.PAIRED) item { Box(Modifier.padding(horizontal = Gutter)) { LaunchRow(onLaunch) } }
+        if (model.mode == Mode.PAIRED) item { Box(Modifier.padding(horizontal = Gutter)) { LaunchRow(onLaunch, anyAgent = model.launchAgentsOffered) } }
 
         if (model.recap != null) item { Box(Modifier.padding(horizontal = Gutter)) { RecapPanel(model.recap) } }
         if (model.usage != null) item { Box(Modifier.padding(horizontal = Gutter)) { UsagePanel(model.usage) } }

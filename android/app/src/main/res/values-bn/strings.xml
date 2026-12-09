@@ -507,6 +507,11 @@
     <string name="room_desk">Mochi ডেস্কে আছে। একটি এজেন্ট কাজ করছে।</string>
     <string name="room_door">Mochi দরজায় আছে। একটি এজেন্ট আপনার অপেক্ষায়।</string>
     <string name="room_open_request">যা অপেক্ষা করছে তা খুলুন</string>
+    <string name="launch_title_any">নতুন এজেন্ট সেশন</string>
+    <string name="launch_agent_choose">একটি এজেন্ট বেছে নিন</string>
+    <string name="launch_prompt_hint_any">এজেন্ট কী করবে?</string>
+    <string name="launch_confirm_title_any">একটি এজেন্ট সেশন শুরু করুন</string>
+    <string name="launch_sent_agent">পাঠানো হয়েছে। আপনার টার্মিনাল %1$s-এ %2$s দিয়ে খুলছে।</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d টি অপেক্ষায়</item>
         <item quantity="other">%1$d টি অপেক্ষায়</item>

@@ -505,7 +505,12 @@
     "room_bed": "Mochi가 침대에서 낮잠을 자고 있어요. 실행 중인 것이 없습니다.",
     "room_desk": "Mochi가 책상에 앉아 있어요. 에이전트가 작업 중입니다.",
     "room_door": "Mochi가 문 앞에 있어요. 에이전트가 기다리고 있습니다.",
-    "room_open_request": "기다리는 항목 열기"
+    "room_open_request": "기다리는 항목 열기",
+    "launch_title_any": "새 에이전트 세션",
+    "launch_agent_choose": "에이전트 선택",
+    "launch_prompt_hint_any": "에이전트가 무엇을 해야 하나요?",
+    "launch_confirm_title_any": "에이전트 세션 시작",
+    "launch_sent_agent": "보냈습니다. 터미널이 %1$s에서 %2$s와 함께 열리고 있어요."
   },
   "plurals": {
     "widget_n_waiting": {

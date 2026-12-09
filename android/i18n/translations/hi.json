@@ -505,7 +505,12 @@
     "room_bed": "Mochi बिस्तर पर झपकी ले रहा है। कुछ नहीं चल रहा।",
     "room_desk": "Mochi डेस्क पर है। एक एजेंट काम कर रहा है।",
     "room_door": "Mochi दरवाज़े पर है। एक एजेंट आपका इंतज़ार कर रहा है।",
-    "room_open_request": "जो इंतज़ार कर रहा है उसे खोलें"
+    "room_open_request": "जो इंतज़ार कर रहा है उसे खोलें",
+    "launch_title_any": "नया एजेंट सत्र",
+    "launch_agent_choose": "एजेंट चुनें",
+    "launch_prompt_hint_any": "एजेंट को क्या करना है?",
+    "launch_confirm_title_any": "एजेंट सत्र शुरू करें",
+    "launch_sent_agent": "भेज दिया। आपका टर्मिनल %1$s में %2$s के साथ खुल रहा है।"
   },
   "plurals": {
     "widget_n_waiting": {
