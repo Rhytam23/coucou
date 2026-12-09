@@ -263,8 +263,15 @@ sent nothing about it, and its `launch` messages are an unknown type: ignored an
 | Direction | `type` | fields |
 |---|---|---|
 | computer to phone | `projects` | `projects[]`: `{id, name}`, at most 10, most recent first |
-| phone to computer | `launch` | `id` (1 to 64 chars of `[A-Za-z0-9_-]`, made by the phone), `project` (an `id` of the list), `prompt` (at most 4000 characters) |
+| phone to computer | `launch` | `id` (1 to 64 chars of `[A-Za-z0-9_-]`, made by the phone), `project` (an `id` of the list), `prompt` (at most 4000 characters), optional `agent` |
 | computer to phone | `launchResult` | `id`, `ok`; when `ok` is false, `reason` |
+
+- **`agent`** is one of `claude`, `codex`, `cursor`, `antigravity` (the iPhone's ids, `PhoneAgents.swift`). Absent or `null` means `claude`, so
+  an older phone keeps working; anything else (another word, another case, a number, a list) is refused with `reason: "unknown_agent"` and
+  nothing starts. There is no new capability: `launch` carries it. The computer starts that program in the terminal (`claude`, `codex`,
+  `cursor-agent`, `agy`), by its own fixed name, never one the phone typed. Only Claude Code starts in the standard permission mode
+  (`--permission-mode default`); the others follow their own settings on the computer, as on the Mac. If the program is not installed the
+  terminal opens and says so; the computer does not list which agents are installed.
 
 - **The list** is the one of the island's card: the folders Claude Code sessions ran in (and a folder the user chose there). `name` is
   the **folder name only**, at most 64 characters; `id` is 16 lowercase hex characters, the start of the SHA-256 of a random value made
@@ -289,6 +296,27 @@ sent nothing about it, and its `launch` messages are an unknown type: ignored an
 - Old and new together: a computer that does not know `launch` does not offer it and ignores the message, and the phone says "Your
   computer doesn't offer this yet"; an older phone never asks, so a newer computer sends it nothing new.
 - Windows and Linux only for now. The Mac does not offer `launch`.
+
+## Searching the Memory (optional capability `memory`, Windows and Linux)
+
+A phone that sends `caps: ["memory"]` in its `hello` is offered `memory` in `welcome.caps` only while **both** switches on the computer
+are on: Settings → Android phone → *Let my phone search my memory* (off by default) and the Memory page's own switch (off by default).
+Read again for every connection and every search. A phone that did not ask, or while either switch is off, is offered nothing, and its
+`memorySearch` is an unknown type: ignored and not answered.
+
+| Direction | `type` | fields |
+|---|---|---|
+| phone to computer | `memorySearch` | `id` (1 to 64 printable ASCII characters, echoed back), `query` (1 to 200 characters) |
+| computer to phone | `memoryResults` | `id`, `ok`, `items[]`, and when `ok` is false, `error` |
+
+- `items` holds at most 20 of `{title, snippet, date, source}`: `title` at most 120 characters, `snippet` at most 240 (one matching
+  message, cut), `date` is `YYYY-MM-DD` or empty, `source` is `code` (a Claude Code session) or `claude`. One line each, no control
+  character. **Never a whole conversation, a path, a project name or a session id.** `items` is `[]` when `ok` is false.
+- `error`: `off` (a switch went off since the connection), `bad_query` (empty after trimming, or more than 200 characters), `rate` (10
+  searches a minute, all phones together), `busy` (one search at a time), `unavailable` (Memory is not installed or not indexed on the
+  computer), `failed`. Every `memorySearch` with a valid `id` is answered; one with an invalid `id` is not.
+- Read only: nothing in this capability changes anything on the computer. The search runs Coucou Brain on the computer (see
+  `windows/src-tauri/src/memory.rs`); the question and the answers are never logged.
 
 ## Admission (what a flood cannot do)
 
@@ -319,8 +347,9 @@ after the first `sessions` and again whenever it changes:
 ```
 
 `outfit` is one of `auto`, `none`, `partyHat`, `beanie`, `crown`, `sunglasses`, `roundGlasses`, `bow`, `scarf`, `witchHat`,
-`pumpkin`, `santaHat`, `bunnyEars`: the PC's and the Mac's stored values, nothing else is ever sent (the computer checks the
-list; a test compares it with `windows/src/mochi/wardrobe.ts`). `auto` means "dress for the season": **the phone applies the
+`pumpkin`, `santaHat`, `bunnyEars`, or `skin:<id>`, a skin the user picked on the computer (`<id>` is 1 to 40 characters of
+`[A-Za-z0-9_-]`; the phone wears it if it has that skin, else it keeps what it wore): the PC's and the Mac's stored values, nothing else
+is ever sent (the computer checks the list and the form of a skin; a test compares the list with `windows/src/mochi/wardrobe.ts`). `auto` means "dress for the season": **the phone applies the
 seasons to its own calendar**, the computer sends no date. A phone ignores a value it does not know and keeps what it wore.
 The phone has its own choice too (Settings > Mochi's wardrobe): "Same as my computer" (default) or one outfit, which then wins.
 Nothing goes back to the computer.
