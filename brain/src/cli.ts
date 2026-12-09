@@ -999,7 +999,8 @@ program
   .command("index")
   .description("Index conversations and sessions as raw text (no LLM). Enables `brain search`.")
   .option("--claude-export <path>", "Path to Claude.ai export zip or folder (overrides config)")
-  .action(async (opts: { claudeExport?: string }) => {
+  .option("--no-graph", "Do not build the knowledge graph (the Windows and Linux app only searches)")
+  .action(async (opts: { claudeExport?: string; graph?: boolean }) => {
     const config = loadConfig();
     assertNoRemote(config.brainPath);
     const { rebuildRawIndex } = await import("./rawindex.js");
@@ -1017,12 +1018,14 @@ program
     console.log(`  Messages indexés        : ${result.messages.toLocaleString()}`);
 
     // Save graph.json for instant Coucou reads
-    try {
-      const { buildGraph, saveGraphJson } = await import("./graph.js");
-      saveGraphJson(config, buildGraph(config));
-      console.log(`  ✓ graph.json sauvegardé`);
-    } catch (e) {
-      console.warn(`  ⚠️  graph.json save failed : ${(e as Error).message}`);
+    if (opts.graph !== false) {
+      try {
+        const { buildGraph, saveGraphJson } = await import("./graph.js");
+        saveGraphJson(config, buildGraph(config));
+        console.log(`  ✓ graph.json sauvegardé`);
+      } catch (e) {
+        console.warn(`  ⚠️  graph.json save failed : ${(e as Error).message}`);
+      }
     }
 
     console.log(`\n  Utilisez "brain search <texte>" pour chercher.`);
@@ -2396,7 +2399,7 @@ program
     // Registered via `claude mcp add --scope user` → stored in ~/.claude.json (not settings.json)
     let hasMcp = false;
     const claudeJsonPath = path.join(
-      process.env.CLAUDE_CONFIG_DIR ?? path.join(process.env.HOME ?? "~", ".claude"),
+      process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), ".claude"),
       "..",
       ".claude.json"
     );
@@ -2425,8 +2428,8 @@ program
     }
 
     // ── 3. Hooks config ───────────────────────────────────────────────────────
-    const claudeDir = process.env.CLAUDE_CONFIG_DIR ?? `${process.env.HOME}/.claude`;
-    const hooksConfigPath = `${claudeDir}/brain-hooks.json`;
+    const claudeDir = process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), ".claude");
+    const hooksConfigPath = path.join(claudeDir, "brain-hooks.json");
     if (fs.existsSync(hooksConfigPath)) {
       const cfg = JSON.parse(fs.readFileSync(hooksConfigPath, "utf8")) as { updatedAt?: string };
       console.log(`  [✓] Hooks config : ${hooksConfigPath} (${cfg.updatedAt?.slice(0, 16) ?? "?"} UTC)`);

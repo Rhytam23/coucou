@@ -108,6 +108,27 @@ function openRawDb(dbPath: string, readonly = false): Database.Database {
   return db;
 }
 
+/**
+ * An empty index at `dbPath`. The file is deleted when it can be (with its WAL side files); on Windows
+ * a file another process has open (a search running, the app reading it) cannot be deleted: its
+ * tables are emptied instead, which gives the same result.
+ */
+function wipeRawDb(dbPath: string): Database.Database {
+  let removed = true;
+  for (const f of [dbPath, `${dbPath}-wal`, `${dbPath}-shm`]) {
+    try {
+      fs.rmSync(f, { force: true });
+    } catch {
+      removed = false;
+    }
+  }
+  const db = openRawDb(dbPath);
+  if (!removed) {
+    db.exec("DELETE FROM raw_messages; DELETE FROM raw_manifest;");
+  }
+  return db;
+}
+
 // ── Rebuild (full, from scratch) ──────────────────────────────────────────────
 
 export interface RebuildRawStats {
@@ -128,9 +149,8 @@ export function rebuildRawIndex(
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
   // Wipe and recreate
-  if (fs.existsSync(dbPath)) fs.unlinkSync(dbPath);
   const t0 = Date.now();
-  const db = openRawDb(dbPath);
+  const db = wipeRawDb(dbPath);
 
   const insertMsg = db.prepare(`
     INSERT INTO raw_messages (conv_id, conv_title, conv_date, conv_link, msg_index, role, source, project, text)

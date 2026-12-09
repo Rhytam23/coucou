@@ -340,6 +340,13 @@ function isInternalSession(jsonlPath: string): boolean {
 
 // ── Session discovery ─────────────────────────────────────────────────────────
 
+/** `dir` is `root` or inside it. Case does not count on Windows, and a "…\CoucouBrain2" is not inside "…\CoucouBrain". */
+export function isInsideDir(dir: string, root: string): boolean {
+  const fold = (p: string) => (process.platform === "win32" ? p.toLowerCase() : p);
+  const rel = path.relative(fold(path.resolve(root)), fold(path.resolve(dir)));
+  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
+
 export interface DiscoveredSession {
   id: string;
   projectPath: string;
@@ -360,6 +367,9 @@ export function discoverSessions(
 
   const sessions: DiscoveredSession[] = [];
 
+  // A computer where Claude Code never ran (a fresh Windows account): nothing to find.
+  if (!fs.existsSync(projectsPath)) return sessions;
+
   for (const proj of fs.readdirSync(projectsPath)) {
     const projDir = path.join(projectsPath, proj);
     if (!fs.statSync(projDir).isDirectory()) continue;
@@ -371,7 +381,7 @@ export function discoverSessions(
     // The encoded name encodes '/' as '-', so we check by trying to decode.
     const decodedPath = decodeClaudeProjectPath(proj);
     const brainRootPath = expandHome(config.brainPath);
-    if (decodedPath && decodedPath.startsWith(brainRootPath)) continue;
+    if (decodedPath && isInsideDir(decodedPath, brainRootPath)) continue;
 
     // Filter by project name if specified
     if (opts.projectFilter) {

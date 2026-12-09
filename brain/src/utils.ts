@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 
 export function expandHome(p: string): string {
-  if (p.startsWith("~/")) return path.join(os.homedir(), p.slice(2));
+  if (p.startsWith("~/") || p.startsWith("~\\")) return path.join(os.homedir(), p.slice(2));
   if (p === "~") return os.homedir();
   return p;
 }
@@ -30,6 +30,8 @@ export function toSlug(name: string): string {
  *  existing prefix. Falls back to the last segment.
  */
 export function decodeClaudeProjectPath(encoded: string): string | null {
+  // Windows: "C:\Users\me\code" is stored as "C--Users-me-code".
+  if (isWindowsProjectDir(encoded)) return decodeWindowsProjectPath(encoded);
   // Strip leading "-" and replace with "/"
   const candidate = ("/" + encoded.slice(1)).replace(/-/g, "/");
 
@@ -44,6 +46,55 @@ export function decodeClaudeProjectPath(encoded: string): string | null {
   return null;
 }
 
+/** A Claude Code projects folder name for a Windows path: the drive letter, then "--" ("C--Users-me-code"). */
+export function isWindowsProjectDir(encoded: string): boolean {
+  return /^[A-Za-z]--/.test(encoded);
+}
+
+/** What Claude Code makes of one folder name: every character that is not a letter or a digit becomes "-". */
+function encodeSegment(name: string): string {
+  return name.replace(/[^A-Za-z0-9]/g, "-");
+}
+
+function listDirNames(dir: string): string[] {
+  try {
+    return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * "C--Users-me-my-app" → "C:\Users\me\my-app". Every separator, dash, dot and space became "-", so the
+ * name is read the other way: at each level, the longest run of pieces that is the encoded name of a
+ * folder that exists there. Returns the deepest folder found (the drive itself at the least), null
+ * when the drive is not there. `listDirs` is the folder reader (replaced in tests).
+ */
+export function decodeWindowsProjectPath(encoded: string, listDirs: (dir: string) => string[] = listDirNames): string | null {
+  if (!isWindowsProjectDir(encoded)) return null;
+  const w = path.win32;
+  let current = `${encoded[0]!.toUpperCase()}:\\`;
+  const pieces = encoded.slice(3).split("-");
+  let i = 0;
+  while (i < pieces.length) {
+    const children = listDirs(current);
+    if (children.length === 0) break;
+    let matched = false;
+    for (let j = pieces.length; j > i; j--) {
+      const wanted = pieces.slice(i, j).join("-");
+      const hit = children.find((c) => encodeSegment(c) === wanted) ?? children.find((c) => encodeSegment(c).toLowerCase() === wanted.toLowerCase());
+      if (hit) {
+        current = w.join(current, hit);
+        i = j;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) break;
+  }
+  return listDirs(current.slice(0, 3)).length > 0 || i > 0 ? current : null;
+}
+
 /** Extract the last meaningful segment from a Claude projects dir name.
  *  "-Users-alice-Developer-myproject" → "myproject"
  *  "-Users-alice-Documents-Projects-myapp" → "myapp" (best-effort)
@@ -54,7 +105,7 @@ export function projectNameFromClaudePath(encoded: string): string {
   if (decoded) return path.basename(decoded);
 
   // Fallback: strip common prefixes and take last 1-2 segments
-  const withoutUser = encoded.replace(/^-Users-[^-]+-/, "-");
+  const withoutUser = encoded.replace(/^-Users-[^-]+-/, "-").replace(/^[A-Za-z]--Users-[^-]+-/, "-");
   const parts = withoutUser.replace(/^-/, "").split("-").filter(Boolean);
   if (parts.length === 0) return "unknown";
 
