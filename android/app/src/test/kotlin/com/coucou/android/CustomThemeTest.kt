@@ -106,10 +106,80 @@ class CustomThemeTest {
     }
 
     @Test fun theLabelOnTheAccentButtonStaysReadable() {
-        for (accent in listOf("#FFFFFF", "#000000", "#7AA2FF", "#B5470F", "#FFD400", "#123456")) {
-            val t = CustomTheme.parse("""{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "$accent"}""")!!
+        // Every accent of a colour grid, on a dark and on a light page: a theme either is refused (the button would vanish into the page)
+        // or has a label of at least 4.5:1 on the button.
+        val steps = listOf(0, 51, 102, 153, 204, 255)
+        var accepted = 0
+        for (page in listOf("#0B0F1A" to "#E6EAF5", "#FAF3E0" to "#2B2118")) for (r in steps) for (g in steps) for (b in steps) {
+            val accent = "#%02X%02X%02X".format(r, g, b)
+            val t = CustomTheme.parse("""{"background": "${page.first}", "text": "${page.second}", "accent": "$accent"}""") ?: continue
+            accepted++
             assertTrue("label on $accent", c(t.tokens.onPrimaryButton, t.tokens.primaryButton) >= 4.5)
         }
+        assertTrue("most accents are fine ($accepted)", accepted > 200)
+    }
+
+    @Test fun anAccentThatMeltsIntoThePageIsRefused() {
+        fun accent(a: String) = CustomTheme.parse("""{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "$a"}""")
+        assertNull(accent("#000000"))
+        assertNull(accent("#123456"))
+        assertNull(accent("#0B0F1A"))
+        assertNotNull(accent("#7AA2FF"))
+        assertNotNull(accent("#FFFFFF"))
+    }
+
+    @Test fun everyGivenColourThatCannotBeReadIsRefused() {
+        fun with(extra: String) = CustomTheme.parse("""{"background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF", $extra}""")
+        assertNotNull(with(""""surface": "#141A2A""""))
+        assertNull("surface the text vanishes on", with(""""surface": "#9AA0B0""""))
+        assertNotNull(with(""""textDim": "#A0A8BC""""))
+        assertNull("dim text on the page", with(""""textDim": "#1E2433""""))
+        assertNull("dim text on the card", with(""""textDim": "#A0A8BC", "surface": "#A8B0C4""""))
+        assertNotNull(with(""""onAccent": "#0B0F1A""""))
+        assertNull("label on the button", with(""""onAccent": "#8FB0FF""""))
+        assertNotNull(with(""""danger": "#FF8D97""""))
+        assertNull("danger text on the page", with(""""danger": "#3A1015""""))
+    }
+
+    @Test fun derivedColoursAreAlwaysReadableAndTheThemeSurvivesATightPair() {
+        // Text just passes on the page (5.3:1): the derived cards are pulled back toward the page rather than refusing a legal file.
+        val t = CustomTheme.parse("""{"background": "#808080", "text": "#000000", "accent": "#112233"}""")!!
+        for (s in listOf(t.tokens.bg, t.tokens.panel, t.tokens.panel2, t.tokens.secondaryButton)) assertTrue(c(t.tokens.text, s) >= 4.5)
+        // The state colours that would not read on this page fall back to ones that do.
+        assertTrue(c(t.tokens.danger, t.tokens.bg) >= 4.5 && c(t.tokens.danger, t.tokens.panel) >= 4.5)
+        assertTrue(c(t.tokens.online, t.tokens.bg) >= 3.0)
+        assertTrue(c(t.tokens.diffAdded, t.tokens.panel) >= 4.5 && c(t.tokens.diffRemoved, t.tokens.panel) >= 4.5)
+    }
+
+    @Test fun anyThemeThatIsAcceptedReadsOnEverySurface() {
+        val r = java.util.Random(1086)
+        fun col(): String = "#%06X".format(r.nextInt(0x1000000))
+        var accepted = 0
+        repeat(20000) {
+            val extra = buildString {
+                if (r.nextInt(4) == 0) append(""","surface": "${col()}"""")
+                if (r.nextInt(4) == 0) append(""","textDim": "${col()}"""")
+                if (r.nextInt(4) == 0) append(""","onAccent": "${col()}"""")
+                if (r.nextInt(4) == 0) append(""","danger": "${col()}"""")
+                if (r.nextInt(5) == 0) append(""","dark": ${r.nextBoolean()}""")
+            }
+            val json = """{"background": "${col()}", "text": "${col()}", "accent": "${col()}"$extra}"""
+            val t = CustomTheme.parse(json)?.tokens ?: return@repeat
+            accepted++
+            for (s in listOf(t.bg, t.panel, t.panel2, t.secondaryButton)) assertTrue("text on ${s.toString(16)}: $json", c(t.text, s) >= 4.5)
+            for (s in listOf(t.bg, t.panel)) {
+                assertTrue("dim: $json", c(t.textDim, s) >= 4.5)
+                assertTrue("faint: $json", c(t.textFaint, s) >= 3.0)
+                assertTrue("accent: $json", c(t.primaryButton, s) >= 3.0)
+                assertTrue("danger: $json", c(t.danger, s) >= 4.5)
+                assertTrue("online: $json", c(t.online, s) >= 3.0)
+            }
+            assertTrue("label: $json", c(t.onPrimaryButton, t.primaryButton) >= 4.5)
+            assertTrue("diff: $json", c(t.diffAdded, t.panel) >= 4.5 && c(t.diffRemoved, t.panel) >= 4.5)
+            // The sheets and the hero panel use the same pairs.
+            assertEquals(t.panel, t.sheet); assertEquals(t.panel, t.hero); assertEquals(t.text, t.heroText); assertEquals(t.textDim, t.heroTextDim)
+        }
+        assertTrue("the draw accepted some themes ($accepted)", accepted > 200)
     }
 
     @Test fun textThatCannotBeReadIsRefused() {

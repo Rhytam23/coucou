@@ -52,27 +52,45 @@ object CustomTheme {
             is Boolean -> d
             else -> return null
         }
-        if (Palette.contrast(text, bg) < MIN_TEXT_CONTRAST) return null
+        // Readable text is a hard rule (WCAG AA, 4.5:1) on every surface the app draws text on: a file that breaks it is refused, whether
+        // the colour was given or came out of the derivation below (a derived colour is pulled back toward the page until it holds).
+        fun reads(fg: Long, bgs: List<Long>, min: Double = MIN_TEXT_CONTRAST) = bgs.all { Palette.contrast(fg, it) >= min }
+        if (!reads(text, listOf(bg))) return null
+        if (surface != null && !reads(text, listOf(surface))) return null
 
-        // Control and invisible formatting characters (a right-to-left override, say) are dropped: the name is shown in Settings.
         val name = (o.opt("name") as? String).orEmpty()
+            // Control and invisible formatting characters (a right-to-left override, say) are dropped: the name is shown in Settings.
             .filter { !it.isISOControl() && Character.getType(it) != Character.FORMAT.toInt() }
             .trim().take(MAX_NAME).trimEnd { it.isHighSurrogate() }.ifBlank { "Custom" }
-        val panel = surface ?: mix(bg, text, 0.06)
-        val panel2 = mix(panel, text, 0.06)
+        val textFits = { c: Long -> reads(text, listOf(c)) }
+        val panel = surface ?: pullBack(bg, text, 0.06, textFits)
+        val panel2 = pullBack(panel, text, 0.06, textFits)
+        val secondary = pullBack(panel, text, 0.10, textFits)
         val border = line ?: mix(bg, text, 0.15)
-        val textDim = dim ?: mix(text, bg, 0.30)
-        val textFaint = mix(text, bg, 0.50)
-        val onAccent = onAccentGiven ?: if (Palette.contrast(BLACK_INK, accent) >= Palette.contrast(WHITE, accent)) BLACK_INK else WHITE
-        val secondary = mix(panel, text, 0.10)
+        val onPage = listOf(bg, panel)
+        if (dim != null && !reads(dim, onPage)) return null
+        val textDim = dim ?: pullBack(text, bg, 0.30) { reads(it, onPage) }
+        val textFaint = pullBack(text, bg, 0.50) { reads(it, onPage, 3.0) } // large text and icons only
+        // The accent is a button fill (and a link): it must stand out from the page and the cards (3:1), and its label must be readable.
+        if (!reads(accent, onPage, 3.0)) return null
+        if (onAccentGiven != null && !reads(onAccentGiven, listOf(accent))) return null
+        val onAccent = onAccentGiven ?: listOf(BLACK_INK, WHITE, BLACK).first { reads(it, listOf(accent)) }
         val base = if (dark) Tokens.DARK else Tokens.LIGHT
-        val danger = dangerGiven ?: base.danger
+        val other = if (dark) Tokens.LIGHT else Tokens.DARK
+        if (dangerGiven != null && !reads(dangerGiven, onPage)) return null
+        // The state colours are not themed; where ours would not read on the new surfaces, the other set's, then the text colour.
+        fun keep(pick: (Tokens) -> Long, bgs: List<Long>, min: Double) =
+            listOf(pick(base), pick(other), text).first { reads(it, bgs, min) }
+        val danger = dangerGiven ?: keep({ it.danger }, onPage, MIN_TEXT_CONTRAST)
+        val online = keep({ it.online }, onPage, 3.0)
+        val diffAdded = keep({ it.diffAdded }, listOf(panel), MIN_TEXT_CONTRAST)
+        val diffRemoved = keep({ it.diffRemoved }, listOf(panel), MIN_TEXT_CONTRAST)
 
         val tokens = base.copy(
             bg = bg, panel = panel, panel2 = panel2, line = border,
             text = text, textDim = textDim, textFaint = textFaint,
             primaryButton = accent, onPrimaryButton = onAccent, secondaryButton = secondary,
-            danger = danger,
+            danger = danger, online = online, diffAdded = diffAdded, diffRemoved = diffRemoved,
             isDark = dark,
             hero = panel, sheet = panel,
             heroText = text, heroTextDim = textDim,
@@ -123,6 +141,17 @@ object CustomTheme {
         val d = s.substring(1).toLong(16)
         val argb = if (s.length == 9) d else 0xFF000000 or d
         return if ((argb ushr 24) == 0xFFL) argb else null
+    }
+
+    /** [a] moved [t] of the way to [b], or less (halving, six times) until [fits] holds; [a] itself, which must fit, if nothing else does. */
+    internal fun pullBack(a: Long, b: Long, t: Double, fits: (Long) -> Boolean): Long {
+        var x = t
+        repeat(6) {
+            val m = mix(a, b, x)
+            if (fits(m)) return m
+            x /= 2
+        }
+        return a
     }
 
     /** [a] moved [t] (0..1) of the way to [b], channel by channel, opaque. */
