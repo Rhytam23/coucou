@@ -56,6 +56,8 @@ interface LinkListener {
     fun onProjects(projects: List<LaunchProject>) {}
     /** With `launchAgents`: the agents the computer can start (known ids only); null when its list did not say, which means all four. */
     fun onLaunchAgents(agents: List<String>?) {}
+    /** The computer's answer to a memory search this phone sent (only with the `memory` capability). Never stored or logged by the client. */
+    fun onMemoryResults(id: String, ok: Boolean, items: List<MemoryItem>, error: String?) {}
     /** The computer's answer to a `launch` this phone sent: started ([ok]) or refused with a [reason] word. */
     fun onLaunchResult(id: String, ok: Boolean, reason: String) {}
     fun onChatModels(models: List<ChatModel>) {}
@@ -90,6 +92,9 @@ interface DesktopLink {
      * or the computer did not offer `launch`. The answer arrives through the listener. The lock check is the caller's, before this.
      */
     fun launch(id: String, project: String, prompt: String, agent: String? = null): Boolean = false
+
+    /** Asks the computer to search its memory for [query] (already cleaned and cut); false if the link is down or `memory` was not offered. */
+    fun memorySearch(id: String, query: String): Boolean = false
 
     // Chat through the computer (docs/ANDROID_LINK.md). Not offered by the demo.
     fun chatModels() {}
@@ -163,6 +168,8 @@ class LinkClient(
     @Volatile private var launchOffered = false
     /** The computer offered `launchAgents` on this connection. */
     @Volatile private var launchAgentsOffered = false
+    /** The computer offered `memory` on this connection. */
+    @Volatile private var memoryOffered = false
     @Volatile private var socket: Socket? = null
     /** When the last line arrived (the clock of [clockMs]); a liveness check compares it with the moment it asked. */
     @Volatile private var lastInboundMs = 0L
@@ -262,6 +269,9 @@ class LinkClient(
     override fun answer(fingerprint: String, picks: List<List<String>>): Boolean =
         answersOffered && Protocol.CAP_ANSWERS in caps && queue(ClientMsg.Answer(fingerprint, picks))
 
+    override fun memorySearch(id: String, query: String): Boolean =
+        memoryOffered && Protocol.CAP_MEMORY in caps && queue(ClientMsg.MemorySearch(id, query))
+
     override fun launch(id: String, project: String, prompt: String, agent: String?): Boolean {
         if (!(launchOffered && Protocol.CAP_LAUNCH in caps)) return false
         // Another agent than Claude Code only when the computer offered the picker: never guessed, never sent to one that cannot read it.
@@ -324,6 +334,7 @@ class LinkClient(
                 relayOffered = false
                 launchOffered = false
                 launchAgentsOffered = false
+                memoryOffered = false
                 runCatching { socket?.close() }
                 socket = null
                 approvals.clear()
@@ -373,6 +384,7 @@ class LinkClient(
                     relayOffered = Protocol.CAP_RELAY in msg.caps
                     launchOffered = Protocol.CAP_LAUNCH in msg.caps
                     launchAgentsOffered = launchOffered && Protocol.CAP_LAUNCH_AGENTS in msg.caps
+                    memoryOffered = Protocol.CAP_MEMORY in msg.caps
                     listener.onState(LinkState.CONNECTED)
                     listener.onWelcome(msg.desktopName, msg.os)
                     listener.onCaps(msg.caps)
@@ -398,6 +410,8 @@ class LinkClient(
                     listener.onProjects(msg.projects)
                     if (launchAgentsOffered && Protocol.CAP_LAUNCH_AGENTS in caps) listener.onLaunchAgents(msg.agents)
                 }
+                // Only on a connection that was offered `memory`, and only after the phone asked: a computer that did not offer it cannot fill the screen.
+                is ServerMsg.MemoryResults -> if (memoryOffered && Protocol.CAP_MEMORY in caps) listener.onMemoryResults(msg.id, msg.ok, msg.items, msg.error)
                 is ServerMsg.LaunchResult -> if (launchOffered && Protocol.CAP_LAUNCH in caps) listener.onLaunchResult(msg.id, msg.ok, msg.reason)
                 is ServerMsg.ChatModels -> listener.onChatModels(msg.models)
                 is ServerMsg.ChatDelta -> listener.onChatDelta(msg.id, msg.text)

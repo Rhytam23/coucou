@@ -463,6 +463,43 @@ class AppModel(private val context: Context) : LinkListener {
         }
     }
 
+    // ── Searching the computer's memory (cap `memory`; rules in core/MemoryFlow.kt). In memory only: nothing is stored or logged. ──
+
+    /** The computer offers memory search right now. */
+    var memoryOffered by mutableStateOf(false); private set
+    /** What the search screen shows; `Idle` whenever the screen is closed. */
+    var memoryState by mutableStateOf<com.coucou.android.core.MemoryState>(com.coucou.android.core.MemoryState.Idle); private set
+    private val memoryRandom = java.security.SecureRandom()
+    private val memoryTimeout = Runnable { memoryState = com.coucou.android.core.MemoryFlow.onSilence(memoryState) }
+
+    /** Sends the search. [query] is cleaned and cut here; what was typed is not kept, not logged and not put in the history. */
+    fun memorySearch(query: String) {
+        val words = com.coucou.android.core.MemoryFlow.clean(query)
+        if (!com.coucou.android.core.MemoryFlow.canSearch(linkState == LinkState.CONNECTED, memoryOffered, words, memoryState)) return
+        val id = com.coucou.android.core.MemoryFlow.newId(memoryRandom)
+        main.removeCallbacks(memoryTimeout)
+        if (link?.memorySearch(id, words) == true) {
+            memoryState = com.coucou.android.core.MemoryState.Searching(id)
+            main.postDelayed(memoryTimeout, com.coucou.android.core.MemoryFlow.ANSWER_WAIT_MS)
+        } else {
+            memoryState = com.coucou.android.core.MemoryState.Failed(com.coucou.android.core.MemoryProblem.NOT_SENT)
+        }
+    }
+
+    /** The screen closed: the results are forgotten. */
+    fun memoryClear() {
+        main.removeCallbacks(memoryTimeout)
+        memoryState = com.coucou.android.core.MemoryState.Idle
+    }
+
+    override fun onMemoryResults(id: String, ok: Boolean, items: List<com.coucou.android.link.MemoryItem>, error: String?) {
+        main.post {
+            val next = com.coucou.android.core.MemoryFlow.onResults(memoryState, id, ok, items, error)
+            if (next != memoryState) main.removeCallbacks(memoryTimeout)
+            memoryState = next
+        }
+    }
+
     override fun onLaunchResult(id: String, ok: Boolean, reason: String) {
         main.post {
             val next = com.coucou.android.core.LaunchFlow.onResult(launchOutcome, id, ok, reason)
@@ -474,6 +511,8 @@ class AppModel(private val context: Context) : LinkListener {
     private fun launchLinkLost() {
         launchOffered = false
         launchAgentsOffered = false
+        memoryOffered = false
+        memoryClear()
         launchProjects = emptyList()
         main.removeCallbacks(launchTimeout)
         launchOutcome = com.coucou.android.core.LaunchFlow.onSilence(launchOutcome)
@@ -944,6 +983,8 @@ class AppModel(private val context: Context) : LinkListener {
             diffsOffered = Protocol.CAP_DIFFS in caps
             launchOffered = Protocol.CAP_LAUNCH in caps
             launchAgentsOffered = launchOffered && Protocol.CAP_LAUNCH_AGENTS in caps
+            memoryOffered = Protocol.CAP_MEMORY in caps
+            if (!memoryOffered) memoryClear()
             if (!launchAgentsOffered) launchAgent = com.coucou.android.core.PhoneAgent.CLAUDE
             if (!launchOffered) launchProjects = emptyList()
             if (Protocol.CAP_USAGE !in caps) usage = null

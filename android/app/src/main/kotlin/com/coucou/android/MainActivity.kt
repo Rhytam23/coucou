@@ -185,6 +185,8 @@ class MainActivity : ComponentActivity() {
                             )
                             Screen.CHAT -> ChatScreen(model, onHome = { screen = Screen.HOME }, onSettings = { screen = Screen.SETTINGS })
                             Screen.SESSION -> SessionScreen(model, detailPill.orEmpty(), onBack = { screen = Screen.HOME })
+                            // Only reachable while the computer offers `memory`: if that stops, the screen leaves by itself (and forgets).
+                            Screen.MEMORY -> if (model.memoryOffered) com.coucou.android.ui.MemoryScreen(model, onBack = { screen = Screen.HOME }) else SideEffect { screen = Screen.HOME }
                             Screen.GALLERY -> Gallery(onBack = { screen = Screen.SETTINGS })
                             Screen.SETTINGS -> SettingsScreen(
                                 model, onHistory = { screen = Screen.HISTORY },
@@ -201,6 +203,7 @@ class MainActivity : ComponentActivity() {
                                 onScan = { screen = Screen.SCAN }, onReview = { closedApproval = null }, onQuestion = { questionPill = it },
                                 onHistory = { screen = Screen.HISTORY }, onDiagnostics = { screen = Screen.DIAGNOSTICS },
                                 onLaunch = { model.launchReset(); launchOpen = true },
+                                onMemory = { screen = Screen.MEMORY },
                             )
                         }
                         }
@@ -353,7 +356,7 @@ class MainActivity : ComponentActivity() {
 private fun Home(
     model: AppModel, onApprove: (ApprovalRequest) -> Unit, onOverlay: (Boolean) -> Unit, onSession: (String) -> Unit,
     onScan: () -> Unit, onHistory: () -> Unit, onReview: () -> Unit, onQuestion: (String) -> Unit, onDiagnostics: () -> Unit,
-    onLaunch: () -> Unit,
+    onLaunch: () -> Unit, onMemory: () -> Unit,
 ) {
     val engines = remember { HashMap<String, MochiEngine>() }
     val miniEngines = remember { HashMap<String, MochiEngine>() }
@@ -463,6 +466,8 @@ private fun Home(
 
         // A paired computer: start a Claude Code session there. The sheet says what is missing when the computer does not offer it.
         if (model.mode == Mode.PAIRED) item { Box(Modifier.padding(horizontal = Gutter)) { LaunchRow(onLaunch, anyAgent = model.launchAgentsOffered) } }
+        // Search the computer's memory: only a row, and only while the computer offers it.
+        if (model.mode == Mode.PAIRED && model.memoryOffered) item { Box(Modifier.padding(horizontal = Gutter)) { com.coucou.android.ui.MemoryRow(onMemory) } }
 
         if (model.recap != null) item { Box(Modifier.padding(horizontal = Gutter)) { RecapPanel(model.recap) } }
         if (model.usage != null) item { Box(Modifier.padding(horizontal = Gutter)) { UsagePanel(model.usage) } }

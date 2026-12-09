@@ -510,7 +510,17 @@
     "launch_agent_choose": "Pilih agen",
     "launch_prompt_hint_any": "Apa yang harus dilakukan agen?",
     "launch_confirm_title_any": "Mulai sesi agen",
-    "launch_sent_agent": "Terkirim. Terminal Anda terbuka di %1$s dengan %2$s."
+    "launch_sent_agent": "Terkirim. Terminal Anda terbuka di %1$s dengan %2$s.",
+    "memory_title": "Cari di memori saya",
+    "memory_row_hint": "Cari sesuatu di komputer Anda.",
+    "memory_field_hint": "Apa yang Anda cari?",
+    "memory_search": "Cari",
+    "memory_privacy": "Ini tetap di komputer Anda. Coucou memintanya mencari dan menampilkan jawabannya di sini, hanya selama layar ini terbuka. Tidak ada yang disimpan di ponsel ini.",
+    "memory_empty": "Ketik beberapa kata untuk mencari di memori komputer Anda.",
+    "memory_searching": "Mencari…",
+    "memory_none": "Tidak ada hasil untuk pencarian ini.",
+    "memory_error": "Komputer Anda tidak dapat mencari di memorinya.",
+    "memory_no_answer": "Tidak ada jawaban dari komputer Anda. Periksa di sana, lalu coba lagi."
   },
   "plurals": {
     "widget_n_waiting": {

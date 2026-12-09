@@ -517,6 +517,16 @@ internal object TextIds {
         "launch_prompt_hint_any" to R.string.launch_prompt_hint_any,
         "launch_confirm_title_any" to R.string.launch_confirm_title_any,
         "launch_sent_agent" to R.string.launch_sent_agent,
+        "memory_title" to R.string.memory_title,
+        "memory_row_hint" to R.string.memory_row_hint,
+        "memory_field_hint" to R.string.memory_field_hint,
+        "memory_search" to R.string.memory_search,
+        "memory_privacy" to R.string.memory_privacy,
+        "memory_empty" to R.string.memory_empty,
+        "memory_searching" to R.string.memory_searching,
+        "memory_none" to R.string.memory_none,
+        "memory_error" to R.string.memory_error,
+        "memory_no_answer" to R.string.memory_no_answer,
     )
 
     val plurals: Map<String, Int> = mapOf(

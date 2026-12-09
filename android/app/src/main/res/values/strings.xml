@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">What should the agent do?</string>
     <string name="launch_confirm_title_any">Start an agent session</string>
     <string name="launch_sent_agent">Sent. Your terminal is opening in %1$s with %2$s.</string>
+    <string name="memory_title">Search my memory</string>
+    <string name="memory_row_hint">Look something up on your computer.</string>
+    <string name="memory_field_hint">What are you looking for?</string>
+    <string name="memory_search">Search</string>
+    <string name="memory_privacy">This stays on your computer. Coucou asks it to search and shows the answer here, only while this screen is open. Nothing is kept on this phone.</string>
+    <string name="memory_empty">Type a few words to search the memory on your computer.</string>
+    <string name="memory_searching">Searching…</string>
+    <string name="memory_none">Nothing found for this search.</string>
+    <string name="memory_error">Your computer couldn\'t search its memory.</string>
+    <string name="memory_no_answer">No answer from your computer. Look there, then try again.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>

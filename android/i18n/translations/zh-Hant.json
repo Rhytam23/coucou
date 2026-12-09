@@ -510,7 +510,17 @@
     "launch_agent_choose": "選擇代理程式",
     "launch_prompt_hint_any": "代理程式該做什麼？",
     "launch_confirm_title_any": "啟動代理程式工作階段",
-    "launch_sent_agent": "已傳送。終端機正在 %1$s 中以 %2$s 開啟。"
+    "launch_sent_agent": "已傳送。終端機正在 %1$s 中以 %2$s 開啟。",
+    "memory_title": "搜尋我的記憶",
+    "memory_row_hint": "在你的電腦上尋找內容。",
+    "memory_field_hint": "你在找什麼？",
+    "memory_search": "搜尋",
+    "memory_privacy": "內容會留在你的電腦上。Coucou 請它進行搜尋，並只在此畫面開啟期間在這裡顯示結果。這支手機上不會儲存任何內容。",
+    "memory_empty": "輸入幾個詞，在你電腦的記憶中搜尋。",
+    "memory_searching": "正在搜尋…",
+    "memory_none": "沒有找到相關內容。",
+    "memory_error": "你的電腦無法搜尋它的記憶。",
+    "memory_no_answer": "你的電腦沒有回應。請在電腦上查看後再試。"
   },
   "plurals": {
     "widget_n_waiting": {

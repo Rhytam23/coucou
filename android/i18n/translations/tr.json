@@ -510,7 +510,17 @@
     "launch_agent_choose": "Bir ajan seç",
     "launch_prompt_hint_any": "Ajan ne yapsın?",
     "launch_confirm_title_any": "Bir ajan oturumu başlat",
-    "launch_sent_agent": "Gönderildi. Terminalin %1$s içinde %2$s ile açılıyor."
+    "launch_sent_agent": "Gönderildi. Terminalin %1$s içinde %2$s ile açılıyor.",
+    "memory_title": "Belleğimde ara",
+    "memory_row_hint": "Bilgisayarında bir şey ara.",
+    "memory_field_hint": "Ne arıyorsun?",
+    "memory_search": "Ara",
+    "memory_privacy": "Bu bilgisayarında kalır. Coucou ondan arama yapmasını ister ve yanıtı yalnızca bu ekran açıkken burada gösterir. Bu telefonda hiçbir şey saklanmaz.",
+    "memory_empty": "Bilgisayarındaki belleği aramak için birkaç kelime yaz.",
+    "memory_searching": "Aranıyor…",
+    "memory_none": "Bu arama için bir şey bulunamadı.",
+    "memory_error": "Bilgisayarın belleğinde arama yapamadı.",
+    "memory_no_answer": "Bilgisayarından yanıt gelmedi. Oraya bak ve tekrar dene."
   },
   "plurals": {
     "widget_n_waiting": {

@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">Ajan ne yapsın?</string>
     <string name="launch_confirm_title_any">Bir ajan oturumu başlat</string>
     <string name="launch_sent_agent">Gönderildi. Terminalin %1$s içinde %2$s ile açılıyor.</string>
+    <string name="memory_title">Belleğimde ara</string>
+    <string name="memory_row_hint">Bilgisayarında bir şey ara.</string>
+    <string name="memory_field_hint">Ne arıyorsun?</string>
+    <string name="memory_search">Ara</string>
+    <string name="memory_privacy">Bu bilgisayarında kalır. Coucou ondan arama yapmasını ister ve yanıtı yalnızca bu ekran açıkken burada gösterir. Bu telefonda hiçbir şey saklanmaz.</string>
+    <string name="memory_empty">Bilgisayarındaki belleği aramak için birkaç kelime yaz.</string>
+    <string name="memory_searching">Aranıyor…</string>
+    <string name="memory_none">Bu arama için bir şey bulunamadı.</string>
+    <string name="memory_error">Bilgisayarın belleğinde arama yapamadı.</string>
+    <string name="memory_no_answer">Bilgisayarından yanıt gelmedi. Oraya bak ve tekrar dene.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d öğe bekliyor</item>
         <item quantity="other">%1$d öğe bekliyor</item>

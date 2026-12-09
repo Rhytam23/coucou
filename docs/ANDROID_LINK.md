@@ -305,6 +305,23 @@ Nothing else changes for the phones that do not ask.
   silently: it sends nothing and says so). A computer that receives an unknown `agent` answers `launchResult` with `ok: false` and `reason: "failed"`.
 - Everything else (the project id from its list, the 4000-character prompt, the screen lock, the answer) is as for `launch`.
 
+## Searching the computer's memory (optional capability `memory`)
+
+A phone that sends `"memory"` in its `hello.caps`, to a computer whose memory search is on, is offered `memory` in `welcome.caps`. Any other phone is
+sent nothing about it, and its `memorySearch` is an unknown type: ignored and not answered.
+
+| direction | type | fields |
+|---|---|---|
+| phone to computer | `memorySearch` | `id` (1 to 64 chars of `[A-Za-z0-9_-]`, made by the phone), `query` (at most 200 characters) |
+| computer to phone | `memoryResults` | `id`, `ok`, `items` (at most 20, each `title`, `snippet` at most 240 characters, `date`, `source`), optional `error` (a short reason) |
+
+- The phone cuts the query to 200 characters, turns control characters into spaces and sends nothing else. The answer goes to the phone that asked.
+- The phone parses defensively: at most 20 items, each field cut (title 120, snippet 240, date and source 40, error 80) with control characters
+  turned into spaces, unknown fields ignored, items that say nothing dropped. An answer for an id that is not waiting is ignored.
+- **Nothing stays on the phone**: the results are shown while the search screen is open, are never written to disk or logged, are not in the saved
+  instance state, and are forgotten when the screen closes or the link drops. The screen is hidden from screenshots and says that the memory stays
+  on the computer. If no `memoryResults` comes within 15 seconds the phone says so.
+
 ## Admission (what a flood cannot do)
 
 The server answers the local network before it knows who is calling, so it bounds what a caller who has not yet sent

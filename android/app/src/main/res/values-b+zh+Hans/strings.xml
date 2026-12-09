@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">代理该做什么？</string>
     <string name="launch_confirm_title_any">启动代理会话</string>
     <string name="launch_sent_agent">已发送。终端正在 %1$s 中用 %2$s 打开。</string>
+    <string name="memory_title">搜索我的记忆</string>
+    <string name="memory_row_hint">在你的电脑上查找内容。</string>
+    <string name="memory_field_hint">你在找什么？</string>
+    <string name="memory_search">搜索</string>
+    <string name="memory_privacy">内容会留在你的电脑上。Coucou 请它进行搜索，并只在此屏幕打开期间在这里显示结果。这部手机上不会保存任何内容。</string>
+    <string name="memory_empty">输入几个词，在你电脑的记忆中搜索。</string>
+    <string name="memory_searching">正在搜索…</string>
+    <string name="memory_none">没有找到相关内容。</string>
+    <string name="memory_error">你的电脑无法搜索它的记忆。</string>
+    <string name="memory_no_answer">你的电脑没有回应。请在电脑上查看后再试。</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 个等待中</item>
     </plurals>

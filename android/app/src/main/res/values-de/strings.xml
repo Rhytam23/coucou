@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">Was soll der Agent tun?</string>
     <string name="launch_confirm_title_any">Agent-Sitzung starten</string>
     <string name="launch_sent_agent">Gesendet. Dein Terminal öffnet sich in %1$s mit %2$s.</string>
+    <string name="memory_title">Mein Gedächtnis durchsuchen</string>
+    <string name="memory_row_hint">Etwas auf deinem Computer nachschlagen.</string>
+    <string name="memory_field_hint">Wonach suchst du?</string>
+    <string name="memory_search">Suchen</string>
+    <string name="memory_privacy">Das bleibt auf deinem Computer. Coucou lässt ihn suchen und zeigt die Antwort hier, nur solange dieser Bildschirm offen ist. Auf diesem Telefon wird nichts gespeichert.</string>
+    <string name="memory_empty">Gib ein paar Wörter ein, um im Gedächtnis deines Computers zu suchen.</string>
+    <string name="memory_searching">Suche läuft…</string>
+    <string name="memory_none">Zu dieser Suche wurde nichts gefunden.</string>
+    <string name="memory_error">Dein Computer konnte sein Gedächtnis nicht durchsuchen.</string>
+    <string name="memory_no_answer">Keine Antwort von deinem Computer. Sieh dort nach und versuche es noch einmal.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d wartet</item>
         <item quantity="other">%1$d warten</item>

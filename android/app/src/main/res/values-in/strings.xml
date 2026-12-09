@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">Apa yang harus dilakukan agen?</string>
     <string name="launch_confirm_title_any">Mulai sesi agen</string>
     <string name="launch_sent_agent">Terkirim. Terminal Anda terbuka di %1$s dengan %2$s.</string>
+    <string name="memory_title">Cari di memori saya</string>
+    <string name="memory_row_hint">Cari sesuatu di komputer Anda.</string>
+    <string name="memory_field_hint">Apa yang Anda cari?</string>
+    <string name="memory_search">Cari</string>
+    <string name="memory_privacy">Ini tetap di komputer Anda. Coucou memintanya mencari dan menampilkan jawabannya di sini, hanya selama layar ini terbuka. Tidak ada yang disimpan di ponsel ini.</string>
+    <string name="memory_empty">Ketik beberapa kata untuk mencari di memori komputer Anda.</string>
+    <string name="memory_searching">Mencari…</string>
+    <string name="memory_none">Tidak ada hasil untuk pencarian ini.</string>
+    <string name="memory_error">Komputer Anda tidak dapat mencari di memorinya.</string>
+    <string name="memory_no_answer">Tidak ada jawaban dari komputer Anda. Periksa di sana, lalu coba lagi.</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d menunggu</item>
     </plurals>

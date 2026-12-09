@@ -510,7 +510,17 @@
     "launch_agent_choose": "Scegli un agente",
     "launch_prompt_hint_any": "Cosa deve fare l'agente?",
     "launch_confirm_title_any": "Avvia una sessione di agente",
-    "launch_sent_agent": "Inviato. Il tuo terminale si sta aprendo in %1$s con %2$s."
+    "launch_sent_agent": "Inviato. Il tuo terminale si sta aprendo in %1$s con %2$s.",
+    "memory_title": "Cerca nella mia memoria",
+    "memory_row_hint": "Cerca qualcosa sul tuo computer.",
+    "memory_field_hint": "Cosa cerchi?",
+    "memory_search": "Cerca",
+    "memory_privacy": "Resta sul tuo computer. Coucou gli chiede di cercare e mostra la risposta qui, solo finché questa schermata è aperta. Sul telefono non viene salvato nulla.",
+    "memory_empty": "Scrivi qualche parola per cercare nella memoria del tuo computer.",
+    "memory_searching": "Ricerca in corso…",
+    "memory_none": "Nessun risultato per questa ricerca.",
+    "memory_error": "Il tuo computer non è riuscito a cercare nella sua memoria.",
+    "memory_no_answer": "Nessuna risposta dal tuo computer. Controlla lì e riprova."
   },
   "plurals": {
     "widget_n_waiting": {

@@ -510,7 +510,17 @@
     "launch_agent_choose": "اختر وكيلًا",
     "launch_prompt_hint_any": "ماذا يجب أن يفعل الوكيل؟",
     "launch_confirm_title_any": "بدء جلسة وكيل",
-    "launch_sent_agent": "تم الإرسال. يُفتح الطرفية في %1$s مع %2$s."
+    "launch_sent_agent": "تم الإرسال. يُفتح الطرفية في %1$s مع %2$s.",
+    "memory_title": "البحث في ذاكرتي",
+    "memory_row_hint": "ابحث عن شيء على حاسوبك.",
+    "memory_field_hint": "عمّ تبحث؟",
+    "memory_search": "بحث",
+    "memory_privacy": "يبقى هذا على حاسوبك. يطلب Coucou منه البحث ويعرض الإجابة هنا فقط ما دامت هذه الشاشة مفتوحة. لا يُحفظ أي شيء على هذا الهاتف.",
+    "memory_empty": "اكتب بضع كلمات للبحث في ذاكرة حاسوبك.",
+    "memory_searching": "جارٍ البحث…",
+    "memory_none": "لم يُعثر على شيء لهذا البحث.",
+    "memory_error": "تعذّر على حاسوبك البحث في ذاكرته.",
+    "memory_no_answer": "لا إجابة من حاسوبك. تحقق هناك ثم حاول مرة أخرى."
   },
   "plurals": {
     "widget_n_waiting": {

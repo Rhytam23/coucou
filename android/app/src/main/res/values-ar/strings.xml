@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">ماذا يجب أن يفعل الوكيل؟</string>
     <string name="launch_confirm_title_any">بدء جلسة وكيل</string>
     <string name="launch_sent_agent">تم الإرسال. يُفتح الطرفية في %1$s مع %2$s.</string>
+    <string name="memory_title">البحث في ذاكرتي</string>
+    <string name="memory_row_hint">ابحث عن شيء على حاسوبك.</string>
+    <string name="memory_field_hint">عمّ تبحث؟</string>
+    <string name="memory_search">بحث</string>
+    <string name="memory_privacy">يبقى هذا على حاسوبك. يطلب Coucou منه البحث ويعرض الإجابة هنا فقط ما دامت هذه الشاشة مفتوحة. لا يُحفظ أي شيء على هذا الهاتف.</string>
+    <string name="memory_empty">اكتب بضع كلمات للبحث في ذاكرة حاسوبك.</string>
+    <string name="memory_searching">جارٍ البحث…</string>
+    <string name="memory_none">لم يُعثر على شيء لهذا البحث.</string>
+    <string name="memory_error">تعذّر على حاسوبك البحث في ذاكرته.</string>
+    <string name="memory_no_answer">لا إجابة من حاسوبك. تحقق هناك ثم حاول مرة أخرى.</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">Что должен сделать агент?</string>
     <string name="launch_confirm_title_any">Начать сеанс агента</string>
     <string name="launch_sent_agent">Отправлено. Терминал открывается в %1$s с %2$s.</string>
+    <string name="memory_title">Поиск по моей памяти</string>
+    <string name="memory_row_hint">Найдите что-нибудь на вашем компьютере.</string>
+    <string name="memory_field_hint">Что вы ищете?</string>
+    <string name="memory_search">Искать</string>
+    <string name="memory_privacy">Это остаётся на вашем компьютере. Coucou просит его выполнить поиск и показывает ответ здесь, только пока этот экран открыт. На телефоне ничего не сохраняется.</string>
+    <string name="memory_empty">Введите несколько слов, чтобы найти в памяти вашего компьютера.</string>
+    <string name="memory_searching">Поиск…</string>
+    <string name="memory_none">По этому запросу ничего не найдено.</string>
+    <string name="memory_error">Ваш компьютер не смог выполнить поиск в памяти.</string>
+    <string name="memory_no_answer">Компьютер не ответил. Посмотрите там и попробуйте снова.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

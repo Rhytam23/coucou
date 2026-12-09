@@ -510,7 +510,17 @@
     "launch_agent_choose": "エージェントを選ぶ",
     "launch_prompt_hint_any": "エージェントに何をさせますか？",
     "launch_confirm_title_any": "エージェントセッションを開始",
-    "launch_sent_agent": "送信しました。ターミナルが %1$s で %2$s とともに開きます。"
+    "launch_sent_agent": "送信しました。ターミナルが %1$s で %2$s とともに開きます。",
+    "memory_title": "メモリを検索",
+    "memory_row_hint": "パソコンにあるものを探します。",
+    "memory_field_hint": "何を探しますか？",
+    "memory_search": "検索",
+    "memory_privacy": "内容はパソコンの中にとどまります。Coucou は検索を依頼し、この画面を開いている間だけ結果を表示します。このスマホには何も保存されません。",
+    "memory_empty": "パソコンのメモリを検索する言葉を入力してください。",
+    "memory_searching": "検索中…",
+    "memory_none": "この検索では何も見つかりませんでした。",
+    "memory_error": "パソコンがメモリを検索できませんでした。",
+    "memory_no_answer": "パソコンから応答がありません。パソコン側を確認して、もう一度お試しください。"
   },
   "plurals": {
     "widget_n_waiting": {

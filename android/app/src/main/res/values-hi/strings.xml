@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">एजेंट को क्या करना है?</string>
     <string name="launch_confirm_title_any">एजेंट सत्र शुरू करें</string>
     <string name="launch_sent_agent">भेज दिया। आपका टर्मिनल %1$s में %2$s के साथ खुल रहा है।</string>
+    <string name="memory_title">मेरी मेमोरी में खोजें</string>
+    <string name="memory_row_hint">अपने कंप्यूटर पर कुछ खोजें।</string>
+    <string name="memory_field_hint">आप क्या खोज रहे हैं?</string>
+    <string name="memory_search">खोजें</string>
+    <string name="memory_privacy">यह आपके कंप्यूटर पर ही रहता है। Coucou उससे खोजने को कहता है और जवाब यहाँ तभी तक दिखाता है जब तक यह स्क्रीन खुली है। इस फ़ोन पर कुछ भी नहीं रखा जाता।</string>
+    <string name="memory_empty">अपने कंप्यूटर की मेमोरी में खोजने के लिए कुछ शब्द लिखें।</string>
+    <string name="memory_searching">खोज रहे हैं…</string>
+    <string name="memory_none">इस खोज के लिए कुछ नहीं मिला।</string>
+    <string name="memory_error">आपका कंप्यूटर अपनी मेमोरी में खोज नहीं कर सका।</string>
+    <string name="memory_no_answer">आपके कंप्यूटर से कोई जवाब नहीं आया। वहाँ देखें, फिर दोबारा कोशिश करें।</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d प्रतीक्षा में</item>
         <item quantity="other">%1$d प्रतीक्षा में</item>

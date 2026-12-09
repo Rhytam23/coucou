@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">เอเจนต์ควรทำอะไร</string>
     <string name="launch_confirm_title_any">เริ่มเซสชันเอเจนต์</string>
     <string name="launch_sent_agent">ส่งแล้ว เทอร์มินัลกำลังเปิดใน %1$s พร้อม %2$s</string>
+    <string name="memory_title">ค้นหาในความจำของฉัน</string>
+    <string name="memory_row_hint">ค้นหาบางอย่างบนคอมพิวเตอร์ของคุณ</string>
+    <string name="memory_field_hint">คุณกำลังมองหาอะไร</string>
+    <string name="memory_search">ค้นหา</string>
+    <string name="memory_privacy">ข้อมูลยังคงอยู่บนคอมพิวเตอร์ของคุณ Coucou ขอให้ค้นหาและแสดงคำตอบที่นี่เฉพาะตอนที่หน้าจอนี้เปิดอยู่ ไม่มีอะไรถูกเก็บไว้บนโทรศัพท์เครื่องนี้</string>
+    <string name="memory_empty">พิมพ์ไม่กี่คำเพื่อค้นหาในความจำของคอมพิวเตอร์</string>
+    <string name="memory_searching">กำลังค้นหา…</string>
+    <string name="memory_none">ไม่พบสิ่งใดจากการค้นหานี้</string>
+    <string name="memory_error">คอมพิวเตอร์ของคุณค้นหาในความจำไม่ได้</string>
+    <string name="memory_no_answer">คอมพิวเตอร์ไม่ตอบกลับ ลองดูที่เครื่อง แล้วลองอีกครั้ง</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">รออยู่ %1$d รายการ</item>
     </plurals>

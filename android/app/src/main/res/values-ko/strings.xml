@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">에이전트가 무엇을 해야 하나요?</string>
     <string name="launch_confirm_title_any">에이전트 세션 시작</string>
     <string name="launch_sent_agent">보냈습니다. 터미널이 %1$s에서 %2$s와 함께 열리고 있어요.</string>
+    <string name="memory_title">내 메모리 검색</string>
+    <string name="memory_row_hint">컴퓨터에서 무언가를 찾아보세요.</string>
+    <string name="memory_field_hint">무엇을 찾으시나요?</string>
+    <string name="memory_search">검색</string>
+    <string name="memory_privacy">내용은 컴퓨터에 그대로 남습니다. Coucou는 검색을 요청하고 이 화면이 열려 있는 동안에만 결과를 보여 줍니다. 이 휴대전화에는 아무것도 저장되지 않습니다.</string>
+    <string name="memory_empty">컴퓨터의 메모리에서 찾을 단어를 몇 개 입력하세요.</string>
+    <string name="memory_searching">검색 중…</string>
+    <string name="memory_none">이 검색에 대한 결과가 없습니다.</string>
+    <string name="memory_error">컴퓨터가 메모리를 검색하지 못했습니다.</string>
+    <string name="memory_no_answer">컴퓨터에서 응답이 없습니다. 컴퓨터를 확인한 뒤 다시 시도하세요.</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d개 대기 중</item>
     </plurals>

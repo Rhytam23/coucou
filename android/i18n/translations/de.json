@@ -510,7 +510,17 @@
     "launch_agent_choose": "Agent wählen",
     "launch_prompt_hint_any": "Was soll der Agent tun?",
     "launch_confirm_title_any": "Agent-Sitzung starten",
-    "launch_sent_agent": "Gesendet. Dein Terminal öffnet sich in %1$s mit %2$s."
+    "launch_sent_agent": "Gesendet. Dein Terminal öffnet sich in %1$s mit %2$s.",
+    "memory_title": "Mein Gedächtnis durchsuchen",
+    "memory_row_hint": "Etwas auf deinem Computer nachschlagen.",
+    "memory_field_hint": "Wonach suchst du?",
+    "memory_search": "Suchen",
+    "memory_privacy": "Das bleibt auf deinem Computer. Coucou lässt ihn suchen und zeigt die Antwort hier, nur solange dieser Bildschirm offen ist. Auf diesem Telefon wird nichts gespeichert.",
+    "memory_empty": "Gib ein paar Wörter ein, um im Gedächtnis deines Computers zu suchen.",
+    "memory_searching": "Suche läuft…",
+    "memory_none": "Zu dieser Suche wurde nichts gefunden.",
+    "memory_error": "Dein Computer konnte sein Gedächtnis nicht durchsuchen.",
+    "memory_no_answer": "Keine Antwort von deinem Computer. Sieh dort nach und versuche es noch einmal."
   },
   "plurals": {
     "widget_n_waiting": {

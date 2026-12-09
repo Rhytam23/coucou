@@ -512,6 +512,16 @@
     <string name="launch_prompt_hint_any">¿Qué debe hacer el agente?</string>
     <string name="launch_confirm_title_any">Iniciar una sesión de agente</string>
     <string name="launch_sent_agent">Enviado. Tu terminal se está abriendo en %1$s con %2$s.</string>
+    <string name="memory_title">Buscar en mi memoria</string>
+    <string name="memory_row_hint">Busca algo en tu ordenador.</string>
+    <string name="memory_field_hint">¿Qué buscas?</string>
+    <string name="memory_search">Buscar</string>
+    <string name="memory_privacy">Esto se queda en tu ordenador. Coucou le pide que busque y muestra la respuesta aquí, solo mientras esta pantalla está abierta. No se guarda nada en este teléfono.</string>
+    <string name="memory_empty">Escribe unas palabras para buscar en la memoria de tu ordenador.</string>
+    <string name="memory_searching">Buscando…</string>
+    <string name="memory_none">No se encontró nada para esta búsqueda.</string>
+    <string name="memory_error">Tu ordenador no pudo buscar en su memoria.</string>
+    <string name="memory_no_answer">Tu ordenador no respondió. Míralo allí y vuelve a intentarlo.</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en espera</item>
         <item quantity="many">%1$d en espera</item>

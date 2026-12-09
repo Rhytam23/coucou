@@ -19,7 +19,7 @@ object Protocol {
     /** One message never exceeds this; a longer line is a protocol error. */
     const val MAX_LINE_BYTES = 64 * 1024
     /** Optional features this app understands; the desktop offers back the ones it has switched on. */
-    val CAPABILITIES = listOf("chat", "details", "answers", "prefs", "diffs", "usage", "recap", "services", "relay", "launch", "launchAgents")
+    val CAPABILITIES = listOf("chat", "details", "answers", "prefs", "diffs", "usage", "recap", "services", "relay", "launch", "launchAgents", "memory")
     const val CAP_CHAT = "chat"
     /** Steps, last line, project folder name and colour of each session. */
     const val CAP_DETAILS = "details"
@@ -41,6 +41,15 @@ object Protocol {
     const val CAP_LAUNCH = "launch"
     /** With `launch`: the computer can start Codex, Cursor Agent or Antigravity too, and takes an optional `agent` in the `launch` (the iPhone's list). */
     const val CAP_LAUNCH_AGENTS = "launchAgents"
+    /** Searching the computer's memory from the phone: a few words out, short results back, nothing kept on the phone. */
+    const val CAP_MEMORY = "memory"
+    /** A search is at most this many characters; the computer refuses more, so the phone cuts first. */
+    const val MEMORY_QUERY_MAX = 200
+    const val MAX_MEMORY_ITEMS = 20
+    const val MAX_MEMORY_TITLE = 120
+    const val MAX_MEMORY_SNIPPET = 240
+    const val MAX_MEMORY_META = 40
+    const val MAX_MEMORY_ERROR = 80
     /** The computer lists at most this many projects. */
     const val MAX_PROJECTS = 10
     /** What the computer accepts as the words for a new session; longer is refused there, so it is refused here first. */
@@ -104,6 +113,9 @@ data class ServiceCard(val id: String, val title: String, val headline: String, 
  * for it (it says nothing about the path) and is all the phone ever sends back.
  */
 data class LaunchProject(val id: String, val name: String)
+
+/** One result of a memory search, every field already cut and cleaned of control characters. */
+data class MemoryItem(val title: String, val snippet: String, val date: String, val source: String)
 
 /** A file an agent changed. [name] is a file name, never a path. */
 data class FileChange(val id: Long, val name: String, val added: Int, val removed: Int, val tooLarge: Boolean = false, val isNew: Boolean = false)
@@ -175,6 +187,8 @@ sealed interface ServerMsg {
     data class Projects(val projects: List<LaunchProject>, val agents: List<String>? = null) : ServerMsg
     /** The computer's answer to a `launch`: started, or refused with a reason word. */
     data class LaunchResult(val id: String, val ok: Boolean, val reason: String) : ServerMsg
+    /** The computer's answer to a `memorySearch` (only with the `memory` capability). [error] is an optional short reason. */
+    data class MemoryResults(val id: String, val ok: Boolean, val items: List<MemoryItem>, val error: String? = null) : ServerMsg
     data class ChatModels(val models: List<ChatModel>) : ServerMsg
     /** [text] is appended to the answer being written. */
     data class ChatDelta(val id: String, val text: String) : ServerMsg
@@ -202,6 +216,8 @@ sealed interface ClientMsg {
     data object ChatReset : ClientMsg
     /** Start a Claude Code session in [project] (an id of the computer's list, never a path) with [prompt]. */
     data class Launch(val id: String, val project: String, val prompt: String, val agent: String? = null) : ClientMsg
+    /** Search the computer's memory for [query] (at most [Protocol.MEMORY_QUERY_MAX] characters; the caller cleans it). */
+    data class MemorySearch(val id: String, val query: String) : ClientMsg
 }
 
 object Wire {
@@ -224,6 +240,7 @@ object Wire {
             is ClientMsg.ChatSend -> o.put("type", "chatSend").put("id", m.id).put("model", m.model).put("text", m.text)
             is ClientMsg.ChatCancel -> o.put("type", "chatCancel").put("id", m.id)
             ClientMsg.ChatReset -> o.put("type", "chatReset")
+            is ClientMsg.MemorySearch -> o.put("type", "memorySearch").put("id", m.id).put("query", m.query.take(Protocol.MEMORY_QUERY_MAX))
             is ClientMsg.Launch -> {
                 o.put("type", "launch").put("id", m.id).put("project", m.project).put("prompt", m.prompt)
                 // Claude Code is the default: omitted for it, so a computer that knows no `agent` field sees the message it always saw.
@@ -263,6 +280,10 @@ object Wire {
                 "pong" -> ServerMsg.Pong
                 "projects" -> ServerMsg.Projects(projects(o.getJSONArray("projects")), if (o.has("agents")) agentIds(o.optJSONArray("agents")) else null)
                 "launchResult" -> ServerMsg.LaunchResult(chatId(o), o.getBoolean("ok"), oneLine(o.optString("reason", ""), 32))
+                "memoryResults" -> ServerMsg.MemoryResults(
+                    chatId(o), o.getBoolean("ok"), memoryItems(o.optJSONArray("items")),
+                    oneLine(o.optString("error", ""), Protocol.MAX_MEMORY_ERROR).ifEmpty { null },
+                )
                 "chatModels" -> ServerMsg.ChatModels(o.getJSONArray("models").objects().mapNotNull(::chatModel))
                 "chatDelta" -> ServerMsg.ChatDelta(chatId(o), o.getString("text"))
                 "chatDone" -> ServerMsg.ChatDone(chatId(o), if (o.has("text")) o.getString("text") else null)
@@ -313,6 +334,21 @@ object Wire {
 
     /** The agent ids of a `projects` message that this app knows (at most one each, in its own order); anything else is dropped. */
     private fun agentIds(a: JSONArray?): List<String> = PhoneAgent.known(stringList(a)).map { it.id }
+
+    /** At most [Protocol.MAX_MEMORY_ITEMS] results, each field cut and with control characters turned into spaces; items that say nothing are dropped. */
+    private fun memoryItems(a: JSONArray?): List<MemoryItem> {
+        if (a == null) return emptyList()
+        val out = ArrayList<MemoryItem>()
+        for (i in 0 until a.length()) {
+            if (out.size >= Protocol.MAX_MEMORY_ITEMS) break
+            val o = a.optJSONObject(i) ?: continue
+            val title = oneLine(o.optString("title", ""), Protocol.MAX_MEMORY_TITLE)
+            val snippet = oneLine(o.optString("snippet", ""), Protocol.MAX_MEMORY_SNIPPET)
+            if (title.isEmpty() && snippet.isEmpty()) continue
+            out.add(MemoryItem(title, snippet, oneLine(o.optString("date", ""), Protocol.MAX_MEMORY_META), oneLine(o.optString("source", ""), Protocol.MAX_MEMORY_META)))
+        }
+        return out
+    }
 
     private fun oneLine(s: String, max: Int) = s.filter { !it.isISOControl() }.trim().take(max)
 
