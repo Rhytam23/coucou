@@ -505,7 +505,7 @@
     "room_hint": "A little room on Home: Mochi naps on the bed when nothing runs, sits at the desk while an agent works, and runs to the door when one asks you something.",
     "room_bed": "Mochi is napping on the bed. Nothing is running.",
     "room_desk": "Mochi is at the desk. An agent is working.",
-    "room_door": "Mochi is at the door. An agent is waiting for you.",
+    "room_door": "Mochi is at the door. An agent needs you.",
     "room_open_request": "Open what is waiting"
   },
   "plurals": {

@@ -505,7 +505,7 @@
     <string name="room_hint">A little room on Home: Mochi naps on the bed when nothing runs, sits at the desk while an agent works, and runs to the door when one asks you something.</string>
     <string name="room_bed">Mochi is napping on the bed. Nothing is running.</string>
     <string name="room_desk">Mochi is at the desk. An agent is working.</string>
-    <string name="room_door">Mochi is at the door. An agent is waiting for you.</string>
+    <string name="room_door">Mochi is at the door. An agent needs you.</string>
     <string name="room_open_request">Open what is waiting</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d waiting</item>
