@@ -500,7 +500,13 @@
     "ny_happy": "Happy New Year",
     "ny_title": "Your %1$d with Coucou",
     "ny_since": "Since %1$s, counted on this phone only",
-    "ny_finished": "Tasks finished"
+    "ny_finished": "Tasks finished",
+    "room_title": "Mochi's room",
+    "room_hint": "A little room on Home: Mochi naps on the bed when nothing runs, sits at the desk while an agent works, and runs to the door when one asks you something.",
+    "room_bed": "Mochi is napping on the bed. Nothing is running.",
+    "room_desk": "Mochi is at the desk. An agent is working.",
+    "room_door": "Mochi is at the door. An agent is waiting for you.",
+    "room_open_request": "Open what is waiting"
   },
   "plurals": {
     "widget_n_waiting": {"one": "%1$d waiting", "other": "%1$d waiting"},

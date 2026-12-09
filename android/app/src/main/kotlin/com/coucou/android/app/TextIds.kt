@@ -506,6 +506,12 @@ internal object TextIds {
         "ny_title" to R.string.ny_title,
         "ny_since" to R.string.ny_since,
         "ny_finished" to R.string.ny_finished,
+        "room_title" to R.string.room_title,
+        "room_hint" to R.string.room_hint,
+        "room_bed" to R.string.room_bed,
+        "room_desk" to R.string.room_desk,
+        "room_door" to R.string.room_door,
+        "room_open_request" to R.string.room_open_request,
     )
 
     val plurals: Map<String, Int> = mapOf(

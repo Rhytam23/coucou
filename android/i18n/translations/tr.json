@@ -499,7 +499,13 @@
     "ny_happy": "Mutlu yıllar",
     "ny_title": "Coucou ile %1$d yılın",
     "ny_since": "%1$s tarihinden beri, yalnızca bu telefonda sayıldı",
-    "ny_finished": "Biten görevler"
+    "ny_finished": "Biten görevler",
+    "room_title": "Mochi'nin odası",
+    "room_hint": "Ana sayfada küçük bir oda: Hiçbir şey çalışmazken Mochi yatakta uyuklar, bir ajan çalışırken masada oturur, biri sana bir şey sorduğunda kapıya koşar.",
+    "room_bed": "Mochi yatakta uyukluyor. Hiçbir şey çalışmıyor.",
+    "room_desk": "Mochi masada. Bir ajan çalışıyor.",
+    "room_door": "Mochi kapıda. Bir ajan seni bekliyor.",
+    "room_open_request": "Bekleyeni aç"
   },
   "plurals": {
     "widget_n_waiting": {

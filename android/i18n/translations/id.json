@@ -499,7 +499,13 @@
     "ny_happy": "Selamat Tahun Baru",
     "ny_title": "%1$d Anda bersama Coucou",
     "ny_since": "Sejak %1$s, dihitung hanya di ponsel ini",
-    "ny_finished": "Tugas selesai"
+    "ny_finished": "Tugas selesai",
+    "room_title": "Kamar Mochi",
+    "room_hint": "Kamar kecil di Beranda: Mochi tidur siang di kasur saat tidak ada yang berjalan, duduk di meja saat agen bekerja, dan berlari ke pintu saat ada yang bertanya sesuatu kepada Anda.",
+    "room_bed": "Mochi sedang tidur siang di kasur. Tidak ada yang berjalan.",
+    "room_desk": "Mochi ada di meja. Seorang agen sedang bekerja.",
+    "room_door": "Mochi ada di pintu. Seorang agen menunggu Anda.",
+    "room_open_request": "Buka yang menunggu"
   },
   "plurals": {
     "widget_n_waiting": {

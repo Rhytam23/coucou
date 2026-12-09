@@ -501,6 +501,12 @@
     <string name="ny_title">عامك %1$d مع Coucou</string>
     <string name="ny_since">منذ %1$s، محسوبة على هذا الهاتف فقط</string>
     <string name="ny_finished">المهام المنجزة</string>
+    <string name="room_title">غرفة Mochi</string>
+    <string name="room_hint">غرفة صغيرة في الشاشة الرئيسية: ينام Mochi على السرير حين لا يعمل شيء، ويجلس إلى المكتب بينما يعمل وكيل، ويركض إلى الباب حين يسألك أحدهم شيئًا.</string>
+    <string name="room_bed">Mochi ينام على السرير. لا شيء يعمل.</string>
+    <string name="room_desk">Mochi عند المكتب. وكيل يعمل.</string>
+    <string name="room_door">Mochi عند الباب. وكيل ينتظرك.</string>
+    <string name="room_open_request">افتح ما ينتظر</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

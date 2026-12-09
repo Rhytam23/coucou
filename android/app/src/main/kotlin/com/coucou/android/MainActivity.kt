@@ -452,6 +452,14 @@ private fun Home(
             }
         }
 
+        // Mochi's room (Settings, off by default): the same Mochi on the bed, at the desk or at the door.
+        if (model.settings.room) item {
+            Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.coucou.android.ui.SectionHeading(stringResource(R.string.room_title))
+                Panel { com.coucou.android.ui.RoomHome(model, onApprove = onReview, onQuestion = onQuestion) }
+            }
+        }
+
         // A paired computer: start a Claude Code session there. The sheet says what is missing when the computer does not offer it.
         if (model.mode == Mode.PAIRED) item { Box(Modifier.padding(horizontal = Gutter)) { LaunchRow(onLaunch) } }
 

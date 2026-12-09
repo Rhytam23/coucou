@@ -56,6 +56,8 @@ data class UserSettings(
     val spokenAlerts: Boolean = false,
     /** The winter theme (snow, frost, a scarf on an "auto" Mochi) from 23 December to 5 January. On by default; it never shows outside that window. */
     val winterTheme: Boolean = true,
+    /** Mochi's room on Home: he naps on the bed, works at the desk, runs to the door. Off by default (it adds a card to Home). */
+    val room: Boolean = false,
 ) {
     companion object {
         private const val SOUND = "sound_on"
@@ -75,6 +77,7 @@ data class UserSettings(
         private const val HIDE_IN_DND = "island_hide_in_dnd"
         private const val SPOKEN = "spoken_alerts"
         private const val WINTER = "winter_theme"
+        private const val ROOM = "mochi_room"
 
         fun load(store: KeyValueStore): UserSettings {
             val d = UserSettings()
@@ -98,6 +101,7 @@ data class UserSettings(
                 hideIslandInDnd = store.getBoolean(HIDE_IN_DND, d.hideIslandInDnd),
                 spokenAlerts = store.getBoolean(SPOKEN, d.spokenAlerts),
                 winterTheme = store.getBoolean(WINTER, d.winterTheme),
+                room = store.getBoolean(ROOM, d.room),
             )
         }
 
@@ -119,6 +123,7 @@ data class UserSettings(
             store.put(HIDE_IN_DND, s.hideIslandInDnd)
             store.put(SPOKEN, s.spokenAlerts)
             store.put(WINTER, s.winterTheme)
+            store.put(ROOM, s.room)
         }
     }
 }

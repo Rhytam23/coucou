@@ -279,6 +279,10 @@ fun SettingsScreen(model: AppModel, onHistory: () -> Unit, onGallery: () -> Unit
                     model.updateSettings(s.copy(winterTheme = it))
                 }
                 RowDivider()
+                SettingSwitch(stringResource(R.string.room_title), stringResource(R.string.room_hint), s.room) {
+                    model.updateSettings(s.copy(room = it))
+                }
+                RowDivider()
                 SettingSwitch(stringResource(R.string.overlay_title), stringResource(R.string.overlay_hint), model.overlayOn, onOverlay)
                 RowDivider()
                 SettingSwitch(stringResource(R.string.overlay_dnd_title), stringResource(R.string.overlay_dnd_hint), s.hideIslandInDnd) {

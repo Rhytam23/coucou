@@ -499,7 +499,13 @@
     "ny_happy": "新年快樂",
     "ny_title": "你的 %1$d 年與 Coucou",
     "ny_since": "自 %1$s 起，僅在這支手機上統計",
-    "ny_finished": "已完成的任務"
+    "ny_finished": "已完成的任務",
+    "room_title": "Mochi 的房間",
+    "room_hint": "主畫面上的一間小屋：沒有任務執行時，Mochi 在床上小睡；代理程式工作時，他坐在書桌前；有代理程式向你提問時，他跑向門口。",
+    "room_bed": "Mochi 正在床上小睡，沒有任務在執行。",
+    "room_desk": "Mochi 在書桌前，有代理程式正在工作。",
+    "room_door": "Mochi 在門口，有代理程式在等你。",
+    "room_open_request": "開啟等待處理的內容"
   },
   "plurals": {
     "widget_n_waiting": {

@@ -501,6 +501,12 @@
     <string name="ny_title">Ton %1$d avec Coucou</string>
     <string name="ny_since">Depuis le %1$s, compté sur ce téléphone seulement</string>
     <string name="ny_finished">Tâches terminées</string>
+    <string name="room_title">La chambre de Mochi</string>
+    <string name="room_hint">Une petite chambre sur l\'accueil : Mochi fait la sieste sur le lit quand rien ne tourne, s\'installe au bureau pendant qu\'un agent travaille et court à la porte quand l\'un d\'eux te demande quelque chose.</string>
+    <string name="room_bed">Mochi fait la sieste sur le lit. Rien ne tourne.</string>
+    <string name="room_desk">Mochi est au bureau. Un agent travaille.</string>
+    <string name="room_door">Mochi est à la porte. Un agent t\'attend.</string>
+    <string name="room_open_request">Ouvrir ce qui attend</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en attente</item>
         <item quantity="many">%1$d en attente</item>

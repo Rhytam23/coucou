@@ -499,7 +499,13 @@
     "ny_happy": "あけましておめでとうございます",
     "ny_title": "Coucou と過ごした %1$d 年",
     "ny_since": "%1$s から、このスマホ上だけで集計",
-    "ny_finished": "完了したタスク"
+    "ny_finished": "完了したタスク",
+    "room_title": "Mochi の部屋",
+    "room_hint": "ホームの小さな部屋：何も動いていないときは Mochi がベッドでお昼寝し、エージェントが作業中は机に座り、エージェントがあなたに何か尋ねるとドアへ走ります。",
+    "room_bed": "Mochi はベッドでお昼寝中です。何も動いていません。",
+    "room_desk": "Mochi は机に向かっています。エージェントが作業中です。",
+    "room_door": "Mochi はドアのところにいます。エージェントがあなたを待っています。",
+    "room_open_request": "待っているものを開く"
   },
   "plurals": {
     "widget_n_waiting": {

@@ -499,7 +499,13 @@
     "ny_happy": "Buon anno",
     "ny_title": "Il tuo %1$d con Coucou",
     "ny_since": "Dal %1$s, contato solo su questo telefono",
-    "ny_finished": "Attività completate"
+    "ny_finished": "Attività completate",
+    "room_title": "La stanza di Mochi",
+    "room_hint": "Una piccola stanza nella Home: Mochi fa un pisolino sul letto quando non gira nulla, si siede alla scrivania mentre un agente lavora e corre alla porta quando uno ti chiede qualcosa.",
+    "room_bed": "Mochi fa un pisolino sul letto. Non gira nulla.",
+    "room_desk": "Mochi è alla scrivania. Un agente sta lavorando.",
+    "room_door": "Mochi è alla porta. Un agente ti sta aspettando.",
+    "room_open_request": "Apri ciò che attende"
   },
   "plurals": {
     "widget_n_waiting": {

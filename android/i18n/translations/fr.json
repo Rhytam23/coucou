@@ -499,7 +499,13 @@
     "ny_happy": "Bonne année",
     "ny_title": "Ton %1$d avec Coucou",
     "ny_since": "Depuis le %1$s, compté sur ce téléphone seulement",
-    "ny_finished": "Tâches terminées"
+    "ny_finished": "Tâches terminées",
+    "room_title": "La chambre de Mochi",
+    "room_hint": "Une petite chambre sur l'accueil : Mochi fait la sieste sur le lit quand rien ne tourne, s'installe au bureau pendant qu'un agent travaille et court à la porte quand l'un d'eux te demande quelque chose.",
+    "room_bed": "Mochi fait la sieste sur le lit. Rien ne tourne.",
+    "room_desk": "Mochi est au bureau. Un agent travaille.",
+    "room_door": "Mochi est à la porte. Un agent t'attend.",
+    "room_open_request": "Ouvrir ce qui attend"
   },
   "plurals": {
     "widget_n_waiting": {

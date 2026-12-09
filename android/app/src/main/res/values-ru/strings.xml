@@ -501,6 +501,12 @@
     <string name="ny_title">Ваш %1$d год с Coucou</string>
     <string name="ny_since">С %1$s, считается только на этом телефоне</string>
     <string name="ny_finished">Завершённых задач</string>
+    <string name="room_title">Комната Mochi</string>
+    <string name="room_hint">Маленькая комната на главном экране: Mochi дремлет на кровати, когда ничего не запущено, сидит за столом, пока работает агент, и бежит к двери, когда кто-то из них что-то у вас спрашивает.</string>
+    <string name="room_bed">Mochi дремлет на кровати. Ничего не запущено.</string>
+    <string name="room_desk">Mochi сидит за столом. Агент работает.</string>
+    <string name="room_door">Mochi у двери. Агент ждёт вас.</string>
+    <string name="room_open_request">Открыть то, что ждёт</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

@@ -501,6 +501,12 @@
     <string name="ny_title">你的 %1$d 年與 Coucou</string>
     <string name="ny_since">自 %1$s 起，僅在這支手機上統計</string>
     <string name="ny_finished">已完成的任務</string>
+    <string name="room_title">Mochi 的房間</string>
+    <string name="room_hint">主畫面上的一間小屋：沒有任務執行時，Mochi 在床上小睡；代理程式工作時，他坐在書桌前；有代理程式向你提問時，他跑向門口。</string>
+    <string name="room_bed">Mochi 正在床上小睡，沒有任務在執行。</string>
+    <string name="room_desk">Mochi 在書桌前，有代理程式正在工作。</string>
+    <string name="room_door">Mochi 在門口，有代理程式在等你。</string>
+    <string name="room_open_request">開啟等待處理的內容</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 項等待中</item>
     </plurals>
