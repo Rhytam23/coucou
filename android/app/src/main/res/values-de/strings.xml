@@ -247,6 +247,11 @@
     <string name="theme_dark">Dunkel</string>
     <string name="settings_dynamic">Farben meines Telefons verwenden</string>
     <string name="settings_dynamic_hint">Übernimmt die Flächen- und Textfarben von Android (Material You). Mochi und die Statusfarben bleiben gleich.</string>
+    <string name="settings_custom_theme">Design-Datei importieren</string>
+    <string name="settings_custom_theme_hint">Eine .json-Datei mit Hintergrund-, Text- und Akzentfarbe.</string>
+    <string name="theme_custom_use">Eigenes Design verwenden</string>
+    <string name="theme_custom_remove">Eigenes Design entfernen</string>
+    <string name="theme_import_failed">Diese Datei ist kein brauchbares Design. Sie braucht Hintergrund-, Text- und Akzentfarbe wie #1A2B3C, und der Text muss auf dem Hintergrund gut lesbar sein.</string>
     <string name="settings_motion">Bewegung reduzieren</string>
     <string name="motion_system">System</string>
     <string name="motion_on">Ein</string>

@@ -247,6 +247,11 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_dynamic">Use my phone\'s colours</string>
     <string name="settings_dynamic_hint">Takes the surfaces and the text colours from Android (Material You). Mochi and the state colours stay the same.</string>
+    <string name="settings_custom_theme">Import a theme file</string>
+    <string name="settings_custom_theme_hint">A .json file with background, text and accent colours.</string>
+    <string name="theme_custom_use">Use the custom theme</string>
+    <string name="theme_custom_remove">Remove the custom theme</string>
+    <string name="theme_import_failed">That file is not a usable theme. It needs background, text and accent colours like #1A2B3C, and the text must be easy to read on the background.</string>
     <string name="settings_motion">Reduce motion</string>
     <string name="motion_system">System</string>
     <string name="motion_on">On</string>

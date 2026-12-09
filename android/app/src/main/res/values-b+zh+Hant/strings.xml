@@ -247,6 +247,11 @@
     <string name="theme_dark">深色</string>
     <string name="settings_dynamic">使用手機的配色</string>
     <string name="settings_dynamic_hint">從 Android（Material You）取得介面和文字的顏色。Mochi 和狀態顏色保持不變。</string>
+    <string name="settings_custom_theme">匯入主題檔案</string>
+    <string name="settings_custom_theme_hint">包含背景色、文字色和強調色的 .json 檔案。</string>
+    <string name="theme_custom_use">使用自訂主題</string>
+    <string name="theme_custom_remove">移除自訂主題</string>
+    <string name="theme_import_failed">此檔案不是可用的主題。它需要背景色、文字色和強調色（如 #1A2B3C），且文字在背景上必須清晰易讀。</string>
     <string name="settings_motion">減少動態效果</string>
     <string name="motion_system">依照系統</string>
     <string name="motion_on">開啟</string>

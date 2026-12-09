@@ -161,7 +161,7 @@ class MainActivity : ComponentActivity() {
         }
         model.resume()
         setContent {
-            CoucouTheme(model.settings.theme, model.settings.dynamicColour) {
+            CoucouTheme(model.settings.theme, model.settings.dynamicColour, model.settings.customTheme) {
                 // Dark icons on a light page; the camera screen is black in both themes, so its icons are light.
                 val lightPage = !tokens().isDark && screen != Screen.SCAN
                 SideEffect {

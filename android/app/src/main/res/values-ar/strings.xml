@@ -247,6 +247,11 @@
     <string name="theme_dark">داكن</string>
     <string name="settings_dynamic">استخدام ألوان هاتفي</string>
     <string name="settings_dynamic_hint">تؤخذ ألوان الأسطح والنصوص من أندرويد (Material You). أما Mochi وألوان الحالات فتبقى كما هي.</string>
+    <string name="settings_custom_theme">استيراد ملف سمة</string>
+    <string name="settings_custom_theme_hint">ملف .json يحتوي على ألوان الخلفية والنص والتمييز.</string>
+    <string name="theme_custom_use">استخدام السمة المخصصة</string>
+    <string name="theme_custom_remove">إزالة السمة المخصصة</string>
+    <string name="theme_import_failed">هذا الملف ليس سمة صالحة. يلزم أن يحتوي على ألوان الخلفية والنص والتمييز مثل #1A2B3C، وأن يكون النص سهل القراءة على الخلفية.</string>
     <string name="settings_motion">تقليل الحركة</string>
     <string name="motion_system">النظام</string>
     <string name="motion_on">مفعّل</string>

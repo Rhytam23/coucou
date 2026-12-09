@@ -247,6 +247,11 @@
     <string name="theme_dark">ダーク</string>
     <string name="settings_dynamic">スマートフォンの色を使用</string>
     <string name="settings_dynamic_hint">Android（Material You）の背景色と文字色を使用します。Mochi と状態を示す色は変わりません。</string>
+    <string name="settings_custom_theme">テーマファイルを読み込む</string>
+    <string name="settings_custom_theme_hint">背景色、文字色、アクセント色を含む .json ファイル。</string>
+    <string name="theme_custom_use">カスタムテーマを使用</string>
+    <string name="theme_custom_remove">カスタムテーマを削除</string>
+    <string name="theme_import_failed">このファイルはテーマとして使えません。#1A2B3C のような背景色、文字色、アクセント色が必要で、背景の上で文字が読みやすい必要があります。</string>
     <string name="settings_motion">動きを減らす</string>
     <string name="motion_system">システム</string>
     <string name="motion_on">オン</string>

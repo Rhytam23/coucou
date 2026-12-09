@@ -247,6 +247,11 @@
     <string name="theme_dark">Koyu</string>
     <string name="settings_dynamic">Telefonumun renklerini kullan</string>
     <string name="settings_dynamic_hint">Yüzey ve metin renklerini Android\'den (Material You) alır. Mochi ve durum renkleri aynı kalır.</string>
+    <string name="settings_custom_theme">Tema dosyası içe aktar</string>
+    <string name="settings_custom_theme_hint">Arka plan, metin ve vurgu renklerini içeren bir .json dosyası.</string>
+    <string name="theme_custom_use">Özel temayı kullan</string>
+    <string name="theme_custom_remove">Özel temayı kaldır</string>
+    <string name="theme_import_failed">Bu dosya kullanılabilir bir tema değil. #1A2B3C gibi arka plan, metin ve vurgu renkleri gerekir ve metin arka planda kolay okunmalıdır.</string>
     <string name="settings_motion">Hareketi azalt</string>
     <string name="motion_system">Sistem</string>
     <string name="motion_on">Açık</string>

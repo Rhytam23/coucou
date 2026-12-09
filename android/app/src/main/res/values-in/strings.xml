@@ -247,6 +247,11 @@
     <string name="theme_dark">Gelap</string>
     <string name="settings_dynamic">Gunakan warna ponselku</string>
     <string name="settings_dynamic_hint">Mengambil warna permukaan dan teks dari Android (Material You). Mochi dan warna status tetap sama.</string>
+    <string name="settings_custom_theme">Impor file tema</string>
+    <string name="settings_custom_theme_hint">File .json berisi warna latar, teks, dan aksen.</string>
+    <string name="theme_custom_use">Gunakan tema khusus</string>
+    <string name="theme_custom_remove">Hapus tema khusus</string>
+    <string name="theme_import_failed">File itu bukan tema yang dapat dipakai. File harus berisi warna latar, teks, dan aksen seperti #1A2B3C, dan teks harus mudah dibaca di atas latar.</string>
     <string name="settings_motion">Kurangi gerakan</string>
     <string name="motion_system">Sistem</string>
     <string name="motion_on">Aktif</string>
