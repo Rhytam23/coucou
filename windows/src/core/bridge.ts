@@ -213,6 +213,39 @@ export interface PhoneAnswersStatus {
   enabled: boolean;
 }
 
+/** Memory on this computer (src-tauri/src/memory.rs): off by default, search over past Claude Code sessions. */
+export interface MemoryStatus {
+  enabled: boolean;
+  /** Coucou Brain and Node.js were found. */
+  installed: boolean;
+  /** An index exists. */
+  indexed: boolean;
+  indexing: boolean;
+}
+
+export interface MemoryHit {
+  /** The session id: `claude --resume <id>` opens it. */
+  id: string;
+  title: string;
+  /** One matching message, cut short. */
+  snippet: string;
+  date: string;
+  /** "code" (a Claude Code session) or "claude" (a Claude conversation export). */
+  source: string;
+  project: string;
+}
+
+export interface MemorySearch {
+  total: number;
+  results: MemoryHit[];
+  /** index_missing, query_too_short, off, not_installed, failed. */
+  error?: string;
+}
+
+export interface PhoneMemoryStatus {
+  enabled: boolean;
+}
+
 export const Bridge = {
   boot: () => call<BootInfo>("boot"),
   /** The system's languages as the webview sees them, for Rust's own texts (i18n.rs). */
@@ -364,6 +397,15 @@ export const Bridge = {
   phoneAnswersStatus: () => call<PhoneAnswersStatus>("phone_answers_status"),
   /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
   phoneAnswersSetEnabled: (enabled: boolean) => callOrThrow<PhoneAnswersStatus>("phone_answers_set_enabled", { enabled }),
+  memoryStatus: () => call<MemoryStatus>("memory_status"),
+  /** Off by default; only from the switch on the Memory page. */
+  memorySetEnabled: (enabled: boolean) => callOrThrow<MemoryStatus>("memory_set_enabled", { enabled }),
+  /** Starts indexing the Claude Code sessions in the background; `memoryStatus().indexing` says when it ends. */
+  memoryIndex: () => callOrThrow<MemoryStatus>("memory_index"),
+  memorySearch: (query: string, offset: number) => call<MemorySearch>("memory_search", { query, offset }),
+  phoneMemoryStatus: () => call<PhoneMemoryStatus>("phone_memory_status"),
+  /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
+  phoneMemorySetEnabled: (enabled: boolean) => callOrThrow<PhoneMemoryStatus>("phone_memory_set_enabled", { enabled }),
   phoneDiffsStatus: () => call<PhoneDiffsStatus>("phone_diffs_status"),
   /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
   phoneDiffsSetEnabled: (enabled: boolean) => callOrThrow<PhoneDiffsStatus>("phone_diffs_set_enabled", { enabled }),
