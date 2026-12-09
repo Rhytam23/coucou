@@ -522,6 +522,12 @@
     <string name="memory_none">इस खोज के लिए कुछ नहीं मिला।</string>
     <string name="memory_error">आपका कंप्यूटर अपनी मेमोरी में खोज नहीं कर सका।</string>
     <string name="memory_no_answer">आपके कंप्यूटर से कोई जवाब नहीं आया। वहाँ देखें, फिर दोबारा कोशिश करें।</string>
+    <string name="party_title">जश्न का समय</string>
+    <string name="party_hint">होम खुलने पर एक छोटा अभिवादन: 24 और 25 दिसंबर को क्रिसमस की शुभकामनाएँ, 31 दिसंबर को 18:00 से और 1 जनवरी को नया साल मुबारक। दिन में एक बार, और एनिमेशन बंद होने पर नहीं।</string>
+    <string name="party_xmas">क्रिसमस की शुभकामनाएँ</string>
+    <string name="party_xmas_sub">आपको शांत दिन की शुभकामनाएँ, Mochi की ओर से।</string>
+    <string name="party_ny_sub">अपने एजेंटों के साथ नए साल के नाम।</string>
+    <string name="party_tap">जारी रखने के लिए छुएँ</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d प्रतीक्षा में</item>
         <item quantity="other">%1$d प्रतीक्षा में</item>

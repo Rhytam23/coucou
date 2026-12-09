@@ -522,6 +522,12 @@
     <string name="memory_none">沒有找到相關內容。</string>
     <string name="memory_error">你的電腦無法搜尋它的記憶。</string>
     <string name="memory_no_answer">你的電腦沒有回應。請在電腦上查看後再試。</string>
+    <string name="party_title">節日時刻</string>
+    <string name="party_hint">開啟主畫面時的一句簡短問候：12 月 24 日和 25 日是聖誕快樂，12 月 31 日 18:00 起和 1 月 1 日是新年快樂。每天一次，關閉動畫時不顯示。</string>
+    <string name="party_xmas">聖誕快樂</string>
+    <string name="party_xmas_sub">祝你度過平靜的一天，來自 Mochi。</string>
+    <string name="party_ny_sub">為與你的代理程式一起度過的新一年乾杯。</string>
+    <string name="party_tap">點一下繼續</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d 項等待中</item>
     </plurals>

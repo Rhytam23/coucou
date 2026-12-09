@@ -520,7 +520,13 @@
     "memory_searching": "Aranıyor…",
     "memory_none": "Bu arama için bir şey bulunamadı.",
     "memory_error": "Bilgisayarın belleğinde arama yapamadı.",
-    "memory_no_answer": "Bilgisayarından yanıt gelmedi. Oraya bak ve tekrar dene."
+    "memory_no_answer": "Bilgisayarından yanıt gelmedi. Oraya bak ve tekrar dene.",
+    "party_title": "Bayram keyfi",
+    "party_hint": "Ana sayfa açılınca kısa bir tebrik: 24 ve 25 Aralık'ta Mutlu Noeller, 31 Aralık'ta 18:00'den itibaren ve 1 Ocak'ta Mutlu Yıllar. Günde bir kez, animasyonlar kapalıyken değil.",
+    "party_xmas": "Mutlu Noeller",
+    "party_xmas_sub": "Sakin bir gün diler, Mochi.",
+    "party_ny_sub": "Ajanlarınla yeni bir yıla.",
+    "party_tap": "Devam etmek için dokun"
   },
   "plurals": {
     "widget_n_waiting": {

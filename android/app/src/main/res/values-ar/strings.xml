@@ -522,6 +522,12 @@
     <string name="memory_none">لم يُعثر على شيء لهذا البحث.</string>
     <string name="memory_error">تعذّر على حاسوبك البحث في ذاكرته.</string>
     <string name="memory_no_answer">لا إجابة من حاسوبك. تحقق هناك ثم حاول مرة أخرى.</string>
+    <string name="party_title">وقت الاحتفال</string>
+    <string name="party_hint">تحية قصيرة عند فتح الشاشة الرئيسية: عيد ميلاد مجيد في 24 و25 ديسمبر، وسنة جديدة سعيدة في 31 ديسمبر من الساعة 18:00 وفي 1 يناير. مرة في اليوم، ولا تظهر عند إيقاف الرسوم المتحركة.</string>
+    <string name="party_xmas">عيد ميلاد مجيد</string>
+    <string name="party_xmas_sub">أتمنى لك يومًا هادئًا، من Mochi.</string>
+    <string name="party_ny_sub">في عام جديد مع وكلائك.</string>
+    <string name="party_tap">المس للمتابعة</string>
     <plurals name="widget_n_waiting">
         <item quantity="zero">%1$d بالانتظار</item>
         <item quantity="one">%1$d بالانتظار</item>

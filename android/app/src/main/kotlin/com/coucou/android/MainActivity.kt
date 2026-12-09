@@ -390,6 +390,7 @@ private fun Home(
     // The hero's Mochi wears its agent's colour, like the small ones (never white by default).
     engine.bodyColor = focus?.let { HomePanel.colorHex(it) }?.let { HomePanel.rgb(it) }
 
+    val party = model.partyDue(com.coucou.android.ui.reducedMotion())
     val pair = HomePanel.link(model.isPaired, model.mode == Mode.DEMO, hasApproval = model.approvals.isNotEmpty())
     // Items, in order: the hero, [message], then the other agents, ask, recent.
     val others = HomePanel.others(model.sessions, focus)
@@ -421,7 +422,8 @@ private fun Home(
             item { Box(Modifier.padding(horizontal = Gutter)) { LinkHealthPanel(model, onDiagnostics) } }
         }
         // The year's recap, in January, when the island is not on (otherwise the island shows it). Closed once, never again for that year.
-        model.yearRecap?.takeIf { !model.recapOnIsland }?.let { recap ->
+        // On the greeting's day the recap follows it: Home holds it back while the greeting is up.
+        model.yearRecap?.takeIf { !model.recapOnIsland && party == null }?.let { recap ->
             item { Box(Modifier.padding(horizontal = Gutter)) { com.coucou.android.ui.YearRecapCard(recap, model::agentName, onClose = { model.dismissYearRecap() }) } }
         }
         if (model.batteryHintVisible) item { Box(Modifier.padding(horizontal = Gutter)) { BatteryCard(model) } }
@@ -480,6 +482,8 @@ private fun Home(
     }
     // Winter theme (23 Dec to 5 Jan, unless turned off): light snow and a frost tint over the list, never over the sheets.
     if (model.winterShows()) com.coucou.android.ui.WinterSnow(Modifier.fillMaxSize())
+    // Party time (24 and 25 Dec; 31 Dec from 18:00 and 1 Jan; unless turned off or animations are off): a short greeting, once a day.
+    if (party != null) com.coucou.android.ui.PartyOverlay(party, onDone = { model.partyShown() })
     }
     // After the list, so it draws over it.
     if (addressOpen) AddressSheet(model) { addressOpen = false }

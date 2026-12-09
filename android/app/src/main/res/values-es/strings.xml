@@ -522,6 +522,12 @@
     <string name="memory_none">No se encontró nada para esta búsqueda.</string>
     <string name="memory_error">Tu ordenador no pudo buscar en su memoria.</string>
     <string name="memory_no_answer">Tu ordenador no respondió. Míralo allí y vuelve a intentarlo.</string>
+    <string name="party_title">Fiestas</string>
+    <string name="party_hint">Un breve saludo al abrir Inicio: Feliz Navidad el 24 y 25 de diciembre, Feliz Año Nuevo el 31 de diciembre desde las 18:00 y el 1 de enero. Una vez al día y no si las animaciones están desactivadas.</string>
+    <string name="party_xmas">Feliz Navidad</string>
+    <string name="party_xmas_sub">Te desea un día tranquilo, Mochi.</string>
+    <string name="party_ny_sub">Por un nuevo año con tus agentes.</string>
+    <string name="party_tap">Toca para continuar</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en espera</item>
         <item quantity="many">%1$d en espera</item>

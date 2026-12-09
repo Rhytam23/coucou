@@ -527,6 +527,12 @@ internal object TextIds {
         "memory_none" to R.string.memory_none,
         "memory_error" to R.string.memory_error,
         "memory_no_answer" to R.string.memory_no_answer,
+        "party_title" to R.string.party_title,
+        "party_hint" to R.string.party_hint,
+        "party_xmas" to R.string.party_xmas,
+        "party_xmas_sub" to R.string.party_xmas_sub,
+        "party_ny_sub" to R.string.party_ny_sub,
+        "party_tap" to R.string.party_tap,
     )
 
     val plurals: Map<String, Int> = mapOf(

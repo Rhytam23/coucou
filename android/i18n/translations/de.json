@@ -520,7 +520,13 @@
     "memory_searching": "Suche läuft…",
     "memory_none": "Zu dieser Suche wurde nichts gefunden.",
     "memory_error": "Dein Computer konnte sein Gedächtnis nicht durchsuchen.",
-    "memory_no_answer": "Keine Antwort von deinem Computer. Sieh dort nach und versuche es noch einmal."
+    "memory_no_answer": "Keine Antwort von deinem Computer. Sieh dort nach und versuche es noch einmal.",
+    "party_title": "Festtage",
+    "party_hint": "Ein kurzer Gruß beim Öffnen der Startseite: Frohe Weihnachten am 24. und 25. Dezember, ein frohes neues Jahr am 31. Dezember ab 18 Uhr und am 1. Januar. Einmal am Tag und nicht, wenn Animationen aus sind.",
+    "party_xmas": "Frohe Weihnachten",
+    "party_xmas_sub": "Ich wünsche dir ruhige Tage, von Mochi.",
+    "party_ny_sub": "Auf ein neues Jahr mit deinen Agents.",
+    "party_tap": "Zum Fortfahren tippen"
   },
   "plurals": {
     "widget_n_waiting": {

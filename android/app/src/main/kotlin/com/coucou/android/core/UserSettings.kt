@@ -58,6 +58,8 @@ data class UserSettings(
     val winterTheme: Boolean = true,
     /** Mochi's room on Home: he naps on the bed, works at the desk, runs to the door. Off by default (it adds a card to Home). */
     val room: Boolean = false,
+    /** Party time: a short greeting on Christmas and on New Year's Eve and Day. On by default; it never shows on other days or with motion reduced. */
+    val party: Boolean = true,
 ) {
     companion object {
         private const val SOUND = "sound_on"
@@ -78,6 +80,7 @@ data class UserSettings(
         private const val SPOKEN = "spoken_alerts"
         private const val WINTER = "winter_theme"
         private const val ROOM = "mochi_room"
+        private const val PARTY = "party_time"
 
         fun load(store: KeyValueStore): UserSettings {
             val d = UserSettings()
@@ -102,6 +105,7 @@ data class UserSettings(
                 spokenAlerts = store.getBoolean(SPOKEN, d.spokenAlerts),
                 winterTheme = store.getBoolean(WINTER, d.winterTheme),
                 room = store.getBoolean(ROOM, d.room),
+                party = store.getBoolean(PARTY, d.party),
             )
         }
 
@@ -124,6 +128,7 @@ data class UserSettings(
             store.put(SPOKEN, s.spokenAlerts)
             store.put(WINTER, s.winterTheme)
             store.put(ROOM, s.room)
+            store.put(PARTY, s.party)
         }
     }
 }

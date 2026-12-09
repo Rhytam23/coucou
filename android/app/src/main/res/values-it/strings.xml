@@ -522,6 +522,12 @@
     <string name="memory_none">Nessun risultato per questa ricerca.</string>
     <string name="memory_error">Il tuo computer non è riuscito a cercare nella sua memoria.</string>
     <string name="memory_no_answer">Nessuna risposta dal tuo computer. Controlla lì e riprova.</string>
+    <string name="party_title">Feste</string>
+    <string name="party_hint">Un breve saluto all\'apertura della Home: Buon Natale il 24 e 25 dicembre, Buon anno il 31 dicembre dalle 18:00 e il 1° gennaio. Una volta al giorno e non con le animazioni disattivate.</string>
+    <string name="party_xmas">Buon Natale</string>
+    <string name="party_xmas_sub">Ti augura giorni sereni, Mochi.</string>
+    <string name="party_ny_sub">A un nuovo anno con i tuoi agenti.</string>
+    <string name="party_tap">Tocca per continuare</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d in attesa</item>
         <item quantity="many">%1$d in attesa</item>

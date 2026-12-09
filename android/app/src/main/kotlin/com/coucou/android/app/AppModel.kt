@@ -295,6 +295,19 @@ class AppModel(private val context: Context) : LinkListener {
     fun dress(today: java.time.LocalDate = java.time.LocalDate.now()): com.coucou.android.mochi.outfit.Outfit =
         com.coucou.android.mochi.outfit.Wardrobe.winterOutfit(outfitSelection, today, winterShows(today))
 
+    /** The day the party greeting was last shown (a day key, "" for never); kept so it shows once a day. */
+    private var partySeenDay by mutableStateOf(kv.getString("party_seen", ""))
+
+    /** The greeting to show now on Home, or null (see [com.coucou.android.core.PartyTime.shows]). [reducedMotion] is the screen's own reading. */
+    fun partyDue(reducedMotion: Boolean, now: java.time.LocalDateTime = java.time.LocalDateTime.now()): com.coucou.android.core.PartyTime.Kind? =
+        com.coucou.android.core.PartyTime.shows(settings.party, reducedMotion, now, partySeenDay)
+
+    /** The greeting was shown (or tapped away): not again today. */
+    fun partyShown(today: java.time.LocalDate = java.time.LocalDate.now()) {
+        partySeenDay = com.coucou.android.core.PartyTime.dayKey(today)
+        kv.put("party_seen", partySeenDay)
+    }
+
     /** The winter theme shows today (inside 23 December to 5 January and not turned off in Settings). */
     fun winterShows(today: java.time.LocalDate = java.time.LocalDate.now()): Boolean =
         com.coucou.android.core.WinterSeason.shows(settings.winterTheme, today)

@@ -522,6 +522,12 @@
     <string name="memory_none">Rien trouvé pour cette recherche.</string>
     <string name="memory_error">Ton ordinateur n\'a pas pu chercher dans sa mémoire.</string>
     <string name="memory_no_answer">Pas de réponse de ton ordinateur. Regarde là-bas, puis réessaie.</string>
+    <string name="party_title">Fêtes</string>
+    <string name="party_hint">Un petit mot quand l\'accueil s\'ouvre : Joyeux Noël les 24 et 25 décembre, Bonne année le 31 décembre à partir de 18 h et le 1er janvier. Une fois par jour, et pas quand les animations sont coupées.</string>
+    <string name="party_xmas">Joyeux Noël</string>
+    <string name="party_xmas_sub">Je te souhaite un moment tranquille, de la part de Mochi.</string>
+    <string name="party_ny_sub">À une nouvelle année avec tes agents.</string>
+    <string name="party_tap">Touche pour continuer</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d en attente</item>
         <item quantity="many">%1$d en attente</item>

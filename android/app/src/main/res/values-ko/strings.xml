@@ -522,6 +522,12 @@
     <string name="memory_none">이 검색에 대한 결과가 없습니다.</string>
     <string name="memory_error">컴퓨터가 메모리를 검색하지 못했습니다.</string>
     <string name="memory_no_answer">컴퓨터에서 응답이 없습니다. 컴퓨터를 확인한 뒤 다시 시도하세요.</string>
+    <string name="party_title">파티 타임</string>
+    <string name="party_hint">홈을 열 때 보이는 짧은 인사: 12월 24일과 25일에는 메리 크리스마스, 12월 31일 18:00부터와 1월 1일에는 새해 복 많이 받으세요. 하루에 한 번, 애니메이션이 꺼져 있으면 표시하지 않습니다.</string>
+    <string name="party_xmas">메리 크리스마스</string>
+    <string name="party_xmas_sub">차분한 하루 보내세요. Mochi가 드립니다.</string>
+    <string name="party_ny_sub">에이전트와 함께할 새해를 위하여.</string>
+    <string name="party_tap">탭하여 계속</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">%1$d개 대기 중</item>
     </plurals>

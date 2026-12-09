@@ -520,7 +520,13 @@
     "memory_searching": "Mencari…",
     "memory_none": "Tidak ada hasil untuk pencarian ini.",
     "memory_error": "Komputer Anda tidak dapat mencari di memorinya.",
-    "memory_no_answer": "Tidak ada jawaban dari komputer Anda. Periksa di sana, lalu coba lagi."
+    "memory_no_answer": "Tidak ada jawaban dari komputer Anda. Periksa di sana, lalu coba lagi.",
+    "party_title": "Waktu pesta",
+    "party_hint": "Ucapan singkat saat Beranda dibuka: Selamat Natal pada 24 dan 25 Desember, Selamat Tahun Baru pada 31 Desember mulai pukul 18.00 dan 1 Januari. Sekali sehari, dan tidak saat animasi dimatikan.",
+    "party_xmas": "Selamat Natal",
+    "party_xmas_sub": "Semoga harimu tenang, salam dari Mochi.",
+    "party_ny_sub": "Untuk tahun baru bersama agen Anda.",
+    "party_tap": "Ketuk untuk melanjutkan"
   },
   "plurals": {
     "widget_n_waiting": {

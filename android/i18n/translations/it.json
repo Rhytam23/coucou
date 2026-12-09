@@ -520,7 +520,13 @@
     "memory_searching": "Ricerca in corso…",
     "memory_none": "Nessun risultato per questa ricerca.",
     "memory_error": "Il tuo computer non è riuscito a cercare nella sua memoria.",
-    "memory_no_answer": "Nessuna risposta dal tuo computer. Controlla lì e riprova."
+    "memory_no_answer": "Nessuna risposta dal tuo computer. Controlla lì e riprova.",
+    "party_title": "Feste",
+    "party_hint": "Un breve saluto all'apertura della Home: Buon Natale il 24 e 25 dicembre, Buon anno il 31 dicembre dalle 18:00 e il 1° gennaio. Una volta al giorno e non con le animazioni disattivate.",
+    "party_xmas": "Buon Natale",
+    "party_xmas_sub": "Ti augura giorni sereni, Mochi.",
+    "party_ny_sub": "A un nuovo anno con i tuoi agenti.",
+    "party_tap": "Tocca per continuare"
   },
   "plurals": {
     "widget_n_waiting": {

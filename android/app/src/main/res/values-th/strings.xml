@@ -522,6 +522,12 @@
     <string name="memory_none">ไม่พบสิ่งใดจากการค้นหานี้</string>
     <string name="memory_error">คอมพิวเตอร์ของคุณค้นหาในความจำไม่ได้</string>
     <string name="memory_no_answer">คอมพิวเตอร์ไม่ตอบกลับ ลองดูที่เครื่อง แล้วลองอีกครั้ง</string>
+    <string name="party_title">เวลาปาร์ตี้</string>
+    <string name="party_hint">คำอวยพรสั้นๆ เมื่อเปิดหน้าหลัก: สุขสันต์วันคริสต์มาสวันที่ 24 และ 25 ธันวาคม สวัสดีปีใหม่วันที่ 31 ธันวาคมตั้งแต่ 18:00 และวันที่ 1 มกราคม วันละครั้ง และไม่แสดงเมื่อปิดแอนิเมชัน</string>
+    <string name="party_xmas">สุขสันต์วันคริสต์มาส</string>
+    <string name="party_xmas_sub">ขอให้เป็นวันที่สงบสุข จาก Mochi</string>
+    <string name="party_ny_sub">ขอให้ปีใหม่นี้ดีกับเอเจนต์ของคุณ</string>
+    <string name="party_tap">แตะเพื่อดำเนินการต่อ</string>
     <plurals name="widget_n_waiting">
         <item quantity="other">รออยู่ %1$d รายการ</item>
     </plurals>

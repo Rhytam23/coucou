@@ -522,6 +522,12 @@
     <string name="memory_none">Bu arama için bir şey bulunamadı.</string>
     <string name="memory_error">Bilgisayarın belleğinde arama yapamadı.</string>
     <string name="memory_no_answer">Bilgisayarından yanıt gelmedi. Oraya bak ve tekrar dene.</string>
+    <string name="party_title">Bayram keyfi</string>
+    <string name="party_hint">Ana sayfa açılınca kısa bir tebrik: 24 ve 25 Aralık\'ta Mutlu Noeller, 31 Aralık\'ta 18:00\'den itibaren ve 1 Ocak\'ta Mutlu Yıllar. Günde bir kez, animasyonlar kapalıyken değil.</string>
+    <string name="party_xmas">Mutlu Noeller</string>
+    <string name="party_xmas_sub">Sakin bir gün diler, Mochi.</string>
+    <string name="party_ny_sub">Ajanlarınla yeni bir yıla.</string>
+    <string name="party_tap">Devam etmek için dokun</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d öğe bekliyor</item>
         <item quantity="other">%1$d öğe bekliyor</item>

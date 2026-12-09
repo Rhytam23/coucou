@@ -522,6 +522,12 @@
     <string name="memory_none">Nothing found for this search.</string>
     <string name="memory_error">Your computer couldn\'t search its memory.</string>
     <string name="memory_no_answer">No answer from your computer. Look there, then try again.</string>
+    <string name="party_title">Party time</string>
+    <string name="party_hint">A short greeting when Home opens: Merry Christmas on 24 and 25 December, Happy New Year on 31 December from 18:00 and on 1 January. Once a day, and not when animations are off.</string>
+    <string name="party_xmas">Merry Christmas</string>
+    <string name="party_xmas_sub">Wishing you a calm one, from Mochi.</string>
+    <string name="party_ny_sub">Here\'s to a new year with your agents.</string>
+    <string name="party_tap">Tap to continue</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>

@@ -522,6 +522,12 @@
     <string name="memory_none">По этому запросу ничего не найдено.</string>
     <string name="memory_error">Ваш компьютер не смог выполнить поиск в памяти.</string>
     <string name="memory_no_answer">Компьютер не ответил. Посмотрите там и попробуйте снова.</string>
+    <string name="party_title">Праздники</string>
+    <string name="party_hint">Короткое поздравление при открытии главного экрана: с Рождеством 24 и 25 декабря, с Новым годом 31 декабря с 18:00 и 1 января. Раз в день и не при отключённой анимации.</string>
+    <string name="party_xmas">С Рождеством</string>
+    <string name="party_xmas_sub">Спокойных праздников от Mochi.</string>
+    <string name="party_ny_sub">За новый год с вашими агентами.</string>
+    <string name="party_tap">Нажмите, чтобы продолжить</string>
     <plurals name="widget_n_waiting">
         <item quantity="one">%1$d ожидает</item>
         <item quantity="few">%1$d ожидают</item>

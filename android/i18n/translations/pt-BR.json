@@ -520,7 +520,13 @@
     "memory_searching": "Buscando…",
     "memory_none": "Nada encontrado para esta busca.",
     "memory_error": "Seu computador não conseguiu pesquisar a memória.",
-    "memory_no_answer": "Seu computador não respondeu. Olhe lá e tente de novo."
+    "memory_no_answer": "Seu computador não respondeu. Olhe lá e tente de novo.",
+    "party_title": "Festas",
+    "party_hint": "Uma saudação rápida ao abrir o Início: Feliz Natal em 24 e 25 de dezembro, Feliz Ano Novo em 31 de dezembro a partir das 18h e em 1º de janeiro. Uma vez por dia, e não com as animações desligadas.",
+    "party_xmas": "Feliz Natal",
+    "party_xmas_sub": "Desejo um dia tranquilo, do Mochi.",
+    "party_ny_sub": "A um novo ano com seus agentes.",
+    "party_tap": "Toque para continuar"
   },
   "plurals": {
     "widget_n_waiting": {
