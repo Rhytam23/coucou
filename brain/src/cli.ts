@@ -6,7 +6,7 @@
  *             [--session <id...>] [--repo <name...>] [--repos-only] [--sessions-only]
  * brain stats
  */
-import { claudeBin } from "./claude-cli.js";
+import { claudeCommand } from "./claude-cli.js";
 import { Command } from "commander";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -24,6 +24,10 @@ import {
   formatConversationAsSessionCondensed,
 } from "./collect.js";
 import { Manifest } from "./manifest.js";
+import {
+  backgroundPlan, dailyLimitOf, digestedToday, takeLock, dropLock, writeProgress, clearProgress, readProgress,
+  countDigest, FailureBreaker,
+} from "./background.js";
 import { digestSessionWithRetry, digestRepo, digestPromptHash, ClaudeLimitError } from "./digest.js";
 import {
   ensureBrainDir,
@@ -98,9 +102,26 @@ program
   .option("--sessions-only", "Only process sessions, skip repos")
   .option("--force", "Re-digest sessions even if already processed with the same prompt version")
   .option("--claude-export <path>", "Ingest a Claude.ai data export (zip or folder with conversations.json)")
+  .option("--background", "How an app starts it on a timer: nothing at the default depth, at most dailyLimit sessions a day, sessions only")
   .action(async (opts) => {
     const config = loadConfig();
     assertNoRemote(config.brainPath);
+
+    // A run an app starts on a timer spends the user's Claude limit: it keeps to the depth and the daily limit.
+    const background = opts.background ? backgroundPlan(config) : null;
+    if (background && !background.run) {
+      console.log(background.reason === "depth"
+        ? "Depth is \"search\": nothing is read by a model. Choose Live or Full in the memory settings to digest sessions."
+        : `Daily limit reached (${dailyLimitOf(config)} sessions today). It continues tomorrow.`);
+      return;
+    }
+    if (!opts.dryRun) {
+      if (!takeLock(config)) {
+        console.log("Another ingest is already running: nothing to do.");
+        return;
+      }
+      process.on("exit", () => { dropLock(config); clearProgress(config); });
+    }
     const manifest = new Manifest(config.brainPath);
     const currentPromptHash = digestPromptHash();
 
@@ -125,7 +146,7 @@ program
     if (!opts.reposOnly && !opts.claudeExport) {
       const allDiscovered = discoverSessions(config, {
         includeSubagents: opts.includeSubagents,
-        sinceDate: opts.since,
+        sinceDate: opts.since ?? background?.since,
         projectFilter: opts.project,
       });
 
@@ -184,12 +205,13 @@ program
         }
       }
 
-      const toProcess = opts.limit ? pending.slice(0, opts.limit) : pending;
+      const limit = background ? background.max : opts.limit;
+      const toProcess = limit ? pending.slice(0, limit) : pending;
 
       console.log("\n📚 Sessions");
       console.log(`  Découvertes : ${discovered.length}`);
       console.log(`  À traiter   : ${pending.length}`);
-      if (opts.limit) console.log(`  Limitées à  : ${toProcess.length}`);
+      if (limit) console.log(`  Limitées à  : ${toProcess.length}`);
 
       if (opts.dryRun) {
         console.log("\n--- DRY RUN : sessions ---");
@@ -218,9 +240,11 @@ program
         const maskedByType: Record<string, number> = {};
         let doneCount = 0;
         let failCount = 0;
+        const breaker = new FailureBreaker();
 
         for (const s of toProcess) {
           const idx = doneCount + failCount + 1;
+          writeProgress(config, idx - 1, toProcess.length);
           console.log(
             `\n  [${idx}/${toProcess.length}] ${s.project_path.slice(-50)} / ${s.id.slice(0, 8)}…`
           );
@@ -290,6 +314,8 @@ program
             updatePeople(digest, condensed.date, recordId, config, allIds);
 
             manifest.markSessionDone(s.id, recordId, digest.projects, currentPromptHash);
+            countDigest(config);
+            breaker.ok();
             doneCount++;
             console.log(`    ✓ ${recordId}`);
           } catch (e) {
@@ -301,11 +327,16 @@ program
             console.error(`    ✗ Échec: ${(e as Error).message.slice(0, 200)}`);
             manifest.markSessionFailed(s.id);
             failCount++;
+            const stop = breaker.failed();
 
             // Clean up: delete record file if it was created before the failure
             if (recordFileCreated && fs.existsSync(recordFileCreated)) {
               fs.unlinkSync(recordFileCreated);
               console.log(`    🗑  fiche supprimée (échec propre)`);
+            }
+            if (stop) {
+              console.error("    ⏸  Trois échecs de suite : arrêt, pour ne pas dépenser la limite de Claude pour rien.");
+              break;
             }
           }
         }
@@ -318,7 +349,7 @@ program
     }
 
     // ── Repos ─────────────────────────────────────────────────────────────────
-    if (!opts.sessionsOnly && !opts.claudeExport) {
+    if (!opts.sessionsOnly && !opts.claudeExport && !background) {
       const repos = discoverRepos(config);
       console.log(`\n🗂  Repos : ${repos.length} découverts`);
 
@@ -1035,7 +1066,7 @@ program
   .description("Search indexed conversations and sessions (raw text, no LLM)")
   .option("--limit <n>", "Max results per page (default 10)", parseInt)
   .option("--offset <n>", "Skip first N conversations", parseInt)
-  .option("--source <src>", "Filter by source: claude (claude.ai) or code (Claude Code sessions)")
+  .option("--source <src>", "Filter by source: claude (claude.ai), code (Claude Code sessions), codex, gemini, qwen, chatgpt, deepseek")
   .option("--json", "Output raw JSON for programmatic use (Coucou app)")
   .action(async (query: string, opts: { limit?: number; offset?: number; source?: string; json?: boolean }) => {
     const config = loadConfig();
@@ -1063,9 +1094,8 @@ program
     }
 
     // Map --source flag to internal source filter
-    let sourceFilter: "desktop" | "session" | undefined;
-    if (opts.source === "claude") sourceFilter = "desktop";
-    else if (opts.source === "code") sourceFilter = "session";
+    // claude and code are the Mac's names; the other AIs keep theirs (codex, gemini, chatgpt…)
+    const sourceFilter = opts.source === "claude" ? "desktop" : opts.source === "code" ? "session" : opts.source || undefined;
 
     const limit = opts.limit ?? 10;
     const offset = opts.offset ?? 0;
@@ -1077,7 +1107,7 @@ program
         results: results.map((r) => ({
           id: r.convId,
           titre: r.convTitle,
-          source: r.source === "desktop" ? "claude" : "code",
+          source: r.source === "desktop" ? "claude" : r.source === "session" ? "code" : r.source,
           date: r.convDate,
           extrait: r.excerpt,
           lien: r.convLink,
@@ -1232,7 +1262,7 @@ program
       console.log(JSON.stringify({
         id: conv.id,
         titre: conv.titre,
-        source: conv.source === "desktop" ? "claude" : "code",
+        source: conv.source === "desktop" ? "claude" : conv.source === "session" ? "code" : conv.source,
         date: conv.date,
         lien: conv.lien,
         projet: conv.projet,
@@ -2173,8 +2203,10 @@ program
       rawIndex,
       manifest: manifestStats,
       pause,
-      dailyLimit: config.dailyLimit ?? 50,
+      dailyLimit: dailyLimitOf(config),
       concurrency: config.concurrency ?? 3,
+      digest: readProgress(config),
+      digestedToday: digestedToday(config),
     };
 
     if (opts.json) {
@@ -2205,7 +2237,7 @@ program
 
 program
   .command("import <zip>")
-  .description("Import a Claude.ai conversations export (zip or folder) into the raw FTS index")
+  .description("Import a Claude.ai, ChatGPT or DeepSeek conversations export (zip or folder) into the raw FTS index")
   .option("--json", "Output result as JSON")
   .action(async (zip: string, opts: { json?: boolean }) => {
     const config = loadConfig();
@@ -2380,6 +2412,46 @@ program
     }
   });
 
+// ── connect ───────────────────────────────────────────────────────────────────
+
+program
+  .command("connect [id] [state]")
+  .description("Plug the memory into an AI (Claude Code, Codex, Cursor, Gemini, Antigravity, Qwen…): list, or `connect <id> on|off` (shows the change; --yes writes it, after a dated backup)")
+  .option("--yes", "Write the change")
+  .option("--json", "Output JSON (Coucou app)")
+  .action(async (id: string | undefined, state: string | undefined, opts: { yes?: boolean; json?: boolean }) => {
+    const { listTargets, plan, apply } = await import("./connect.js");
+    if (!id) {
+      const targets = listTargets();
+      if (opts.json) { console.log(JSON.stringify({ targets })); return; }
+      for (const t of targets) {
+        const mark = t.kind === "export" ? "↓" : t.connected ? "✓" : t.installed ? "·" : " ";
+        console.log(`${mark} ${t.id.padEnd(15)} ${t.name}${t.kind === "export" ? "  (export → brain import)" : t.installed ? "" : "  (not installed)"}`);
+      }
+      return;
+    }
+    if (state !== "on" && state !== "off") {
+      console.error("brain connect <id> on|off");
+      process.exitCode = 1;
+      return;
+    }
+    try {
+      if (!opts.yes) {
+        const p = plan(id, state === "on");
+        if (opts.json) { console.log(JSON.stringify(p)); return; }
+        console.log(p.same ? `${p.file}: nothing to change` : `${p.file}\n--- before\n${p.before}\n--- after\n${p.after}\n(brain connect ${id} ${state} --yes to write it)`);
+        return;
+      }
+      const r = apply(id, state === "on");
+      if (opts.json) { console.log(JSON.stringify(r)); return; }
+      console.log(r.error ? `⚠️  ${r.error}` : `✓ ${r.file}${r.backup ? ` (backup: ${r.backup})` : ""}`);
+    } catch (e) {
+      if (opts.json) { console.log(JSON.stringify({ error: (e as Error).message })); return; }
+      console.error((e as Error).message);
+      process.exitCode = 1;
+    }
+  });
+
 // ── doctor ────────────────────────────────────────────────────────────────────
 
 program
@@ -2406,7 +2478,7 @@ program
       hasMcp = "coucou-brain" in servers;
       if (!hasMcp) {
         // Also try via `claude mcp list` output as fallback
-        const mcpCheck = spawnSync(claudeBin(), ["mcp", "list"], { encoding: "utf8", timeout: 5000 });
+        const mcpCheck = spawnSync(claudeCommand().cmd, [...claudeCommand().args, "mcp", "list"], { encoding: "utf8", timeout: 5000 });
         hasMcp = (mcpCheck.stdout ?? "").includes("coucou-brain");
       }
     } catch {}

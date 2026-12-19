@@ -15,6 +15,10 @@ struct HomeView: View {
     @AppStorage("onboardingDone") private var onboardingDone = false
     @Environment(\.requestReview) private var requestReview
 
+    private var pairingTitle: String {
+        "Pair with \(PCLink.shared.pendingPairing?.pairing.name ?? "this PC")?"
+    }
+
     var body: some View {
         TabView(selection: $tab) {
             Tab("Agents", systemImage: "sparkles", value: CoucouTab.agents) {
@@ -48,7 +52,16 @@ struct HomeView: View {
         }
         // A widget tile was tapped: open that Mochi.
         .onOpenURL { url in
+            // coucou://pair?… : the QR code of a Windows or Linux PC, scanned with the camera.
+            if PCLink.shared.offer(url) { return }
             if let id = SharedSession.sessionId(from: url) { open(id) }
+        }
+        .alert(pairingTitle, isPresented: Binding(get: { PCLink.shared.pendingPairing != nil },
+                                                  set: { if !$0 { PCLink.shared.pendingPairing = nil } })) {
+            Button("Pair") { PCLink.shared.confirmPairing() }
+            Button("Cancel", role: .cancel) { PCLink.shared.pendingPairing = nil }
+        } message: {
+            Text("Botan will show this PC's agents and let you answer their requests, over your Wi-Fi.")
         }
         // A notification, Siri, Spotlight or the Control Center asked for a session.
         .onChange(of: link.openPillId) { _, id in
@@ -539,10 +552,22 @@ struct NotchHeader: View {
         case .failed: return "Can't reach iCloud"
         default: break
         }
-        return sessions.summary ?? (sessions.isEmpty ? "Nothing yet" : "All quiet")
+        if let summary = sessions.summary { return summary }
+        // Something failed in a service (a payment, a deploy, a run): the header says so, not "All quiet".
+        let failing = failingServices
+        if let first = failing.first {
+            return failing.count == 1 ? "\(first.name) needs a look" : "\(failing.count) things need a look"
+        }
+        return sessions.isEmpty ? "Nothing yet" : "All quiet"
+    }
+
+    /// The services in error, worst first (the same ones as "Needs a look").
+    private var failingServices: [ServiceSnapshot] {
+        AttentionCard.flagged(link).filter { $0.tone == .error }
     }
 
     private var detail: String? {
+        if sessions.summary == nil, let first = failingServices.first { return first.reason }
         guard let lead = sessions.sortedByUrgency().first else { return nil }
         return "\(lead.title) · \(lead.statusText)"
     }
